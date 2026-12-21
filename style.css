@@ -114,10 +114,10 @@ header nav b{font:italic 950 1.3rem/1 system-ui;letter-spacing:-.04em;color:var(
 header nav b:after{content:" ♥";color:#ff71ab;font-size:1rem}
 .home{background:var(--paper);min-height:calc(100svh - 48px)}
 .poster{height:clamp(108cqw,54svh,118cqw)}
-.sign{position:absolute;top:max(7cqw,34cqh - 33cqw);left:8%;width:53%;transform:rotate(-20deg);color:var(--ink);line-height:1.08}
-.sign small{font-size:3.5cqw;letter-spacing:.2em;font-weight:800;color:inherit}
-.sign b{display:block;font-size:7.5cqw;letter-spacing:.05em;color:#b60855;font-weight:1000;margin-top:.5cqw}
-.sign b:before,.sign b:after{content:"✦";font-size:.52em;vertical-align:middle;margin:0 .38em}
+.sign{position:absolute;top:calc(34cqh - 34.6cqw);left:9.5%;width:54%;transform:rotate(-20deg);color:var(--ink);line-height:1;white-space:nowrap}
+.sign small{font-size:3.9cqw;letter-spacing:.29em;font-weight:850;color:inherit;margin:0 0 .7cqw -16cqw}
+.sign b{display:block;font-size:11.6cqw;letter-spacing:1.4cqw;padding-left:1.4cqw;color:#b60855;font-weight:1000}
+.product .byline{font-size:.82rem;line-height:1.5}
 h1{font-size:10cqw;filter:drop-shadow(1px 3px 0 #c80764)}
 h1 span{text-shadow:none}
 h1 span:first-child{color:white;background:var(--pop);text-shadow:none}
@@ -185,13 +185,13 @@ header nav b,.menu a:nth-child(2) svg{color:#e1d5ff}
 .message time{font-size:.8rem}
 @media(max-aspect-ratio:2/3) and (max-height:750px){
   .poster{height:98cqw}
-  .poster-art{background-position:center 18%}
-  .sign{top:5cqw}
+  .poster-art{background-position:center 22%}.sign{top:3.6cqw}
+
 }
 @media(min-aspect-ratio:54/100) and (max-aspect-ratio:2/3){
   .poster{height:97cqw}
-  .poster-art{background-position:center 20%}
-  .sign{top:6cqw}
+  .poster-art{background-position:center 22%}.sign{top:3.6cqw}
+
   .menu{width:82%}
   .shortcuts{margin-top:12px}
   .booth-id{margin:3.8cqw 0 4.8cqw}

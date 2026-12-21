@@ -176,7 +176,7 @@ function addPreview(actions, item) {
 }
 
 const $ = s => document.querySelector(s);
-const authors = ["本摊","不愿透露姓名的狗丸透真粉丝","天悠酱崛起","幽霊霊霊","妹妹头いいね！","郁川拾","兰澜"];
+const authors = ["并不知道什么叫做可爱","不愿透露姓名的狗丸透真粉丝","天悠酱崛起","幽霊霊霊","妹妹头いいね！","郁川拾","兰澜"];
 const catalog = [];
 function register(id, author, kind, type, item=items[id]){
   catalog.push({...item,id,author:authors[author],kind,type});
@@ -216,13 +216,12 @@ function remember(state){
   history.replaceState({...history.state,...state},"");
 }
 function filter(){
-  const {types=[],kinds=[]}=history.state?.selections||{};
-  const set=values=>{remember({selections:{types,kinds,...values}});filter()};
+  const {types=[]}=history.state?.selections||{};
+  const set=values=>{remember({selections:{types,...values}});filter()};
   selectButtons("#types",["全部","无料","售卖","寄售"],types,v=>set({types:v}));
-  selectButtons("#kinds",["全部","本子","明信片","贴纸","海报"],kinds,v=>set({kinds:v}));
-  const found=catalog.filter(it=>(!types.length||types.includes(it.type))&&(!kinds.length||kinds.includes(it.kind)));
-  $("#reset").disabled=!types.length&&!kinds.length;
-  $("#reset").onclick=()=>set({types:[],kinds:[]});
+  const found=catalog.filter(it=>(!types.length||types.includes(it.type)));
+  $("#reset").disabled=!types.length;
+  $("#reset").onclick=()=>set({types:[]});
 
   $("#count").textContent=found.length ? "共 "+found.length+" 件" : "没有符合条件的展品，试试重置筛选。";
   $("#grid").replaceChildren(...found.map(it=>{
@@ -233,7 +232,7 @@ function filter(){
     const plate=makeElement("span","plate");
     plate.append(img);
     a.append(plate,makeElement("strong","",it.deskLabel||it.title),
-      makeElement("small","",it.credit||it.author),makeElement("b","",it.tag));
+      makeElement("small","byline",it.author),makeElement("b","",it.kind+" · "+it.tag));
     return a;
   }));
 }
@@ -255,8 +254,9 @@ function info(title,body){
 }
 function showItem(it){
   detailTitle.textContent=it.title;
-  detailBody.replaceChildren(makeElement("b","",it.tag+"　"+(it.credit||it.author)));
+  detailBody.replaceChildren(makeElement("b","",it.kind+" · "+it.tag+"　"+it.author));
   if(it.cover) detailBody.append(makeImage(it.cover,it.title,"cover"));
+  if(it.credit)detailBody.append(makeElement("small","",it.credit));
   for(const p of it.paragraphs) if(p!==it.author+"。")detailBody.append(makeElement("p","",p));
   if(it.secret) detailBody.append(makePostcardDisclosure());
   if(it.conditions){
@@ -296,7 +296,7 @@ function links(selector,entries,source){
 }
 function renderGames(archive){
   const source=history.state?.from?.endsWith("/glassBird")?"item/glassBird":"games";
-  $("#game-types").replaceChildren(...["本次参展游戏","历史发布"].map((label,i)=>{
+  $("#game-types").replaceChildren(...["本次参展角色","历史发布"].map((label,i)=>{
     const button=makeElement("button","",label);
     button.setAttribute("aria-pressed",Boolean(i)===archive);
     button.onclick=()=>{remember({archive:Boolean(i)});renderGames(Boolean(i))};
@@ -406,7 +406,7 @@ function render(){
   $("main nav a[href=\"#catalog\"]").hidden=page!=="item";
   if(page==="catalog"){
     if(!history.state?.selections){
-      remember({selections:{types:raw==="paid"?["售卖","寄售"]:[],kinds:raw==="guide/postcards"?["明信片"]:[]}});
+      remember({selections:{types:raw==="paid"?["售卖","寄售"]:[]}});
     }
     filter();
   }

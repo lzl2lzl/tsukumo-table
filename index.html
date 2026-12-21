@@ -14,57 +14,32 @@
         <p class="booth-number"><span>CP33</span> 叁U23</p>
         <h1 tabindex="-1"><span>月云社长</span><span>才不会这么可爱</span></h1>
         <p class="booth-banner">月云特别企划<br><span>~~~怦然心动~~~</span></p>
+
         <nav class="screen-buttons" aria-label="首页入口">
-          <button class="primary-button" type="button" data-destination="booth" data-play-intro>
+          <button class="primary-button" type="button" data-destination="guide" data-play-intro>
             <span class="menu-icon" aria-hidden="true">✦</span>
-            <span>进入摊位</span>
+            <span>逛摊位<small>横屏看摊桌</small></span>
           </button>
-          <button type="button" data-destination="guide">
-            <span class="menu-icon" aria-hidden="true">⟳</span>
-            <span>摊位导览<small>横屏看</small></span>
+          <button type="button" data-destination="games">
+            <span class="menu-icon" aria-hidden="true">♪</span>
+            <span>玩游戏<small>现场试玩</small></span>
           </button>
-          <button type="button" data-destination="guestbook">
+          <button type="button" data-destination="cp33/guestbook">
             <span class="menu-icon" aria-hidden="true">✎</span>
-            <span>评价与留言</span>
+            <span>写留言<small>给摊主的话</small></span>
           </button>
         </nav>
+        <nav class="secondary" aria-label="更多"><a href="#extras">更多作品</a><a href="#about">关于我们</a></nav>
       </div>
     </header>
-
     <main>
-      <section id="booth" class="screen" data-screen="booth" hidden>
-        <nav class="screen-nav" aria-label="返回"><a href="#entrance">← 回到首页</a></nav>
-        <div class="screen-content booth-menu">
-          <p class="booth-number"><span>CP33</span> 叁U23</p>
-          <h2 tabindex="-1">月云社长才不会这么可爱</h2>
-          <nav class="screen-buttons" aria-label="摊位入口">
-            <button class="primary-button" type="button" data-destination="desk">
-              <span class="menu-icon" aria-hidden="true">▤</span>
-              <span>桌上的制品</span>
-            </button>
-            <button type="button" data-destination="guide">
-              <span class="menu-icon" aria-hidden="true">⟳</span>
-              <span>摊位导览<small>横屏看</small></span>
-            </button>
-            <button type="button" data-destination="extras">
-              <span class="menu-icon" aria-hidden="true">♡</span>
-              <span>赞助与其他游戏</span>
-            </button>
-            <button type="button" data-destination="guestbook">
-              <span class="menu-icon" aria-hidden="true">✎</span>
-              <span>评价与留言</span>
-            </button>
-          </nav>
-        </div>
-      </section>
-
-      <section id="desk" class="screen desk" data-screen="desk" hidden>
+      <section id="desk" class="screen desk" data-screen="guide" hidden>
         <nav class="screen-nav" aria-label="桌面导航">
-          <a href="#booth" data-back>← 上一步</a>
-          <button class="desk-guide-button" type="button" data-destination="guide">⟳ 横屏导览</button>
-          <a href="#booth">回到摊位</a>
+          <a href="#games">玩游戏</a>
+          <a href="#cp33/guestbook">写留言</a>
+          <a href="#entrance">回首页</a>
         </nav>
-        <h2 id="desk-heading" tabindex="-1">桌上的制品</h2>
+        <h2 id="desk-heading" tabindex="-1">叁U23 · 逛摊位</h2>
         <div id="rotate-prompt" class="rotate-prompt" hidden>
           <div class="rotation-demo" aria-hidden="true">
             <span class="phone-icon"></span>
@@ -72,9 +47,9 @@
             <span class="phone-icon sideways"></span>
           </div>
           <h3>请把手机横过来</h3>
-          <p>把手机向左或向右转 90°，让长边朝左右。画面转过来后，摊桌会自动出现。</p>
+          <p>把手机向左或向右转 90°，就能对照现场的两排制品。点任意一件，看价格或领取条件。</p>
           <p class="rotate-help">画面没转的话，在手机的快捷面板关闭方向锁定，或开启自动旋转。</p>
-          <button id="portrait-guide" class="item-action" type="button">先用竖屏看</button>
+          <a href="#games">先去玩游戏</a>
         </div>
         <div id="desk-display">
           <div id="tabletop-wrap" class="tabletop-wrap" aria-label="按现场顺序摆放的制品">
@@ -83,7 +58,7 @@
               <div id="desk-front" class="desk-row desk-front" role="group" aria-label="前排"></div>
             </div>
           </div>
-          <div id="guide-controls" class="guide-controls" hidden>
+          <div id="guide-controls" class="guide-controls">
             <p id="guide-step" aria-live="polite"></p>
             <div class="guide-actions">
               <button id="guide-previous" class="item-action" type="button">上一件</button>
@@ -94,29 +69,66 @@
         </div>
       </section>
 
-      <section id="extras" class="screen" data-screen="extras" hidden>
-        <nav class="screen-nav" aria-label="返回">
-          <a href="#booth" data-back>← 上一步</a>
-          <a href="#booth">回到摊位</a>
-        </nav>
-        <h2 tabindex="-1">赞助与其他游戏</h2>
-        <section class="screen-section" aria-labelledby="sponsor-heading">
-          <h3 id="sponsor-heading">明信片赞助</h3>
-          <p>感谢 @郁川拾 和 @兰澜 友情赞助明信片。</p>
-        </section>
-        <section class="screen-section" aria-labelledby="online-heading">
-          <h3 id="online-heading">小游戏和线上作品</h3>
-          <div id="online-items" class="online-items"></div>
-        </section>
-      </section>
 
-      <section id="guestbook" class="screen" data-screen="guestbook" hidden>
-        <nav class="screen-nav" aria-label="返回">
+      <section id="games" class="screen" data-screen="games" hidden>
+        <nav class="screen-nav" aria-label="页面导航">
           <a href="#entrance" data-back>← 上一步</a>
-          <a href="#booth">回到摊位</a>
+          <a href="#guide">逛摊位</a>
+          <a href="#entrance">回首页</a>
         </nav>
-        <h2 tabindex="-1">评价与留言</h2>
-        <p class="screen-section">留言入口准备中。</p>
+        <h2 tabindex="-1">玩游戏</h2>
+        <p id="game-return" hidden><a class="item-action" href="#guide" data-back>回到《玻璃鸟》领取条件</a></p>
+        <section class="screen-section">
+          <h3>士了小游戏</h3>
+          <div id="games-list" class="online-items"></div>
+        </section>
+        <section class="screen-section">
+          <h3>摊位电脑也能试玩</h3>
+          <div id="live-list" class="online-items"></div>
+        </section>
+        <p class="screen-section">想领《玻璃鸟》？开玩前请先跟摊主确认这场可参与领取的游戏。</p>
+        <a id="glass-link" class="item-action" href="#guide/glassBird">查看《玻璃鸟》领取条件</a>
+      </section>
+      <section id="extras" class="screen" data-screen="extras" hidden>
+        <nav class="screen-nav" aria-label="页面导航">
+          <a href="#entrance" data-back>← 上一步</a>
+          <a href="#guide">逛摊位</a>
+          <a href="#entrance">回首页</a>
+        </nav>
+        <h2 tabindex="-1">更多作品</h2>
+        <div id="online-items" class="online-items"></div>
+      </section>
+      <section id="about" class="screen" data-screen="about" hidden>
+        <nav class="screen-nav" aria-label="页面导航">
+          <a href="#entrance" data-back>← 上一步</a>
+          <a href="#guide">逛摊位</a>
+          <a href="#entrance">回首页</a>
+        </nav>
+        <h2 tabindex="-1">月云社长才不会这么可爱</h2>
+        <p class="screen-section">CP33 · 叁U23</p>
+        <p class="screen-section">这次的「月云特别企划」有月云了个人向的《玻璃鸟》，也有平行世界里的乐队 TSUKUMO99。</p>
+        <h3 class="screen-section">明信片赞助</h3>
+        <p>感谢 @郁川拾 和 @兰澜 友情赞助明信片。</p>
+        <nav class="secondary"><a href="#guide/postcards">看明信片</a><a href="#extras">更多作品</a></nav>
+      </section>
+      <section id="guestbook" class="screen" data-screen="cp33/guestbook" hidden>
+        <nav class="screen-nav" aria-label="页面导航">
+          <a href="#entrance" data-back>← 上一步</a>
+          <a href="#guide">逛摊位</a>
+          <a href="#entrance">回首页</a>
+        </nav>
+        <h2 tabindex="-1">CP33 留言板</h2>
+        <form id="note-form" class="screen-section">
+          <label for="note">这里的留言会公开给大家看。</label>
+          <textarea id="note" rows="4" maxlength="300" required placeholder="今天逛到这里……"></textarea>
+          <div class="item-actions">
+            <button class="item-action" type="submit">公开留言</button>
+            <button class="item-action" type="button" id="refresh">刷新留言</button>
+          </div>
+          <p id="post-result" role="status"></p>
+        </form>
+        <p id="load-result" role="status"></p>
+        <div id="messages"></div>
       </section>
     </main>
 
@@ -131,6 +143,7 @@
     <dialog id="item-dialog" aria-labelledby="item-title">
       <header class="dialog-header">
         <h2 id="item-title"></h2>
+        <a href="#entrance">首页</a>
         <button id="close-detail" class="dialog-close" type="button" aria-label="关闭详情" autofocus>×</button>
       </header>
       <div id="item-content" class="item-content"></div>

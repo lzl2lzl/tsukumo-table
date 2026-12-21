@@ -463,3 +463,50 @@ dialog::backdrop { background: #30263d8c; }
 .postcard-extras { display: grid; gap: .6rem; }
 .postcard-extras img { aspect-ratio: 16 / 9; object-fit: contain; }
 .postcard-note { margin-top: .75rem; }
+.secondary { display: flex; gap: 1.5rem; margin-top: .5rem; }
+.secondary a, #item-dialog .dialog-header a { min-height: 44px; display: grid; align-items: center; white-space: nowrap; }
+.screen-buttons .primary-button small { color: white; }
+.screen-buttons button { align-content: center; }
+#desk .screen-nav { justify-content: space-between; }
+.spot-tag { color: var(--accent); font-size: .77rem; line-height: 1.25; font-weight: 650; }
+.detail-tag { color: var(--accent); }
+.conditions h3 { font-size: 1rem; }
+.conditions p { border-bottom: 1px solid var(--line); padding: .5rem 0; }
+.conditions a { display: inline-block; margin-left: .65rem; }
+.detail-note { color: var(--muted); font-size: .94rem; }
+#game-return, #post-result, #load-result { margin-top: .75rem; }
+#guestbook textarea {
+  width: 100%;
+  display: block;
+  margin: .65rem 0;
+  font: inherit;
+  color: inherit;
+  border: 1px solid var(--line);
+  border-radius: .65rem;
+  padding: .65rem;
+}
+.message { margin-top: 1rem; padding: 1rem; background: var(--panel); border-radius: .6rem; }
+.message time { color: var(--muted); font-size: .85rem; }
+.message p { margin-top: .45rem; white-space: pre-wrap; overflow-wrap: anywhere; }
+@media (orientation: landscape) {
+  body[data-route="entrance"] { max-width: 52rem; }
+  .entrance-content { width: 100%; grid-template-columns: 1fr 1.1fr; align-items: center; gap: .55rem 1rem; }
+  .entrance h1 { font-size: clamp(1.6rem, 4.3vw, 2.65rem); }
+  .entrance .screen-buttons { grid-area: 1 / 2 / 3 / 3; }
+  .entrance .secondary { grid-area: 3 / 2; justify-content: center; }
+  #desk .screen-nav { justify-content: end; gap: 1rem; }
+  [data-route="guide"] .spot { gap: .16rem; padding: .24rem; }
+  [data-route="guide"] .spot-label { font-size: .8rem; line-height: 1.18; }
+  [data-route="guide"] .desk-front .spot-visual { height: clamp(2rem, 11svh, 6rem); }
+  [data-route="guide"] .desk-back .spot-visual { height: clamp(1.9rem, 10svh, 4.5rem); }
+  #guide-step { font-size: .88rem; }
+  #desk .tabletop { min-width: 0; }
+  #desk .desk-row { gap: .32rem; }
+  #desk .spot-tag { font-size: .73rem; }
+}
+@media (orientation: landscape) and (max-height: 345px) {
+  #desk { padding: 0 .5rem; }
+  #desk .spot-label { -webkit-line-clamp: 1; }
+  #desk .tabletop { padding: .28rem; }
+  #desk .spot-tag { font-size: .68rem; }
+}

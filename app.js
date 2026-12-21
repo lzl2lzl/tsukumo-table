@@ -215,8 +215,11 @@ function filter(){
   $("#grid").replaceChildren(...found.map(it=>{
     const a=makeElement("a","product");
     a.href="#item/"+it.id;
+    a.dataset.type=it.type;
     const img=it.cover?makeImage(it.cover,""):makeElement("span","placeholder",it.title);
-    a.append(img,makeElement("strong","",it.deskLabel||it.title),
+    const plate=makeElement("span","plate");
+    plate.append(img);
+    a.append(plate,makeElement("strong","",it.deskLabel||it.title),
       makeElement("small","",it.credit||it.author),makeElement("b","",it.tag));
     return a;
   }));
@@ -271,6 +274,10 @@ function links(selector,entries,source){
     const a=action("",source?gameUrl(it.url,source):it.url,true);
     a.className="game";
     const art=it.url===liveUrl?makeImage("assets/live-art.webp",""):makeElement("i","",it.icon);
+    if(art.tagName==="I"){
+      const symbols=["<svg viewBox=\"0 0 36 36\" width=\"28\" height=\"28\" fill=\"none\" stroke=\"currentColor\" stroke-linejoin=\"round\" stroke-linecap=\"round\" stroke-width=\"2.5\" aria-hidden=\"true\"><path d=\"M3 18Q12 3 26 15l7-5v16l-7-5Q12 33 3 18ZM13 11q4 7 0 14\"/><circle cx=\"9\" cy=\"17\" r=\"1\"/></svg>","<svg viewBox=\"0 0 36 36\" width=\"28\" height=\"28\" fill=\"none\" stroke=\"currentColor\" stroke-linejoin=\"round\" stroke-linecap=\"round\" stroke-width=\"2.5\" aria-hidden=\"true\"><path d=\"M3 22h30l-5 7H9zM17 21V4L6 17h11m4-9 9 9h-9zM5 33h26\"/></svg>","<svg viewBox=\"0 0 36 36\" width=\"28\" height=\"28\" fill=\"none\" stroke=\"currentColor\" stroke-linejoin=\"round\" stroke-linecap=\"round\" stroke-width=\"2.5\" aria-hidden=\"true\"><path d=\"m18 3 4 10 11 1-8 8 2 11-9-6-10 6 3-11-8-8 11-1Z\"/></svg>","<svg viewBox=\"0 0 36 36\" width=\"28\" height=\"28\" fill=\"none\" stroke=\"currentColor\" stroke-linejoin=\"round\" stroke-linecap=\"round\" stroke-width=\"2.5\" aria-hidden=\"true\"><path d=\"M4 16 18 4l14 12M8 14v17h7V21h6v10h7V14\"/></svg>"];
+      art.innerHTML=symbols[[...gameItems,...onlineItems].indexOf(it)]||"";
+    }
     const copy=makeElement("span");
     copy.append(makeElement("strong","",it.title+" ↗"),makeElement("small","",it.description));
     a.append(art,copy);
@@ -390,6 +397,7 @@ function render(){
   document.querySelectorAll("[data-screen]").forEach(el=>el.hidden=el.dataset.screen!==page);
   if(page==="stamp")stampGuide(history.state?.choice);
   if(item)showItem(item);
+  $("main nav a[href=\"#catalog\"]").hidden=page==="catalog"&&raw!=="paid";
   if(page==="catalog"){
     const state=history.state?.filters||["全部",0,raw==="guide/postcards"?2:0];
     type=state[0];$("#author").selectedIndex=state[1];$("#kind").selectedIndex=state[2];filter();

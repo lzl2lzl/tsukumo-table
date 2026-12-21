@@ -3,49 +3,54 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#faf6ff">
+<meta name="theme-color" content="#312061">
 <title>叁U23 · 月云社长才不会这么可爱 · CP33</title>
-<link rel="stylesheet" href="style.css?v=33e">
-<script defer src="app.js?v=33e"></script>
+<link rel="stylesheet" href="style.css?v=33f">
+<script defer src="app.js?v=33f"></script>
 </head>
 <body>
 <header data-screen="entrance">
-<nav><b>CP33　叁U23</b><a href="#extras">更多作品 ↗</a></nav>
+<nav><b><em>CP33</em> 叁U23</b><a href="#extras">更多作品 ↗</a></nav>
 <div class="home">
-<h1>月云社长<br>才不会这么可爱</h1>
-<button id="replay" aria-label="重播企划过场"><img src="assets/booth-characters.webp" alt=""><span>月云特别企划<br><strong>~~~怦然心动~~~</strong><small>▶ 重播</small></span></button>
-<div class="menu">
-<a href="#games"><i>✦</i>线上游玩</a>
-<a href="#catalog"><i>▤</i>展品目录</a>
-<a href="#event"><i>♬</i>现场活动</a>
+<div class="poster">
+<button id="replay" aria-label="重播企划过场">
+<span class="sign">月云特别企划<small>~~~怦然心动~~~</small></span>
+<span class="play">▶ 重播</span>
+</button>
+<h1><span>月云社长</span><span>才不会这么可爱</span></h1>
 </div>
-<div class="shortcuts"><a href="#stamp"><svg width="28" height="28" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 23v-5h7q2-2 0-6c-6-13 14-13 8 0q-2 4 0 6h7v5zM6 27h20"/></svg>集章</a><a href="#cp33/guestbook">💬 留言板 <span id="total"></span></a></div>
-<a href="#about">关于我们</a>
+<div class="menu">
+<a href="#games"><svg viewBox="0 0 36 36" width="28" height="28" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="2.5" aria-hidden="true"><path d="M10 10h16c5 0 7 8 8 16 0 5-4 6-7 2l-3-4H12l-3 4c-3 4-7 3-7-2 1-8 3-16 8-16Z"/><path d="M8 17h7m-3.5-3.5v7M18 10V6h5"/><circle cx="23" cy="18.5" r="1"/><circle cx="27" cy="15" r="1"/></svg>线上游玩</a>
+<a href="#catalog"><svg viewBox="0 0 36 36" width="28" height="28" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="2.5" aria-hidden="true"><path d="M18 10Q11 5 3 8v21q8-3 15 2 7-5 15-2V8q-8-3-15 2Zm0 0v21M8 14l5 1m-5 5 5 1m10-6 5-1m-5 7 5-1"/></svg>展品目录</a>
+<a href="#event"><svg viewBox="0 0 36 36" width="28" height="28" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="2.5" aria-hidden="true"><rect x="12" y="3" width="12" height="20" rx="6"/><path d="M7 15a11 11 0 0 0 22 0M18 26v6m-6 0h12M12 11h4m-4 5h4"/></svg>现场活动</a>
+</div>
+<div class="shortcuts"><a href="#stamp"><svg viewBox="0 0 36 36" width="28" height="28" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="2.5" aria-hidden="true"><path d="M5 26v-6h7q3-2 1-7C7 0 29 0 23 13q-2 5 1 7h7v6zM6 31h24"/></svg>集章</a><a href="#cp33/guestbook"><svg viewBox="0 0 36 36" width="28" height="28" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="2.5" aria-hidden="true"><rect x="3" y="7" width="30" height="22" rx="3"/><path d="M4 9l14 11L32 9M4 27l10-10m8 0 10 10"/></svg>留言板 <span id="total"></span></a></div>
+<a class="about" href="#about">关于我们</a>
 </div>
 </header>
 <main hidden>
-<nav><button id="back">← 上一步</button><a href="#catalog">展品目录</a><a href="#entrance">回首页</a></nav>
+<nav><button id="back">← 上一步</button><a href="#catalog">展品目录</a><a href="#entrance"><svg viewBox="0 0 36 36" width="28" height="28" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="2.5" aria-hidden="true"><path d="M4 16 18 4l14 12M8 14v17h7V21h6v10h7V14"/></svg>首页</a></nav>
 <section data-screen="catalog" hidden>
-<h2>展品目录</h2>
+<h2><svg viewBox="0 0 36 36" width="28" height="28" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="2.5" aria-hidden="true"><path d="M18 10Q11 5 3 8v21q8-3 15 2 7-5 15-2V8q-8-3-15 2Zm0 0v21M8 14l5 1m-5 5 5 1m10-6 5-1m-5 7 5-1"/></svg>展品目录</h2>
 <div id="filters"><div id="types"></div><div class="row"><label>作者<select id="author"></select></label><label>种类<select id="kind"></select></label><button id="reset">重置</button></div></div>
 <p id="count" role="status"></p><div id="grid"></div>
 <p>想留给我们的无料，可以放在桌子后排右侧的收无料盒里。</p>
 </section>
 <section data-screen="item" hidden><h2 id="item-title"></h2><div id="item-content"></div></section>
 <section data-screen="games" hidden>
-<h2>线上游玩</h2>
+<h2><svg viewBox="0 0 36 36" width="28" height="28" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="2.5" aria-hidden="true"><path d="M10 10h16c5 0 7 8 8 16 0 5-4 6-7 2l-3-4H12l-3 4c-3 4-7 3-7-2 1-8 3-16 8-16Z"/><path d="M8 17h7m-3.5-3.5v7M18 10V6h5"/><circle cx="23" cy="18.5" r="1"/><circle cx="27" cy="15" r="1"/></svg>线上游玩</h2>
 <a id="game-return" href="#item/glassBird">查看《玻璃鸟》领取条件 →</a>
 <p>点作品另开页面，玩完可以关闭游戏页或点「回摊位」。想领《玻璃鸟》的话，请先和摊主确认可参与的游戏。</p>
 <div id="games-list"></div><a href="#item/live">看看乐队红海报 →</a>
 </section>
 <section data-screen="event" hidden>
-<p>CP33　·　现场活动</p><h2>念台词小游戏</h2>
-<p>在摊位和朋友一起挑角色，大声念出喜欢的《IDOLiSH7》台词。一个人来也可以！念完请找摊主确认可领取的无料。</p>
+<p class="eyebrow">CP33　·　现场活动</p><h2><svg viewBox="0 0 36 36" width="28" height="28" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="2.5" aria-hidden="true"><rect x="12" y="3" width="12" height="20" rx="6"/><path d="M7 15a11 11 0 0 0 22 0M18 26v6m-6 0h12M12 11h4m-4 5h4"/></svg>念台词小游戏</h2>
+<div class="scene" aria-hidden="true"></div><p>在摊位和朋友一起挑角色，大声念出喜欢的《IDOLiSH7》台词。一个人来也可以！念完请找摊主确认可领取的无料。</p>
 <p>等摊主招呼你，再一起点下面的按钮。</p><a class="action" href="#draw">和摊主一起开始 →</a>
 <p><a href="#item/zero">看看《谎言会在零点破碎》的领取方式</a></p>
 </section>
 <section data-screen="draw" hidden>
-<h2>念台词小游戏</h2>
+<h2><svg viewBox="0 0 36 36" width="28" height="28" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="2.5" aria-hidden="true"><rect x="12" y="3" width="12" height="20" rx="6"/><path d="M7 15a11 11 0 0 0 22 0M18 26v6m-6 0h12M12 11h4m-4 5h4"/></svg>念台词小游戏</h2>
 <label>一起念台词的人数<select id="players"></select></label>
 <p>每人选一个角色，也可以只选想演的角色，剩下的交给抽签。</p>
 <div id="roles"></div>
@@ -56,14 +61,14 @@
 <button id="pick">抽一段</button> <button id="manual">自己选</button>
 <div id="script-result" role="status"></div></details><button id="again">下一组 · 重新选择</button>
 </section>
-<section data-screen="stamp" hidden><h2>集章指引</h2><span class="stamps"><span class="stamp first" role="img" aria-label="第一款印章"></span><span class="stamp second" role="img" aria-label="第二款印章"></span></span>
+<section data-screen="stamp" hidden><h2><svg viewBox="0 0 36 36" width="28" height="28" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="2.5" aria-hidden="true"><path d="M5 26v-6h7q3-2 1-7C7 0 29 0 23 13q-2 5 1 7h7v6zM6 31h24"/></svg>集章指引</h2><span class="stamps"><span class="stamp first" role="img" aria-label="第一款印章"></span><span class="stamp second" role="img" aria-label="第二款印章"></span></span>
 <div id="stamp-guide"></div></section>
-<section data-screen="extras" hidden><h2>更多作品</h2><p>这次没带到展会的作品，回家也可以玩。</p><div id="online-items"></div><a href="#about">关于我们 →</a></section>
+<section data-screen="extras" hidden><h2><svg viewBox="0 0 36 36" width="28" height="28" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="2.5" aria-hidden="true"><path d="m18 3 4 10 11 1-8 8 2 11-9-6-10 6 3-11-8-8 11-1Z"/></svg>更多作品</h2><p>这次没带到展会的作品，回家也可以玩。</p><div id="online-items"></div><a href="#about">关于我们 →</a></section>
 <section data-screen="about" hidden><h2>月云社长才不会这么可爱</h2><p>CP33 · 叁U23</p><p>这次的「月云特别企划」有月云了个人向的《玻璃鸟》，也有平行世界里的乐队 TSUKUMO99。</p><p>感谢 @郁川拾 和 @兰澜 友情赞助明信片。</p><p><a href="#catalog">去看展品</a>　<a href="#extras">更多作品</a>　<a href="#cp33/guestbook">写留言</a></p></section>
 
 <section id="guestbook" class="screen" data-screen="cp33/guestbook" hidden>
 
-        <p>CP33　·　留言板</p>
+        <p class="eyebrow"><svg viewBox="0 0 36 36" width="28" height="28" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="2.5" aria-hidden="true"><rect x="3" y="7" width="30" height="22" rx="3"/><path d="M4 9l14 11L32 9M4 27l10-10m8 0 10 10"/></svg> CP33 留言板</p>
         <h2 tabindex="-1">喜欢了了就要<span style="display:block">大声说出来！！！</span></h2>
         <form id="note-form" class="screen-section">
           <label>你的名字

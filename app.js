@@ -340,16 +340,6 @@ function assign(random){
 $("#random").onclick=()=>assign(true);
 $("#choose").onclick=()=>assign(false);
 
-const reveal=$("#booth-reveal");
-let introTimer;
-function replay(){
-  if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;
-  clearTimeout(introTimer);
-  reveal.hidden=false;
-  introTimer=setTimeout(()=>reveal.hidden=true,1200);
-}
-$("#replay").onclick=replay;
-reveal.onclick=()=>reveal.hidden=true;
 history.scrollRestoration="manual";
 let current="",poll;
 
@@ -392,7 +382,6 @@ function render(){
   else if(!["catalog","games","event","draw","extras","about","stamp","receipt","cp33/guestbook"].includes(page))page="entrance";
   current=page;
   clearInterval(poll);
-  reveal.hidden=true;
   $("main").hidden=page==="entrance";
   document.querySelectorAll("[data-screen]").forEach(el=>el.hidden=el.dataset.screen!==page);
   if(page==="stamp")stampGuide(history.state?.choice);
@@ -440,11 +429,9 @@ document.addEventListener("click",e=>{
       updateRecipient();
     }else postResult.textContent="已保留草稿，请确认收件人和留言内容。";
   }
-  const intro=current==="entrance"&&a.hash==="#catalog";
   history.replaceState({...history.state,y:scrollY},"");
   history.pushState({from:location.hash||"#entrance"},"",a.hash);
   render();
-  if(intro)replay();
 });
 window.addEventListener("popstate",render);
 window.addEventListener("pageshow",e=>{if(e.persisted)render()});

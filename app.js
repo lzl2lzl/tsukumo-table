@@ -198,19 +198,32 @@ const byId = id => catalog.find(it=>it.id===id);
 function options(el, values){
   el.replaceChildren(...values.map(v=>new Option(v,v)));
 }
-options($("#author"),["全部作者",...authors]);
-options($("#kind"),["全部种类","本子","明信片","贴纸","海报"]);
-let type="全部";
-function filter(){
-  const author=$("#author"),kind=$("#kind");
-  $("#types").replaceChildren(...["全部","无料","售卖","寄售","待定"].map(t=>{
-    const btn=makeElement("button","",t);
-    btn.setAttribute("aria-pressed",t===type);
-    btn.onclick=()=>{type=t;filter()};
-    return btn;
+function selectButtons(selector,labels,selected,change){
+  const box=$(selector);
+  box.replaceChildren(...labels.map(label=>{
+    const b=makeElement("button","",label);
+    b.type="button";
+    b.setAttribute("aria-pressed",label==="全部"?!selected.length:selected.includes(label));
+    b.onclick=()=>{
+      const next=label==="全部"?[]:selected.includes(label)?selected.filter(x=>x!==label):[...selected,label];
+      change(next);
+
+    };
+    return b;
   }));
-  const found=catalog.filter(it=>(type==="全部"||it.type===type)&&
-    (!author.selectedIndex||it.author===author.value)&&(!kind.selectedIndex||it.kind===kind.value));
+}
+function remember(state){
+  history.replaceState({...history.state,...state},"");
+}
+function filter(){
+  const {types=[],kinds=[]}=history.state?.selections||{};
+  const set=values=>{remember({selections:{types,kinds,...values}});filter()};
+  selectButtons("#types",["全部","无料","售卖","寄售"],types,v=>set({types:v}));
+  selectButtons("#kinds",["全部","本子","明信片","贴纸","海报"],kinds,v=>set({kinds:v}));
+  const found=catalog.filter(it=>(!types.length||types.includes(it.type))&&(!kinds.length||kinds.includes(it.kind)));
+  $("#reset").disabled=!types.length&&!kinds.length;
+  $("#reset").onclick=()=>set({types:[],kinds:[]});
+
   $("#count").textContent=found.length ? "共 "+found.length+" 件" : "没有符合条件的展品，试试重置筛选。";
   $("#grid").replaceChildren(...found.map(it=>{
     const a=makeElement("a","product");
@@ -223,10 +236,7 @@ function filter(){
       makeElement("small","",it.credit||it.author),makeElement("b","",it.tag));
     return a;
   }));
-  if(location.hash==="#catalog") history.replaceState({...history.state,filters:[type,author.selectedIndex,kind.selectedIndex]},"");
 }
-$("#author").onchange=$("#kind").onchange=filter;
-$("#reset").onclick=()=>{type="全部";$("#author").selectedIndex=$("#kind").selectedIndex=0;filter()};
 function action(text,url,external=false){
   const a=makeElement("a","item-action",text);
   a.href=url;
@@ -284,7 +294,16 @@ function links(selector,entries,source){
     return a;
   }));
 }
-links("#online-items",onlineItems);
+function renderGames(archive){
+  const source=history.state?.from?.endsWith("/glassBird")?"item/glassBird":"games";
+  $("#game-types").replaceChildren(...["本次参展游戏","历史发布"].map((label,i)=>{
+    const button=makeElement("button","",label);
+    button.setAttribute("aria-pressed",Boolean(i)===archive);
+    button.onclick=()=>{remember({archive:Boolean(i)});renderGames(Boolean(i))};
+    return button;
+  }));
+  links("#games-list",archive?onlineItems:[...gameItems,liveGame],archive?null:source);
+}
 const roles=["月云了","宇都木士郎","狗丸透真","亥清悠","枣巳波","御堂虎於","和泉一织","二阶堂大和","和泉三月","四叶环","逢坂壮五","六弥凪","七濑陆","八乙女乐","九条天","十龙之介","百","千","小鸟游纺","大神万理","姊鹭薰","冈崎凛人"];
 const players=$("#players"),cast=$("#cast");
 options(players,roles.map((_,i)=>(i+1)+" 人"));
@@ -347,12 +366,12 @@ const stampWays=[
   ["任意消费","挑选本摊制品或寄售本，在摊位完成任意一笔消费。","查看售卖与寄售","#paid"],
   ["摊位线上游戏通关","选择摊位线上游戏，通关后保留通关画面给摊主看。","去线上游玩","#games"],
   ["台词复读","等摊主招呼后，选择人数和角色，在摊位念出台词。","去念台词小游戏","#event"],
-  ["写下月云了相关留言","写下和月云了有关的留言，公开或不公开都可以。发送后可只出示回执。","给月云了留言","#cp33/guestbook"]
+  ["写下月云了相关留言","写下和月云了有关的留言，公开或不公开都可以。发送后可只出示回执。","给月云了留言","#cp33/write"]
 ];
 function stampGuide(choice){
   const box=$("#stamp-guide");
   const way=stampWays[choice];
-  box.replaceChildren(makeElement("h3","","① 四选一，完成任意一项即可"));
+  box.replaceChildren(makeElement("h3","","集章条件 · 四选一"));
   const buttons=makeElement("div","ways");
   stampWays.forEach(([label],i)=>{
     const b=makeElement("button","",label);
@@ -368,64 +387,58 @@ function stampGuide(choice){
   if(!way)return;
   const step=makeElement("div","paper");
   step.id="next-step";
-  step.append(makeElement("h3","","② "+way[0]),makeElement("p","",way[1]),action(way[2]+" →",way[3]),
-    makeElement("h3","","③ 找摊主集章"),makeElement("p","","回到叁U23，告诉摊主你完成了哪一项，就可以集章啦！"));
-  if(choice===3&&!$("#receipt-link").hidden)step.append(action("只出示留言回执","#receipt"));
+  step.append(makeElement("p","",way[1]),action(way[2]+" →",way[3]));
   box.append(step);
 }
 function render(){
   const raw=location.hash.slice(1);
-  let page=({guide:"catalog",desk:"catalog",booth:"catalog",guestbook:"cp33/guestbook","guide/postcards":"catalog",paid:"catalog"})[raw]||raw;
+  let page=({extras:"games",guide:"catalog",desk:"catalog",booth:"catalog",guestbook:"cp33/guestbook","guide/postcards":"catalog",paid:"catalog"})[raw]||raw;
   const item=/^(guide|item)\//.test(page)&&byId(page.split("/")[1]);
   if(page==="receipt"&&$("#receipt-link").hidden)page="cp33/guestbook";
   if(item)page="item";
-  else if(!["catalog","games","event","draw","extras","about","stamp","receipt","cp33/guestbook"].includes(page))page="entrance";
+  else if(!["catalog","games","event","draw","cp33/write","about","stamp","receipt","cp33/guestbook"].includes(page))page="entrance";
   current=page;
   clearInterval(poll);
   $("main").hidden=page==="entrance";
   document.querySelectorAll("[data-screen]").forEach(el=>el.hidden=el.dataset.screen!==page);
   if(page==="stamp")stampGuide(history.state?.choice);
   if(item)showItem(item);
-  $("main nav a[href=\"#catalog\"]").hidden=page==="catalog"&&raw!=="paid";
+  $("main nav a[href=\"#catalog\"]").hidden=page!=="item";
   if(page==="catalog"){
-    const state=history.state?.filters||["全部",0,raw==="guide/postcards"?2:0];
-    type=state[0];$("#author").selectedIndex=state[1];$("#kind").selectedIndex=state[2];filter();
-    if(raw==="paid"){
-      $("#types").hidden=true;$("#filters").hidden=true;
-      const list=[...$("#grid").children];
-      list.forEach((a,i)=>{if(!["售卖","寄售"].includes(catalog[i].type))a.remove()});
-      $("#count").textContent="售卖与寄售";
-    }else $("#types").hidden=$("#filters").hidden=false;
+    if(!history.state?.selections){
+      remember({selections:{types:raw==="paid"?["售卖","寄售"]:[],kinds:raw==="guide/postcards"?["明信片"]:[]}});
+    }
+    filter();
   }
   if(page==="draw"&&history.state?.from==="#event")$("#again").click();
-  if(page==="games"){
-    const glass=/\/(glassBird)$/.test(history.state?.from||"");
-    links("#games-list",[...gameItems,liveGame],glass?"item/glassBird":"games");
-    $("#game-return").textContent=glass?"← 回到《玻璃鸟》领取条件":"查看《玻璃鸟》领取条件 →";
-    $("#game-return").toggleAttribute("data-back",glass);
-  }
+  if(page==="games")renderGames(history.state?.archive??(raw==="extras"));
   if(page==="cp33/guestbook"){
+    selectedTargets=history.state?.targets||[];
+    showMessages();
     loadMessages();
     poll=setInterval(()=>{if(!document.hidden&&!reading)loadMessages()},10000);
   }
   if(page==="entrance")loadMessages();
-  document.title=(page==="entrance"?"月云社长才不会这么可爱":document.querySelector("[data-screen]:not([hidden]) h2").textContent)+" · 叁U23 · CP33";
+  document.title=(page==="entrance"?"月云社长才不会这么可爱！":document.querySelector("[data-screen]:not([hidden]) h2").textContent)+" · 叁U23 · CP33";
   window.scrollTo(0,history.state?.y||0);
 }
 function back(){
   if(history.state?.from)history.back();
-  else {history.replaceState({}, "",current==="item"?"#catalog":"#entrance");render()}
+  else {history.replaceState({}, "",current==="item"?"#catalog":current==="cp33/write"?"#cp33/guestbook":"#entrance");render()}
 }
 $("#back").onclick=back;
 document.addEventListener("click",e=>{
   const a=e.target.closest("a[href^='#']");
   if(!a||e.ctrlKey||e.metaKey||e.shiftKey)return;
   e.preventDefault();
-  if(a.hasAttribute("data-back"))return back();
+  if(current==="cp33/write"&&note.readOnly)return;
   if(a.hash===location.hash)return;
-  if(current==="stamp"&&a.hash==="#cp33/guestbook"){
+  if(a.hash==="#cp33/write"){
+    postResult.textContent="";
     if(!note.value.trim()){
-      noteForm.elements.recipient.value="月云了";
+      const target=current==="stamp"?"月云了":current==="cp33/guestbook"&&selectedTargets.length===1?selectedTargets[0]:null;
+      noteForm.querySelectorAll("input[type=radio]").forEach(r=>r.checked=r.name==="recipient"&&r.value===target);
+      $("#success").textContent="";
       updateRecipient();
     }else postResult.textContent="已保留草稿，请确认收件人和留言内容。";
   }
@@ -448,7 +461,7 @@ const messages = document.querySelector("#messages");
 const nickname=$("#nickname");
 const recipient=()=>noteForm.elements.recipient.value;
 function updateRecipient(){
-  note.placeholder="想对"+recipient()+"说……";
+  note.placeholder=recipient()?"想对"+recipient()+"说……":"写下想说的话……";
 }
 noteForm.addEventListener("change",e=>{
   if(e.target.name!=="recipient")return;
@@ -456,68 +469,99 @@ noteForm.addEventListener("change",e=>{
 });
 updateRecipient();
 const visibility=()=>noteForm.elements.visibility.value;
-function audience(){
-  const mode=visibility();
-  const send=noteForm.querySelector("button[type=submit]");
-  send.disabled=!mode;
-  send.textContent=mode==="private"?"发送不公开留言":mode==="public"?"发布公开留言":"选择可见范围";
-  $("#audience").textContent=mode==="private"?"不会出现在留言板上，仅由北极天鹅不定期查看。":
-    mode==="public"?"名字、收件人和留言会公开给所有访客。":"请选择公开或不公开。不公开留言仅由北极天鹅不定期查看。";
-}
-noteForm.addEventListener("change",e=>{if(e.target.name==="visibility")audience()});
-window.addEventListener("pageshow",audience);
-audience();
+const targets=Array.from(noteForm.elements.recipient,r=>r.value);
+let selectedTargets=[];
+let entriesCache=null;
 let pending;
-let requestNumber = 0;
-
-let reading=false, lastMessages;
-async function loadMessages() {
-  const number = ++requestNumber;
+let requestNumber=0;
+let reading=false;
+let successTimer;
+function showMessages(preserve=false){
+  const previous=[...messages.children].find(el=>el.getBoundingClientRect().bottom>60);
+  const oldTop=previous?.getBoundingClientRect().top;
+  selectButtons("#recipients-filter",["全部",...targets],selectedTargets,next=>{
+    selectedTargets=next;
+    remember({targets:next});
+    showMessages();
+  });
+  if(!entriesCache)return;
+  const visible=entriesCache.filter(e=>!selectedTargets.length||selectedTargets.includes(e.to));
+  loadResult.textContent=visible.length+" 条公开留言";
+  messages.replaceChildren();
+  if(!visible.length)messages.append(makeElement("p","note",selectedTargets.length?"还没有写给所选收件人的公开留言。":"还没有公开留言。"));
+  for(const entry of visible){
+    const article=makeElement("article","message");
+    article.dataset.id=entry.id;
+    const time=new Date(entry.time).toLocaleString("zh-CN",{dateStyle:"medium",timeStyle:"short"});
+    article.append(makeElement("strong",null,(entry.name||"匿名")+(entry.to?" 对 "+entry.to+" 说":"")),
+      makeElement("p",null,entry.text),makeElement("time",null,time));
+    messages.append(article);
+  }
+  if(preserve&&previous&&scrollY>150){
+    const next=[...messages.children].find(el=>el.dataset.id===previous.dataset.id);
+    if(next)scrollBy(0,next.getBoundingClientRect().top-oldTop);
+  }
+}
+async function loadMessages(){
+  const number=++requestNumber;
   reading=true;
-  try {
-    const response = await fetch(boardUrl, { signal: AbortSignal.timeout(12000) });
-    if (!response.ok) throw new Error();
-    const entries = await response.json();
-    if (number !== requestNumber) return;
-
+  try{
+    const response=await fetch(boardUrl,{signal:AbortSignal.timeout(12000)});
+    if(!response.ok)throw Error();
+    const entries=await response.json();
+    if(number!==requestNumber)return;
     $("#total").textContent=entries.length||"";
-    loadResult.textContent=entries.length?"共 "+entries.length+" 条留言 · 自动更新":"还没有留言。";
-    const snapshot=JSON.stringify(entries);
-    if(snapshot===lastMessages)return;
-    lastMessages=snapshot;
-    const anchor=[...messages.children].find(el=>el.getBoundingClientRect().bottom>60);
-    const top=anchor?.getBoundingClientRect().top;
-    messages.replaceChildren();
-    for (const entry of entries) {
-      const article = makeElement("article", "message");
-      article.dataset.id=entry.id;
-      const time = new Date(entry.time).toLocaleString("zh-CN", { dateStyle: "medium", timeStyle: "short" });
-      const heading=(entry.name||"匿名")+(entry.to?" 对 "+entry.to+" 说":"");
-      article.append(makeElement("strong",null,heading),makeElement("p",null,entry.text),makeElement("time",null,time));
-      messages.append(article);
+    const changed=JSON.stringify(entriesCache)!==JSON.stringify(entries);
+    entriesCache=entries;
+    if(current==="cp33/guestbook"&&(changed||loadResult.dataset.error))showMessages(true);
+    delete loadResult.dataset.error;
+  }catch{
+    if(number===requestNumber){
+      loadResult.dataset.error="1";
+      loadResult.textContent="网络不稳定，稍后自动重试。";
     }
-    if(anchor&&scrollY>150){
-      const next=[...messages.children].find(el=>el.dataset.id===anchor.dataset.id);
-      if(next)scrollBy(0,next.getBoundingClientRect().top-top);
-    }
-  } catch {
-    if (number === requestNumber) loadResult.textContent = "暂时读不到留言，稍后会自动重试。";
-  } finally { if(number===requestNumber)reading=false }
+  }finally{if(number===requestNumber)reading=false}
+}
+function sent(){
+  postResult.textContent="";
+  noteForm.querySelectorAll('[name="visibility"]').forEach(radio=>radio.checked=false);
+  if(current!=="cp33/write")return;
+  const success=$("#success");
+  success.textContent="已送达";
+  clearTimeout(successTimer);
+  successTimer=setTimeout(()=>success.textContent="",4500);
+  if(history.state?.from==="#cp33/guestbook")history.back();
+  else{
+    history.replaceState({...history.state,y:0,targets:[]},"","#cp33/guestbook");
+    render();
+  }
 }
 
+noteForm.addEventListener("input",()=>{
+  if(note.readOnly)return;
+  postResult.textContent="";
+  noteForm.querySelectorAll("[aria-invalid]").forEach(el=>{
+    el.removeAttribute("aria-invalid");
+    el.removeAttribute("aria-describedby");
+  });
+});
 noteForm.addEventListener("submit", async event => {
   event.preventDefault();
   const text = note.value.trim();
   if(note.readOnly)return;
-  const name=nickname.value.trim()||"匿名";
+  const name=nickname.value.trim();
   const to=recipient();
-  if(!to||!text){
-    postResult.textContent=!to?"请选择收件人。":"请写下留言内容。";
-    (!to?noteForm.querySelector("[name=recipient]"):note).focus();
-    return;
-  }
   const mode=visibility();
-  if(!["private","public"].includes(mode))return;
+  function warn(field,message){
+    postResult.textContent=message;
+    field.focus();
+    field.setAttribute("aria-invalid","true");
+    field.setAttribute("aria-describedby","post-result");
+  }
+  if(!name||name.length>30)return warn(nickname,"请填写名字，最多 30 个字。");
+  if(!targets.includes(to))return warn(noteForm.elements.recipient[0],"请选择收件人。");
+  if(!text||text.length>300)return warn(note,"请填写留言，最多 300 个字。");
+  if(!["private","public"].includes(mode))return warn(noteForm.elements.visibility[0],"请选择公开留言或不公开留言。");
   const hiddenPost=mode==="private";
   if(pending?.visibility!==mode||pending.text!==text||pending.name!==name||pending.to!==to)
     pending={id:crypto.randomUUID(),name,to,text,visibility:mode};
@@ -532,14 +576,14 @@ noteForm.addEventListener("submit", async event => {
       body: JSON.stringify(pending), signal: AbortSignal.timeout(15000)
     });
     if (!response.ok || (await response.json()).id !== pending.id) throw new Error();
+    $("#receipt-link").hidden=to!=="月云了";
     if(to==="月云了"){
       $("#sent-time").textContent=new Date().toLocaleString("zh-CN");
       $("#receipt-link").hidden=false;
     }
     pending = null;
-    note.value = "";
-    postResult.textContent = hiddenPost?"已送达，仅由北极天鹅不定期查看。":"已发布到 CP33 留言板。";
-    if(!hiddenPost)await loadMessages();
+    nickname.value = note.value = "";
+    sent();
   } catch {
     postResult.textContent = "暂时无法确认是否发送成功。请稍等，或用原文重试。";
   } finally {

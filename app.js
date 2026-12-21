@@ -411,6 +411,20 @@ const note = document.querySelector("#note");
 const postResult = document.querySelector("#post-result");
 const loadResult = document.querySelector("#load-result");
 const messages = document.querySelector("#messages");
+const nickname=$("#nickname"), other=$("#other");
+const recipient=()=>noteForm.elements.recipient.value;
+function updateRecipient(){
+  const custom=recipient()==="custom";
+  other.hidden=other.disabled=!custom;
+  other.required=custom;
+  note.placeholder=custom?"写下想说的话……":"想对"+recipient()+"说……";
+}
+noteForm.addEventListener("change",e=>{
+  if(e.target.name!=="recipient")return;
+  updateRecipient();
+  if(!other.hidden)other.focus();
+});
+updateRecipient();
 let pending;
 let requestNumber = 0;
 
@@ -436,7 +450,8 @@ async function loadMessages() {
       const article = makeElement("article", "message");
       article.dataset.id=entry.id;
       const time = new Date(entry.time).toLocaleString("zh-CN", { dateStyle: "medium", timeStyle: "short" });
-      article.append(makeElement("time", null, time), makeElement("p", null, entry.text));
+      const heading=(entry.name||"匿名")+(entry.to?" 对 "+entry.to+" 说":"");
+      article.append(makeElement("strong",null,heading),makeElement("p",null,entry.text),makeElement("time",null,time));
       messages.append(article);
     }
     if(anchor&&scrollY>150){
@@ -444,16 +459,25 @@ async function loadMessages() {
       if(next)scrollBy(0,next.getBoundingClientRect().top-top);
     }
   } catch {
-    if (number === requestNumber) loadResult.textContent = "暂时读不到留言，请稍后刷新。";
+    if (number === requestNumber) loadResult.textContent = "暂时读不到留言，稍后会自动重试。";
   } finally { if(number===requestNumber)reading=false }
 }
 
 noteForm.addEventListener("submit", async event => {
   event.preventDefault();
   const text = note.value.trim();
-  if (!text || note.readOnly) return;
-  if (pending?.text !== text) pending = { id: crypto.randomUUID(), text };
-  note.readOnly = true;
+  if(note.readOnly)return;
+  const name=nickname.value.trim()||"匿名";
+  const to=recipient()==="custom"?other.value.trim():recipient();
+  if(!to||!text){
+    postResult.textContent=!to?"请写下收件人的名字。":"请写下留言内容。";
+    (!to?other:note).focus();
+    return;
+  }
+  if(pending?.text!==text||pending.name!==name||pending.to!==to)
+    pending={id:crypto.randomUUID(),name,to,text};
+  nickname.readOnly=other.readOnly=note.readOnly=true;
+  noteForm.querySelector("fieldset").disabled=true;
   const button = noteForm.querySelector("button[type=submit]");
   button.disabled = true;
   postResult.textContent = "正在发布……";
@@ -468,12 +492,13 @@ noteForm.addEventListener("submit", async event => {
     postResult.textContent = "已发布到 CP33 留言板。";
     await loadMessages();
   } catch {
-    postResult.textContent = "暂时无法确认是否发布成功。请刷新查看，或用原文重试。";
+    postResult.textContent = "暂时无法确认是否发布成功。请稍等，或用原文重试。";
   } finally {
-    note.readOnly = false;
+    nickname.readOnly=other.readOnly=note.readOnly=false;
+    noteForm.querySelector("fieldset").disabled=false;
     button.disabled = false;
   }
 });
-document.querySelector("#refresh").addEventListener("click", loadMessages);
+
 
 render();

@@ -86,3 +86,19 @@ summary{color:#61389a;cursor:pointer;font-weight:bold}
 #cast{scroll-margin:75px}
 #again{margin-top:16px}
 @media(max-width:350px){nav,.row button{font-size:14px}button,select{padding-inline:7px}}
+
+#note-form{padding:16px;background:white;border-radius:18px}
+#note-form input:not([type=radio]){width:100%;font-family:inherit;font-size:16px;border:1px solid #d6c9ed;border-radius:12px;padding:12px;margin-top:6px}
+#note-form fieldset{margin:16px 0;padding:0;border:0;min-width:0}
+#note-form legend{font-size:14px;margin-bottom:6px}
+.recipients{display:flex;gap:5px}
+.recipients label{position:relative;flex:1 0 auto;cursor:pointer}
+.recipients input{position:absolute;opacity:0}
+.recipients span{display:block;text-align:center;padding:10px 2px;background:#f5f1fc;border-radius:12px}
+.recipients input:checked+span{background:#60388e;color:white}
+.recipients input:focus-visible+span{outline:2px solid #ae427c}
+#note-form button{width:100%;margin-top:12px}
+#note-form button:disabled{opacity:.55}
+#post-result:empty{margin:0}
+.message strong{display:block;color:#623d8f}
+.message time{display:block;font-size:12px;margin-top:8px}

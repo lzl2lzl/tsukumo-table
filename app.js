@@ -43,16 +43,6 @@ const items = {
     ],
     link: { label: "进入 TSUKUMO99 LIVE", url: liveUrl }
   },
-  postcards: {
-    tag: "无料 · 待定",
-    title: "无料明信片",
-    paragraphs: ["领取方式待定。"],
-    shelves: postcardShelves
-  },
-  "collection-box": {
-    title: "收无料盒",
-    paragraphs: ["想留给我们的无料，可以放在这里。"]
-  },
   stickers: {
     tag: "售卖 · 0.99r",
     title: "士了贴纸",
@@ -82,7 +72,6 @@ const items = {
   zero: {
     tag: "无料 · 有条件",
     title: "《谎言会在零点破碎》",
-    placeholder: "多喝热水",
     paragraphs: [
       "一位不愿透露姓名的狗丸透真粉丝。",
       "士了，A5，2.5W。无料本纯手搓形态。"
@@ -94,7 +83,6 @@ const items = {
   hearts: {
     tag: "领取待定",
     title: "《心意相通，从此刻开始》",
-    placeholder: "多喝热水",
     paragraphs: ["天悠酱崛起。", "天悠，A5。领取方式待定。"]
   },
   zool: {
@@ -118,8 +106,6 @@ const items = {
   }
 };
 
-const deskBack = ["live", "postcards", "collection-box"];
-const deskFront = ["stickers", "glassBird", "zero", "hearts", "zool", "detective"];
 
 const gameItems = [
   { icon: "✦", title: "钓鱼了了", description: "拿起鱼竿，把偶像钓进鱼篮。", url: "https://lzl2lzl.github.io/SHIRYO99-public/#/game/idol-fishing" },
@@ -131,13 +117,8 @@ const onlineItems = [
   { icon: "◇", title: "霸道桌宠他姓月", description: "月云了桌宠，提供 Windows 和 macOS 下载。", url: "https://lzl2lzl.github.io/tsukumo99-download/" }
 ];
 
-const dialog = document.querySelector("#item-dialog");
 const detailTitle = document.querySelector("#item-title");
 const detailBody = document.querySelector("#item-content");
-const postcardDialog = document.querySelector("#postcard-dialog");
-const postcardTitle = document.querySelector("#postcard-title");
-const postcardBody = document.querySelector("#postcard-content");
-
 function makeElement(tag, className, text) {
   const el = document.createElement(tag);
   if (className) el.className = className;
@@ -153,13 +134,6 @@ function makeImage(src, alt, className) {
   return img;
 }
 
-function makePostcardPicture(card, alt) {
-  const picture = makeElement("span", "postcard-picture");
-  picture.append(makeImage(card.image, alt));
-  if (card.credit) picture.append(makeElement("span", "postcard-credit", card.credit));
-  return picture;
-}
-
 function makePostcardDisclosure() {
   const disclosure = makeElement("details", "postcard-disclosure");
   const gallery = makeElement("div", "postcard-extras");
@@ -172,46 +146,6 @@ function makePostcardDisclosure() {
     });
   });
   return disclosure;
-}
-
-function showPostcard(card) {
-  postcardTitle.textContent = card.secret ? "其实还有三张" : card.title;
-  postcardDialog.dataset.secret = String(Boolean(card.secret));
-  const content = card.secret
-    ? makePostcardDisclosure()
-    : makePostcardPicture(card, card.title);
-  postcardBody.replaceChildren();
-  postcardBody.append(content);
-  postcardDialog.showModal();
-  postcardDialog.scrollTop = 0;
-}
-
-function makePostcardRack(shelves) {
-  const rack = makeElement("div", "postcard-rack");
-  shelves.forEach((shelf, index) => {
-    const row = makeElement("div", `postcard-row ${shelf.orientation}`);
-    if (!shelf.cards.length) {
-      row.className += " empty";
-      row.setAttribute("aria-hidden", "true");
-      rack.append(row);
-      return;
-    }
-    row.setAttribute("role", "group");
-    row.setAttribute("aria-label", `第 ${index + 1} 层`);
-    shelf.cards.forEach(card => {
-      const button = makeElement("button", "postcard");
-      button.type = "button";
-      button.setAttribute("aria-haspopup", "dialog");
-      button.setAttribute("aria-label", card.credit ? `${card.title}，${card.credit}` : card.title);
-      const picture = makePostcardPicture(card, "");
-      picture.setAttribute("aria-hidden", "true");
-      button.append(picture);
-      button.addEventListener("click", () => showPostcard(card));
-      row.append(button);
-    });
-    rack.append(row);
-  });
-  return rack;
 }
 
 function addPreview(actions, item) {
@@ -241,239 +175,236 @@ function addPreview(actions, item) {
   detailBody.append(preview);
 }
 
-function showItem(item) {
-  detailTitle.textContent = item.title;
-  detailBody.replaceChildren();
-  if (item.tag) detailBody.append(makeElement("strong", "detail-tag", item.tag));
-  if (item.conditions) {
-    const group = makeElement("section", "conditions");
-    group.append(makeElement("h3", null, "领取条件 · 满足任一即可"));
-    item.conditions.forEach((text, index) => {
-      const line = makeElement("p", null, text);
-      if (index === 0) {
-        const link = makeElement("a", null, "去玩游戏 →");
-        link.href = "#games";
-        line.append(link);
-      }
-      group.append(line);
+const $ = s => document.querySelector(s);
+const authors = ["本摊","不愿透露姓名的狗丸透真粉丝","天悠酱崛起","幽霊霊霊","妹妹头いいね！","郁川拾","兰澜"];
+const catalog = [];
+function register(id, author, kind, type, item=items[id]){
+  catalog.push({...item,id,author:authors[author],kind,type});
+}
+register("stickers",0,"贴纸","售卖");
+register("glassBird",0,"本子","无料");
+register("zero",1,"本子","无料");
+register("hearts",2,"本子","待定");
+register("zool",3,"本子","寄售");
+register("detective",4,"本子","寄售");
+register("live",0,"海报","无料");
+postcardShelves.flatMap(s=>s.cards).forEach((card,i)=>{
+  register("card"+i, [5,5,0,0,6,6,0][i],"明信片","无料",{
+    ...card,tag:"无料 · 领取待定",cover:card.image,
+    paragraphs:["约 10 × 15 cm · "+(i<4?"竖版":"横版")+"。领取方式待定。"]
+  });
+});
+const byId = id => catalog.find(it=>it.id===id);
+function options(el, values){
+  el.replaceChildren(...values.map(v=>new Option(v,v)));
+}
+options($("#author"),["全部作者",...authors]);
+options($("#kind"),["全部种类","本子","明信片","贴纸","海报"]);
+let type="全部";
+function filter(){
+  const author=$("#author"),kind=$("#kind");
+  $("#types").replaceChildren(...["全部","无料","售卖","寄售","待定"].map(t=>{
+    const btn=makeElement("button","",t);
+    btn.setAttribute("aria-pressed",t===type);
+    btn.onclick=()=>{type=t;filter()};
+    return btn;
+  }));
+  const found=catalog.filter(it=>(type==="全部"||it.type===type)&&
+    (!author.selectedIndex||it.author===author.value)&&(!kind.selectedIndex||it.kind===kind.value));
+  $("#count").textContent=found.length ? "共 "+found.length+" 件" : "没有符合条件的展品，试试重置筛选。";
+  $("#grid").replaceChildren(...found.map(it=>{
+    const a=makeElement("a","product");
+    a.href="#item/"+it.id;
+    const img=it.cover?makeImage(it.cover,""):makeElement("span","placeholder",it.title);
+    a.append(img,makeElement("strong","",it.deskLabel||it.title),
+      makeElement("small","",it.credit||it.author),makeElement("b","",it.tag));
+    return a;
+  }));
+  if(location.hash==="#catalog") history.replaceState({...history.state,filters:[type,author.selectedIndex,kind.selectedIndex]},"");
+}
+$("#author").onchange=$("#kind").onchange=filter;
+$("#reset").onclick=()=>{type="全部";$("#author").selectedIndex=$("#kind").selectedIndex=0;filter()};
+function action(text,url,external=false){
+  const a=makeElement("a","item-action",text);
+  a.href=url;
+  if(external){a.target="_blank";a.rel="noopener"}
+  return a;
+}
+function gameUrl(url,source){
+  const u=new URL(url);
+  u.searchParams.set("cp33",source);
+  return u.href;
+}
+function info(title,body){
+  const d=makeElement("details");
+  d.append(makeElement("summary","",title),makeElement("p","",body));
+  return d;
+}
+function showItem(it){
+  detailTitle.textContent=it.title;
+  detailBody.replaceChildren(makeElement("b","",it.tag+"　"+(it.credit||it.author)));
+  if(it.cover) detailBody.append(makeImage(it.cover,it.title,"cover"));
+  for(const p of it.paragraphs) if(p!==it.author+"。")detailBody.append(makeElement("p","",p));
+  if(it.secret) detailBody.append(makePostcardDisclosure());
+  if(it.conditions){
+    const box=makeElement("div","paper");
+    box.append(makeElement("h3","","领取条件 · 满足任一即可"));
+    it.conditions.forEach((t,i)=>{
+      const row=makeElement("p","",t+"　");
+      if(i===0)row.append(action("去玩游戏 →","#games"));
+      if(i===1)row.append(action("看售卖与寄售 →","#paid"));
+      if(i===2)row.append(info("怎么自证？","可以打开自己发布的相关作品给摊主看。"));
+      if(i===4)row.append(info("怎么交换？","带上自己的无料本来找摊主，具体作品可以当面聊。"));
+      box.append(row);
     });
-    detailBody.append(group);
+    detailBody.append(box);
   }
-  item.notes?.forEach(text => detailBody.append(makeElement("p", "detail-note", text)));
-  if (item.cover) detailBody.append(makeImage(item.cover, `${item.title}封面`, "item-cover"));
-  if (item.placeholder) detailBody.append(makeElement("div", "cover-placeholder", item.placeholder));
-
-  item.paragraphs?.forEach(text => detailBody.append(makeElement("p", null, text)));
-  if (item.shelves) detailBody.append(makePostcardRack(item.shelves));
-
-  if (item.link || item.preview) {
-    const actions = makeElement("div", "item-actions");
-    detailBody.append(actions);
-    if (item.link) {
-      const link = makeElement("a", "item-action", item.link.label);
-      link.href = item.link.url;
-      link.target = "_blank";
-      link.rel = "noopener";
-      actions.append(link);
-    }
-    if (item.preview) addPreview(actions, item);
+  for(const p of it.notes||[]) detailBody.append(makeElement("p","note",p));
+  if(it.id==="zero")detailBody.append(action("查看念台词活动 →","#event"));
+  const actions=makeElement("div","row");
+  detailBody.append(actions);
+  if(it.link) actions.append(action(it.link.label,it.id==="live"?gameUrl(liveUrl,"item/live"):it.link.url,true));
+  if(it.preview)addPreview(actions,it);
+}
+function links(selector,entries,source){
+  $(selector).replaceChildren(...entries.map(it=>{
+    const a=action("",source?gameUrl(it.url,source):it.url,true);
+    a.className="game";
+    const art=it.url===liveUrl?makeImage("assets/live-art.webp",""):makeElement("i","",it.icon);
+    const copy=makeElement("span");
+    copy.append(makeElement("strong","",it.title+" ↗"),makeElement("small","",it.description));
+    a.append(art,copy);
+    return a;
+  }));
+}
+links("#online-items",onlineItems);
+const roles=["月云了","宇都木士郎","狗丸透真","亥清悠","枣巳波","御堂虎於","和泉一织","二阶堂大和","和泉三月","四叶环","逢坂壮五","六弥凪","七濑陆","八乙女乐","九条天","十龙之介","百","千","小鸟游纺","大神万理","姊鹭薰","冈崎凛人"];
+const players=$("#players"),cast=$("#cast");
+options(players,roles.map((_,i)=>(i+1)+" 人"));
+function clearCast(){
+  cast.replaceChildren();
+  $("#script-panel").hidden=true;
+  $("#lines").value="";
+  $("#script-result").replaceChildren();
+}
+function pickLine(random){
+  const lines=$("#lines").value.split("\n").map(t=>t.trim()).filter(Boolean);
+  const result=$("#script-result");
+  result.replaceChildren();
+  if(!lines.length){result.textContent="请先填入候选台词。";return}
+  const show=t=>result.replaceChildren(makeElement("p","paper",t));
+  if(random)show(lines[Math.floor(Math.random()*lines.length)]);
+  else for(const t of lines){
+    const button=makeElement("button","",t);
+    button.onclick=()=>show(t);
+    result.append(button);
   }
-
-  dialog.showModal();
-  dialog.scrollTop = 0;
 }
-
-function renderDesk(selector, ids) {
-  const row = document.querySelector(selector);
-  ids.forEach(id => {
-    const item = items[id];
-    if (id === "collection-box") {
-      const box = makeElement("button", "collection-box", item.title);
-      box.type = "button";
-      box.dataset.item = id;
-      box.addEventListener("click", () => navigateTo(`guide/${id}`));
-      row.append(box);
-      return;
-    }
-
-    const spot = makeElement("button", "spot");
-    spot.type = "button";
-    spot.dataset.item = id;
-    const visual = makeElement("span", "spot-visual");
-    visual.setAttribute("aria-hidden", "true");
-    const image = item.thumbnail || item.cover;
-    if (image) {
-      const thumbnail = makeImage(image, "");
-      thumbnail.loading = "lazy";
-      visual.append(thumbnail);
-    } else if (item.placeholder) {
-      visual.append(makeElement("span", "cover-placeholder", item.placeholder));
-    } else {
-      visual.append(makeElement("span", "rack-placeholder"));
-    }
-    spot.append(visual, makeElement("span", "spot-label", item.deskLabel || item.title));
-    if (item.tag) spot.append(makeElement("span", "spot-tag", item.tag));
-    spot.addEventListener("click", () => navigateTo(`guide/${id}`));
-    row.append(spot);
-  });
+$("#pick").onclick=()=>pickLine(true);
+$("#manual").onclick=()=>pickLine(false);
+$("#lines").oninput=()=>$("#script-result").replaceChildren();
+function prepare(){
+  clearCast();
+  $("#roles").replaceChildren(...roles.slice(0,players.selectedIndex+1).map((_,i)=>{
+    const l=makeElement("label","","第 "+(i+1)+" 位");
+    const s=makeElement("select");
+    options(s,["随机角色",...roles,"其他角色（自己定）"]);
+    s.onchange=clearCast;
+    l.append(s);
+    return l;
+  }));
 }
-
-function backOrHome(fallback = "entrance") {
-  if (window.history.state?.cp33Previous) window.history.back();
-  else navigateTo(fallback);
+players.onchange=prepare;
+$("#again").onclick=()=>{players.selectedIndex=0;prepare();players.focus()};
+prepare();
+function assign(random){
+  const fixed=[...document.querySelectorAll("#roles select")].map(s=>s.selectedIndex?s.value:"");
+  if(!random&&fixed.includes("")){$("#script-panel").hidden=true;cast.textContent="请为每个人选好角色，或者点「抽取角色」补齐。";return}
+  const pool=roles.filter(r=>!fixed.includes(r));
+  const card=makeElement("div","paper");
+  card.append(makeElement("h3","","今天，由你来配音！"));
+  fixed.forEach((r,i)=>card.append(makeElement("p","","第 "+(i+1)+" 位　"+(r||pool.splice(Math.floor(Math.random()*pool.length),1)[0]))));
+  card.append(makeElement("p","","选一句这个角色的台词，和摊主面对面念出来吧！台词可以自选，也可以在下方填写后抽取。"));
+  cast.replaceChildren(card);
+  $("#script-panel").hidden=false;
+  $("#script-result").replaceChildren();
+  cast.scrollIntoView({block:"nearest"});
 }
+$("#random").onclick=()=>assign(true);
+$("#choose").onclick=()=>assign(false);
 
-function closeDetail() {
-  if (window.history.state?.cp33Previous === "guide") window.history.back();
-  else navigateTo("guide");
-}
-
-document.querySelector("#close-detail").addEventListener("click", closeDetail);
-dialog.addEventListener("cancel", event => {
-  event.preventDefault();
-  closeDetail();
-});
-document.querySelector("#close-postcard").addEventListener("click", () => postcardDialog.close());
-renderDesk("#desk-back", deskBack);
-renderDesk("#desk-front", deskFront);
-
-function renderLinks(selector, entries) {
-  const list = document.querySelector(selector);
-  entries.forEach(item => {
-    const link = makeElement("a", "online-link");
-    link.href = item.url;
-    link.target = "_blank";
-    link.rel = "noopener";
-    const icon = makeElement("span", "online-icon", item.icon);
-    icon.setAttribute("aria-hidden", "true");
-    link.append(icon, makeElement("strong", null, item.title), makeElement("span", "online-description", item.description));
-    list.append(link);
-  });
-}
-
-renderLinks("#online-items", onlineItems);
-renderLinks("#games-list", gameItems);
-renderLinks("#live-list", [liveGame]);
-const screens = Array.from(document.querySelectorAll("[data-screen]"));
-const routes = screens.map(screen => screen.dataset.screen);
-const reveal = document.querySelector("#booth-reveal");
-const landscape = window.matchMedia("(orientation: landscape)");
-const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
-const rotatePrompt = document.querySelector("#rotate-prompt");
-const deskDisplay = document.querySelector("#desk-display");
-const tabletopWrap = document.querySelector("#tabletop-wrap");
-
-const guideStatus = document.querySelector("#guide-step");
-const guidePrevious = document.querySelector("#guide-previous");
-const guideNext = document.querySelector("#guide-next");
-const guideTargets = Array.from(tabletopWrap.querySelectorAll("[data-item]"));
-let currentRoute;
+const reveal=$("#booth-reveal");
 let introTimer;
-let guideIndex = 0;
-let selectedId;
-
-function cancelReveal() {
-  window.clearTimeout(introTimer);
-  introTimer = undefined;
-  reveal.hidden = true;
+function replay(){
+  if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+  clearTimeout(introTimer);
+  reveal.hidden=false;
+  introTimer=setTimeout(()=>reveal.hidden=true,1200);
 }
-
-function selectGuideItem(index) {
-  guideIndex = index;
-  if (currentRoute === "guide") {
-    history.replaceState({ ...history.state, guideIndex }, "");
+$("#replay").onclick=replay;
+reveal.onclick=()=>reveal.hidden=true;
+history.scrollRestoration="manual";
+let current="",poll;
+function render(){
+  const raw=location.hash.slice(1);
+  let page=({guide:"catalog",desk:"catalog",booth:"catalog",guestbook:"cp33/guestbook","guide/postcards":"catalog",paid:"catalog"})[raw]||raw;
+  const item=/^(guide|item)\//.test(page)&&byId(page.split("/")[1]);
+  if(item)page="item";
+  else if(!["catalog","games","event","draw","extras","about","stamp","cp33/guestbook"].includes(page))page="entrance";
+  current=page;
+  clearInterval(poll);
+  reveal.hidden=true;
+  $("main").hidden=page==="entrance";
+  document.querySelectorAll("[data-screen]").forEach(el=>el.hidden=el.dataset.screen!==page);
+  if(item)showItem(item);
+  if(page==="catalog"){
+    const state=history.state?.filters||["全部",0,raw==="guide/postcards"?2:0];
+    type=state[0];$("#author").selectedIndex=state[1];$("#kind").selectedIndex=state[2];filter();
+    if(raw==="paid"){
+      $("#types").hidden=true;$("#filters").hidden=true;
+      const list=[...$("#grid").children];
+      list.forEach((a,i)=>{if(!["售卖","寄售"].includes(catalog[i].type))a.remove()});
+      $("#count").textContent="售卖与寄售";
+    }else $("#types").hidden=$("#filters").hidden=false;
   }
-  const target = guideTargets[index];
-  guideTargets.forEach(spot => spot.removeAttribute("aria-current"));
-  target.setAttribute("aria-current", "step");
-  const item = items[target.dataset.item];
-  const row = index < deskBack.length ? "后排" : "前排";
-  guideStatus.textContent = `${row} · ${item.deskLabel || item.title} (${index + 1}/${guideTargets.length})`;
-  guidePrevious.disabled = index === 0;
-  guideNext.textContent = index === guideTargets.length - 1 ? "回首页" : "下一件";
-
-  const spotBox = target.getBoundingClientRect();
-  const wrapBox = tabletopWrap.getBoundingClientRect();
-  tabletopWrap.scrollLeft += spotBox.left - wrapBox.left - (wrapBox.width - spotBox.width) / 2;
+  if(page==="draw"&&history.state?.from==="#event")$("#again").click();
+  if(page==="games"){
+    const glass=/\/(glassBird)$/.test(history.state?.from||"");
+    links("#games-list",[...gameItems,liveGame],glass?"item/glassBird":"games");
+    $("#game-return").textContent=glass?"← 回到《玻璃鸟》领取条件":"查看《玻璃鸟》领取条件 →";
+    $("#game-return").toggleAttribute("data-back",glass);
+  }
+  if(page==="cp33/guestbook"){
+    loadMessages();
+    poll=setInterval(()=>{if(!document.hidden&&!reading)loadMessages()},10000);
+  }
+  if(page==="entrance")loadMessages();
+  document.title=(page==="entrance"?"月云社长才不会这么可爱":document.querySelector("[data-screen]:not([hidden]) h2").textContent)+" · 叁U23 · CP33";
+  window.scrollTo(0,history.state?.y||0);
 }
-
-function syncOrientation() {
-  if (!currentRoute?.startsWith("guide")) return;
-  rotatePrompt.hidden = landscape.matches;
-  deskDisplay.hidden = !landscape.matches;
-  if (!landscape.matches) {
-    if (postcardDialog.open) postcardDialog.close();
-    if (dialog.open) dialog.close();
-    return;
-  }
-  selectGuideItem(guideIndex);
-  if (selectedId && !dialog.open) showItem(items[selectedId]);
+function back(){
+  if(history.state?.from)history.back();
+  else {history.replaceState({}, "",current==="item"?"#catalog":"#entrance");render()}
 }
-
-function renderScreen() {
-  const requested = window.location.hash.slice(1);
-  const alias = { booth: "guide", desk: "guide", guestbook: "cp33/guestbook" };
-  const path = Object.hasOwn(alias, requested) ? alias[requested] : requested;
-  const id = path.startsWith("guide/") ? path.slice(6) : "";
-  selectedId = Object.hasOwn(items, id) ? id : null;
-  const name = selectedId ? "guide" : routes.includes(path) ? path : "entrance";
-  const route = selectedId ? path : name;
-  if (route === currentRoute) return;
-  cancelReveal();
-  if (postcardDialog.open) postcardDialog.close();
-  if (dialog.open) dialog.close();
-  currentRoute = route;
-  const screen = screens.find(element => element.dataset.screen === name);
-  document.body.dataset.route = name;
-  screens.forEach(element => { element.hidden = element !== screen; });
-  if (name === "guide") {
-    guideIndex = selectedId ? guideTargets.findIndex(spot => spot.dataset.item === selectedId) : history.state?.guideIndex ?? 0;
-    syncOrientation();
-  }
-  if (name === "games") {
-    const returning = window.history.state?.cp33Previous === "guide/glassBird";
-    document.querySelector("#game-return").hidden = !returning;
-    document.querySelector("#glass-link").hidden = returning;
-  }
-  if (name === "cp33/guestbook") loadMessages();
-  window.scrollTo(0, 0);
-  if (!dialog.open) screen.querySelector("h1, h2").focus({ preventScroll: true });
-}
-
-function navigateTo(route) {
-  if (route === currentRoute) return;
-  if (currentRoute === "guide" && route.startsWith("guide/")) {
-    selectGuideItem(guideTargets.findIndex(spot => spot.dataset.item === route.slice(6)));
-  }
-  window.history.pushState({ cp33Previous: currentRoute }, "", `#${route}`);
-  renderScreen();
-}
-
-document.addEventListener("click", event => {
-  const control = event.target.closest("a[href^='#'], button[data-destination]");
-  if (!control || event.defaultPrevented || event.button !== 0 || event.ctrlKey
-      || event.metaKey || event.shiftKey || event.altKey) return;
-  const route = control.dataset.destination || control.getAttribute("href").slice(1);
-  if (!routes.includes(route) && !route.startsWith("guide/")) return;
-  event.preventDefault();
-
-  if (control.hasAttribute("data-back")) {
-    backOrHome(route);
-  } else if (control.hasAttribute("data-play-intro") && !reducedMotion.matches) {
-    if (introTimer !== undefined) return;
-    reveal.hidden = false;
-    introTimer = window.setTimeout(() => navigateTo(route), 1170);
-  } else {
-    navigateTo(route);
-  }
+$("#back").onclick=back;
+document.addEventListener("click",e=>{
+  const a=e.target.closest("a[href^='#']");
+  if(!a||e.ctrlKey||e.metaKey||e.shiftKey)return;
+  e.preventDefault();
+  if(a.hasAttribute("data-back"))return back();
+  if(a.hash===location.hash)return;
+  const intro=current==="entrance"&&a.hash==="#catalog";
+  history.replaceState({...history.state,y:scrollY},"");
+  history.pushState({from:location.hash||"#entrance"},"",a.hash);
+  render();
+  if(intro)replay();
+});
+window.addEventListener("popstate",render);
+window.addEventListener("pageshow",e=>{if(e.persisted)render()});
+document.addEventListener("visibilitychange",()=>{
+  if(!document.hidden&&["entrance","cp33/guestbook"].includes(current))loadMessages();
 });
 
-guidePrevious.addEventListener("click", () => selectGuideItem(guideIndex - 1));
-guideNext.addEventListener("click", () => {
-  if (guideIndex === guideTargets.length - 1) navigateTo("entrance");
-  else selectGuideItem(guideIndex + 1);
-});
-document.querySelector("#guide-detail").addEventListener("click", () => guideTargets[guideIndex].click());
 const boardUrl = "https://tsukumo-table-cp33.netlify.app/cp33/messages";
 const noteForm = document.querySelector("#note-form");
 const note = document.querySelector("#note");
@@ -483,25 +414,38 @@ const messages = document.querySelector("#messages");
 let pending;
 let requestNumber = 0;
 
+let reading=false, lastMessages;
 async function loadMessages() {
   const number = ++requestNumber;
-  loadResult.textContent = "正在读留言……";
+  reading=true;
   try {
     const response = await fetch(boardUrl, { signal: AbortSignal.timeout(12000) });
     if (!response.ok) throw new Error();
     const entries = await response.json();
     if (number !== requestNumber) return;
+
+    $("#total").textContent=entries.length||"";
+    loadResult.textContent=entries.length?"共 "+entries.length+" 条留言 · 自动更新":"还没有留言。";
+    const snapshot=JSON.stringify(entries);
+    if(snapshot===lastMessages)return;
+    lastMessages=snapshot;
+    const anchor=[...messages.children].find(el=>el.getBoundingClientRect().bottom>60);
+    const top=anchor?.getBoundingClientRect().top;
     messages.replaceChildren();
     for (const entry of entries) {
       const article = makeElement("article", "message");
+      article.dataset.id=entry.id;
       const time = new Date(entry.time).toLocaleString("zh-CN", { dateStyle: "medium", timeStyle: "short" });
       article.append(makeElement("time", null, time), makeElement("p", null, entry.text));
       messages.append(article);
     }
-    loadResult.textContent = entries.length ? "" : "还没有留言。";
+    if(anchor&&scrollY>150){
+      const next=[...messages.children].find(el=>el.dataset.id===anchor.dataset.id);
+      if(next)scrollBy(0,next.getBoundingClientRect().top-top);
+    }
   } catch {
     if (number === requestNumber) loadResult.textContent = "暂时读不到留言，请稍后刷新。";
-  }
+  } finally { if(number===requestNumber)reading=false }
 }
 
 noteForm.addEventListener("submit", async event => {
@@ -531,7 +475,5 @@ noteForm.addEventListener("submit", async event => {
   }
 });
 document.querySelector("#refresh").addEventListener("click", loadMessages);
-landscape.addEventListener("change", syncOrientation);
-window.addEventListener("hashchange", renderScreen);
-window.addEventListener("popstate", renderScreen);
-renderScreen();
+
+render();

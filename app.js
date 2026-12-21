@@ -260,7 +260,7 @@ function showItem(it){
     detailBody.append(box);
   }
   for(const p of it.notes||[]) detailBody.append(makeElement("p","note",p));
-  if(it.id==="zero")detailBody.append(action("查看念台词活动 →","#event"));
+  if(it.id==="zero")detailBody.append(action("查看念台词小游戏 →","#event"));
   const actions=makeElement("div","row");
   detailBody.append(actions);
   if(it.link) actions.append(action(it.link.label,it.id==="live"?gameUrl(liveUrl,"item/live"):it.link.url,true));

@@ -445,18 +445,14 @@ const note = document.querySelector("#note");
 const postResult = document.querySelector("#post-result");
 const loadResult = document.querySelector("#load-result");
 const messages = document.querySelector("#messages");
-const nickname=$("#nickname"), other=$("#other");
+const nickname=$("#nickname");
 const recipient=()=>noteForm.elements.recipient.value;
 function updateRecipient(){
-  const custom=recipient()==="custom";
-  other.hidden=other.disabled=!custom;
-  other.required=custom;
-  note.placeholder=custom?"写下想说的话……":"想对"+recipient()+"说……";
+  note.placeholder="想对"+recipient()+"说……";
 }
 noteForm.addEventListener("change",e=>{
   if(e.target.name!=="recipient")return;
   updateRecipient();
-  if(!other.hidden)other.focus();
 });
 updateRecipient();
 const visibility=()=>noteForm.elements.visibility.value;
@@ -514,10 +510,10 @@ noteForm.addEventListener("submit", async event => {
   const text = note.value.trim();
   if(note.readOnly)return;
   const name=nickname.value.trim()||"匿名";
-  const to=recipient()==="custom"?other.value.trim():recipient();
+  const to=recipient();
   if(!to||!text){
-    postResult.textContent=!to?"请写下收件人的名字。":"请写下留言内容。";
-    (!to?other:note).focus();
+    postResult.textContent=!to?"请选择收件人。":"请写下留言内容。";
+    (!to?noteForm.querySelector("[name=recipient]"):note).focus();
     return;
   }
   const mode=visibility();
@@ -525,7 +521,7 @@ noteForm.addEventListener("submit", async event => {
   const hiddenPost=mode==="private";
   if(pending?.visibility!==mode||pending.text!==text||pending.name!==name||pending.to!==to)
     pending={id:crypto.randomUUID(),name,to,text,visibility:mode};
-  nickname.readOnly=other.readOnly=note.readOnly=true;
+  nickname.readOnly=note.readOnly=true;
   noteForm.querySelectorAll("fieldset").forEach(f=>f.disabled=true);
   const button = noteForm.querySelector("button[type=submit]");
   button.disabled = true;
@@ -547,7 +543,7 @@ noteForm.addEventListener("submit", async event => {
   } catch {
     postResult.textContent = "暂时无法确认是否发送成功。请稍等，或用原文重试。";
   } finally {
-    nickname.readOnly=other.readOnly=note.readOnly=false;
+    nickname.readOnly=note.readOnly=false;
     noteForm.querySelectorAll("fieldset").forEach(f=>f.disabled=false);
     button.disabled = false;
   }

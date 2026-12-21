@@ -126,3 +126,5 @@ summary{color:var(--purple)}
 #cast .paper{background:#fff2b2;border:2px solid var(--ink)}
 #game-return{display:inline-block;padding-block:8px}
 @media(max-width:350px){.sign{font-size:7cqw}.shortcuts{margin-top:12px}.menu{margin-top:11px}}
+
+@media(max-width:370px){#note-form fieldset:first-of-type .recipients{display:grid;grid-template-columns:1fr 1fr}}

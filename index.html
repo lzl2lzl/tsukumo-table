@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#faf6ff">
 <title>叁U23 · 月云社长才不会这么可爱 · CP33</title>
-<link rel="stylesheet" href="style.css?v=33d">
-<script defer src="app.js?v=33d"></script>
+<link rel="stylesheet" href="style.css?v=33e">
+<script defer src="app.js?v=33e"></script>
 </head>
 <body>
 <header data-screen="entrance">
@@ -19,7 +19,7 @@
 <a href="#catalog"><i>▤</i>展品目录</a>
 <a href="#event"><i>♬</i>现场活动</a>
 </div>
-<div class="shortcuts"><a href="#stamp"><span class="stamps" aria-hidden="true"><span class="stamp first" role="img" aria-label="第一款印章"></span><span class="stamp second" role="img" aria-label="第二款印章"></span></span>集章条件</a><a href="#cp33/guestbook">💬 留言板 <span id="total"></span></a></div>
+<div class="shortcuts"><a href="#stamp"><svg width="28" height="28" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 23v-5h7q2-2 0-6c-6-13 14-13 8 0q-2 4 0 6h7v5zM6 27h20"/></svg>集章</a><a href="#cp33/guestbook">💬 留言板 <span id="total"></span></a></div>
 <a href="#about">关于我们</a>
 </div>
 </header>
@@ -56,7 +56,8 @@
 <button id="pick">抽一段</button> <button id="manual">自己选</button>
 <div id="script-result" role="status"></div></details><button id="again">下一组 · 重新选择</button>
 </section>
-<section data-screen="stamp" hidden><h2>集章条件</h2><span class="stamps"><span class="stamp first" role="img" aria-label="第一款印章"></span><span class="stamp second" role="img" aria-label="第二款印章"></span></span><p>来 CP33 叁U23 找我们！本次集章条件请现场询问摊主。</p><a href="#event">了解念台词小游戏 →</a></section>
+<section data-screen="stamp" hidden><h2>集章指引</h2><span class="stamps"><span class="stamp first" role="img" aria-label="第一款印章"></span><span class="stamp second" role="img" aria-label="第二款印章"></span></span>
+<div id="stamp-guide"></div></section>
 <section data-screen="extras" hidden><h2>更多作品</h2><p>这次没带到展会的作品，回家也可以玩。</p><div id="online-items"></div><a href="#about">关于我们 →</a></section>
 <section data-screen="about" hidden><h2>月云社长才不会这么可爱</h2><p>CP33 · 叁U23</p><p>这次的「月云特别企划」有月云了个人向的《玻璃鸟》，也有平行世界里的乐队 TSUKUMO99。</p><p>感谢 @郁川拾 和 @兰澜 友情赞助明信片。</p><p><a href="#catalog">去看展品</a>　<a href="#extras">更多作品</a>　<a href="#cp33/guestbook">写留言</a></p></section>
 
@@ -79,14 +80,25 @@
           </fieldset>
           <label for="note">留言内容</label>
           <textarea id="note" rows="4" maxlength="300" required placeholder="想对月云了说……"></textarea>
-          <small>名字、收件人和留言都会公开显示。</small>
-          <button class="item-action" type="submit">公开留言</button>
+          <fieldset>
+            <legend>谁可以看这条留言？</legend>
+            <div class="recipients">
+              <label><input type="radio" name="visibility" value="public" required><span>公开留言</span></label>
+              <label><input type="radio" name="visibility" value="private" required><span>不公开留言</span></label>
+            </div>
+          </fieldset>
+          <small id="audience" role="status">请选择公开或不公开。不公开留言仅由北极天鹅不定期查看。</small>
+          <button class="item-action" type="submit" disabled>选择可见范围</button>
           <p id="post-result" role="status"></p>
+          <a hidden id="receipt-link" class="action" href="#receipt">只出示留言回执 →</a>
         </form>
         <p id="load-result" role="status"></p>
         <div id="messages"></div>
       </section>
-    </main>
+    <section data-screen="receipt" hidden>
+<h2>CP33 · 留言回执</h2><div class="paper"><strong>留言已送达</strong><p id="sent-time"></p><p>谢谢你给月云了留言！请找摊主集章。</p></div>
+<a href="#stamp">回集章指引</a></section>
+</main>
 
     <div id="booth-reveal" class="booth-reveal" aria-hidden="true" hidden>
       <div class="reveal-frame">

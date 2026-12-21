@@ -345,17 +345,50 @@ $("#replay").onclick=replay;
 reveal.onclick=()=>reveal.hidden=true;
 history.scrollRestoration="manual";
 let current="",poll;
+
+const stampWays=[
+  ["任意消费","挑选本摊制品或寄售本，在摊位完成任意一笔消费。","查看售卖与寄售","#paid"],
+  ["摊位线上游戏通关","选择摊位线上游戏，通关后保留通关画面给摊主看。","去线上游玩","#games"],
+  ["台词复读","等摊主招呼后，选择人数和角色，在摊位念出台词。","去念台词小游戏","#event"],
+  ["写下月云了相关留言","写下和月云了有关的留言，公开或不公开都可以。发送后可只出示回执。","给月云了留言","#cp33/guestbook"]
+];
+function stampGuide(choice){
+  const box=$("#stamp-guide");
+  const way=stampWays[choice];
+  box.replaceChildren(makeElement("h3","","① 四选一，完成任意一项即可"));
+  const buttons=makeElement("div","ways");
+  stampWays.forEach(([label],i)=>{
+    const b=makeElement("button","",label);
+    b.setAttribute("aria-pressed",i===choice);
+    b.onclick=()=>{
+      history.replaceState({...history.state,choice:i},"");
+      stampGuide(i);
+      $("#next-step").scrollIntoView({block:"nearest"});
+    };
+    buttons.append(b);
+  });
+  box.append(buttons);
+  if(!way)return;
+  const step=makeElement("div","paper");
+  step.id="next-step";
+  step.append(makeElement("h3","","② "+way[0]),makeElement("p","",way[1]),action(way[2]+" →",way[3]),
+    makeElement("h3","","③ 找摊主集章"),makeElement("p","","回到叁U23，告诉摊主你完成了哪一项，就可以集章啦！"));
+  if(choice===3&&!$("#receipt-link").hidden)step.append(action("只出示留言回执","#receipt"));
+  box.append(step);
+}
 function render(){
   const raw=location.hash.slice(1);
   let page=({guide:"catalog",desk:"catalog",booth:"catalog",guestbook:"cp33/guestbook","guide/postcards":"catalog",paid:"catalog"})[raw]||raw;
   const item=/^(guide|item)\//.test(page)&&byId(page.split("/")[1]);
+  if(page==="receipt"&&$("#receipt-link").hidden)page="cp33/guestbook";
   if(item)page="item";
-  else if(!["catalog","games","event","draw","extras","about","stamp","cp33/guestbook"].includes(page))page="entrance";
+  else if(!["catalog","games","event","draw","extras","about","stamp","receipt","cp33/guestbook"].includes(page))page="entrance";
   current=page;
   clearInterval(poll);
   reveal.hidden=true;
   $("main").hidden=page==="entrance";
   document.querySelectorAll("[data-screen]").forEach(el=>el.hidden=el.dataset.screen!==page);
+  if(page==="stamp")stampGuide(history.state?.choice);
   if(item)showItem(item);
   if(page==="catalog"){
     const state=history.state?.filters||["全部",0,raw==="guide/postcards"?2:0];
@@ -393,6 +426,12 @@ document.addEventListener("click",e=>{
   e.preventDefault();
   if(a.hasAttribute("data-back"))return back();
   if(a.hash===location.hash)return;
+  if(current==="stamp"&&a.hash==="#cp33/guestbook"){
+    if(!note.value.trim()){
+      noteForm.elements.recipient.value="月云了";
+      updateRecipient();
+    }else postResult.textContent="已保留草稿，请确认收件人和留言内容。";
+  }
   const intro=current==="entrance"&&a.hash==="#catalog";
   history.replaceState({...history.state,y:scrollY},"");
   history.pushState({from:location.hash||"#entrance"},"",a.hash);
@@ -425,6 +464,18 @@ noteForm.addEventListener("change",e=>{
   if(!other.hidden)other.focus();
 });
 updateRecipient();
+const visibility=()=>noteForm.elements.visibility.value;
+function audience(){
+  const mode=visibility();
+  const send=noteForm.querySelector("button[type=submit]");
+  send.disabled=!mode;
+  send.textContent=mode==="private"?"发送不公开留言":mode==="public"?"发布公开留言":"选择可见范围";
+  $("#audience").textContent=mode==="private"?"不会出现在留言板上，仅由北极天鹅不定期查看。":
+    mode==="public"?"名字、收件人和留言会公开给所有访客。":"请选择公开或不公开。不公开留言仅由北极天鹅不定期查看。";
+}
+noteForm.addEventListener("change",e=>{if(e.target.name==="visibility")audience()});
+window.addEventListener("pageshow",audience);
+audience();
 let pending;
 let requestNumber = 0;
 
@@ -474,28 +525,35 @@ noteForm.addEventListener("submit", async event => {
     (!to?other:note).focus();
     return;
   }
-  if(pending?.text!==text||pending.name!==name||pending.to!==to)
-    pending={id:crypto.randomUUID(),name,to,text};
+  const mode=visibility();
+  if(!["private","public"].includes(mode))return;
+  const hiddenPost=mode==="private";
+  if(pending?.visibility!==mode||pending.text!==text||pending.name!==name||pending.to!==to)
+    pending={id:crypto.randomUUID(),name,to,text,visibility:mode};
   nickname.readOnly=other.readOnly=note.readOnly=true;
-  noteForm.querySelector("fieldset").disabled=true;
+  noteForm.querySelectorAll("fieldset").forEach(f=>f.disabled=true);
   const button = noteForm.querySelector("button[type=submit]");
   button.disabled = true;
-  postResult.textContent = "正在发布……";
+  postResult.textContent = "正在发送……";
   try {
-    const response = await fetch(boardUrl, {
+    const response = await fetch(hiddenPost?new URL("/cp33/private",boardUrl):boardUrl, {
       method: "POST", headers: { "Content-Type": "application/json" },
       body: JSON.stringify(pending), signal: AbortSignal.timeout(15000)
     });
     if (!response.ok || (await response.json()).id !== pending.id) throw new Error();
+    if(to==="月云了"){
+      $("#sent-time").textContent=new Date().toLocaleString("zh-CN");
+      $("#receipt-link").hidden=false;
+    }
     pending = null;
     note.value = "";
-    postResult.textContent = "已发布到 CP33 留言板。";
-    await loadMessages();
+    postResult.textContent = hiddenPost?"已送达，仅由北极天鹅不定期查看。":"已发布到 CP33 留言板。";
+    if(!hiddenPost)await loadMessages();
   } catch {
-    postResult.textContent = "暂时无法确认是否发布成功。请稍等，或用原文重试。";
+    postResult.textContent = "暂时无法确认是否发送成功。请稍等，或用原文重试。";
   } finally {
     nickname.readOnly=other.readOnly=note.readOnly=false;
-    noteForm.querySelector("fieldset").disabled=false;
+    noteForm.querySelectorAll("fieldset").forEach(f=>f.disabled=false);
     button.disabled = false;
   }
 });

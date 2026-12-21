@@ -111,3 +111,10 @@ summary{color:#61389a;cursor:pointer;font-weight:bold}
 .shortcuts .stamp{width:59%;flex:none}
 .shortcuts .second{margin-left:-14%}
 #guestbook h2{font-size:clamp(24px,7vw,32px);text-wrap:balance}
+
+.ways{display:grid;gap:8px;grid-template-columns:1fr 1fr}
+.ways button{font-size:14px;padding:10px 4px}
+#next-step{scroll-margin:72px}
+#next-step h3:last-of-type{margin-top:22px}
+[data-screen=stamp] .stamps{padding:6px}
+[data-screen=stamp] .stamp{width:40%}

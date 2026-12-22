@@ -1,7 +1,5 @@
 const liveUrl = "https://lzl2lzl.github.io/tsukumo99-live/";
 
-const yuchuanCredit = "感谢 @郁川拾 友情赞助";
-const lanlanCredit = "感谢 @兰澜 赞助";
 const extraPostcards = [
   "assets/postcard-cos-extra-1.webp",
   "assets/postcard-cos-extra-2.webp",
@@ -13,82 +11,137 @@ const postcardShelves = [
   {
     orientation: "portrait",
     cards: [
-      { image: "assets/postcard-yuchuan-snow.webp", title: "雪景明信片", credit: yuchuanCredit },
-      { image: "assets/postcard-yuchuan-holiday.webp", title: "节日明信片", credit: yuchuanCredit },
-      { image: "assets/postcard-cos-1.webp", title: "Cosplay 明信片一", secret: true },
-      { image: "assets/postcard-cos-2.webp", title: "Cosplay 明信片二", secret: true }
+      { image: "assets/postcard-yuchuan-snow.webp", title: "在玩雪哦", sponsored: true },
+      { image: "assets/postcard-yuchuan-holiday.webp", title: "MERRY CHRISTMAS~", sponsored: true },
+      { image: "assets/postcard-cos-1.webp", title: "你才搞Cosplay呢？", secret: true },
+      { image: "assets/postcard-cos-2.webp", title: "你才搞Cosplay呢？", secret: true }
     ]
   },
   {
     orientation: "landscape",
     cards: [
-      { image: "assets/postcard-lanlan-orange.webp", title: "乐队明信片", credit: lanlanCredit },
-      { image: "assets/postcard-lanlan-ducks.webp", title: "鸭子明信片", credit: lanlanCredit },
-      { image: "assets/postcard-night.webp", title: "月夜明信片" }
+      { image: "assets/postcard-lanlan-orange.webp", title: "月云鸟牌音响", sponsored: true },
+      { image: "assets/postcard-lanlan-ducks.webp", title: "绿头鸭", sponsored: true },
+      { image: "assets/postcard-night.webp", title: "宇都木的屁股", credit: "感谢@Abram 接稿" }
     ]
   }
 ];
 
+const recitalRule = {
+  text:"在 CP33 现场大声念出羞耻台词",
+  hint:"请先找坐摊的老师，一起选好角色和人数，再抽取或自选台词",
+  link:"打开念台词小工具",
+  href:"#event"
+};
+
+const creationRule = {
+  text:"创作过 ŹOOĻ 相关同人作品",
+  hint:"请向坐摊的老师展示自己的作品"
+};
+
+const purchaseHint = "买贴纸或寄售本都可以";
+const messageHint = "仅限现场。发送后，请把留言回执给坐摊的老师确认。";
+
+const giveaway = {
+  title:"求一下月云了可能会悄悄给你",tag:"无料 · 随便拿",paragraphs:[],
+  captions:["有人发现隔壁摊位是里芭蕾，进行一个激情加印","印量不多，不会摆放在摊位上，需要现场问北极天鹅"]
+};
 const items = {
+  pass: {
+    ...giveaway,cover:"assets/pass-1.jpg",secondPass:"assets/pass-2.jpg",
+    specs:{"尺寸":"85 × 54 mm","工艺":"光膜"}
+  },
+  pins: {
+    ...giveaway,cover:"assets/pins.jpg",
+    specs:{"款式":"三款","直径":"58 mm","工艺":"亮膜","背面":"铁底安全针"}
+  },
   live: {
     tag: "无料 · 随便拿",
-    title: "TSUKUMO99 LIVE — DICE AWAY",
-    thumbnail: "assets/live-art.webp",
-    cover: "assets/live-poster.webp",
+    title: "DIŹ WORLD TOUR 2026",
+    slogan: "“Once and for all, dice away.”",
+    subtitle: "ŹOOĻ 乐队 paro 传单",
+    credits: {"主视觉":"兰澜","网页设计":"lzl2lzl","音效":"夏一页"},
+    specs: {"尺寸":"A5","纸张":"铜版纸"},
+
+    cover: "assets/live-front.png",
+    backCover: "assets/live-back.png",
     paragraphs: [
-      "ŹOOĻ的4位成员+2位经纪人，在平行世界组成了乐队TSUKUMO99……",
-      "现场的红色海报没有任何条件，随便拿。摊位也有电脑可以试玩。",
-      "可以模拟买票、买周边，填自己的名字并下载 PNG 电子票据和购物明细，也可以看乐队成员的人设资料。"
+      "在平行世界里，ŹOOĻ 的 4 位成员和 2 位经纪人共同组建了 TSUKUMO99 乐队。",
+      "扫码进入乐队官网，模拟购票、听歌、阅读成员故事。"
     ],
     link: { label: "进入 TSUKUMO99 LIVE", url: liveUrl }
   },
   stickers: {
-    tag: "售卖 · 0.99r",
-    title: "士了贴纸",
+    tag: "售卖 · 0.99",
+    title: "震惊！本摊位唯一制品！",
+    specs: {"尺寸":"6 × 9 cm","材质":"双透明不干胶"},
+    credit: "感谢@靈蛇 接稿",
+    keywords: ["士了"],
     cover: "assets/shiryo-stickers.webp",
-    paragraphs: ["6 × 9 厘米。"]
+    paragraphs: []
   },
   glassBird: {
+    blurb: "有的鸟跳上树顶，鳞片一样的羽毛泛着玻璃质感的光。\n它们吸收了周围的色彩，散发着令人厌恶的光污染，让天空和湖水\n也一并成为了反光的一部分。\n这种颜色就像是舞台炫目的光线，吵闹得让人头晕目眩。",
+    keywords: ["月云了个人向","意识流"],
+    specs: {"开本":"A6","篇幅":"24P · 6k 字","封面":"珠光","内页":"黑白"},
     tag: "无料 · 有条件",
-    title: "《玻璃鸟》",
+    title: "玻璃鸟",
+    englishTitle: "Iridescence",
     cover: "assets/glass-bird.webp",
-    paragraphs: [
-      "CP33 首发。月云了意识流个人向无料文本，6k 字。宇都木士郎有出场，剧情作用，无 CP 属性。",
-      "A6，珠光封面，黑白内页 24P。",
-    ],
+    paragraphs: ["*注：宇都木士郎仅为剧情需要出场200字，无 CP 属性。"],
     conditions: [
-      "参与任意摊位小游戏",
-      "任意摊位消费",
-      "自证有 ŹOOĻ 相关产出",
-      "展示月云了或宇都木士郎官方周边的购买记录或实物",
-      "无料本互换，任意我搞过的坑都吃。"
-    ],
-    notes: [
-      "3r 仅适用于代无法到场、且既不满足相关产出条件也不满足官方周边条件的朋友领取第二本。"
+      {text:"玩一款本摊的线上游戏",hint:"任选一款参与即可，无需通关",link:"去玩游戏 →",href:"#games"},
+      recitalRule,
+      {text:"写下留言",hint:messageHint,link:"前往留言板 →",href:"#cp33/guestbook"},
+      {text:"任意消费",hint:purchaseHint,link:"查看展品目录 →",href:"#catalog"},
+      {...creationRule,note:"CPP 可添加的同人创作类别都算"},
+      {text:"买过 ŹOOĻ 经纪人的官谷或同人制品",hint:"月云了或宇都木士郎的都可以",note:"请向坐摊的老师展示购买记录或实物"},
+      {text:"无料本互换",hint:"请在现场咨询 @并不知道什么叫做可爱",note:"只要是 ta 看过的作品，都可以跨 IP 交换"},
+      {addon:true,text:"非要买的话也可以，和泉三月",hint:"满足前七项中的任意一项后，才可以加购复数"}
     ],
     link: { label: "全文试阅", url: "http://xhslink.com/o/231inFi2ijg" }
   },
+  notFriends: {
+    title:"Not Friends",
+    keywords:["士了","短篇集"],
+    specs:{"开本":"A5","篇幅":"2 万字","装订":"骑马订"},
+    cover:"assets/not-friends.png",
+    notice:"滑铲失败，哈哈！下次见！",
+    paragraphs:[],
+    credits:{"封面画师":"郁川拾","封面设计":"无人问津"},
+    stories:["这完全彻底一点也不公平","因为恋人并没有什么了不起","永恒的争吵和不会放弃的心"],
+    link:{label:"试阅",url:"http://xhslink.com/o/6Rv0DeTv1Ej"}
+  },
   zero: {
+    keywords: ["士了"],
+    specs: {"开本":"A5","篇幅":"2.5 万字","工艺":"纯手工制作！！！"},
     tag: "无料 · 有条件",
-    title: "《谎言会在零点破碎》",
-    paragraphs: [
-      "一位不愿透露姓名的狗丸透真粉丝。",
-      "士了，A5，2.5W。无料本纯手搓形态。"
-    ],
-    notes: [
-      "无料本互换、自证有为zool产过粮、CP33在现场大喊羞耻台词（有机会）。"
+    title: "谎言会在零点破碎",
+    paragraphs: [],
+    conditions: [
+      {text:"无料本互换",hint:"请带上自己的无料本，到摊位交换"},
+      creationRule,
+      recitalRule
     ]
   },
   hearts: {
-    tag: "领取待定",
-    title: "《心意相通，从此刻开始》",
-    paragraphs: ["天悠酱崛起。", "天悠，A5。领取方式待定。"]
+    keywords: ["天悠"],
+    specs: {"开本":"A5","篇幅":"6.5k 字","工艺":"纯手工制作！！！"},
+    blurb: "一觉醒来亥清悠和他宿命般的宿敌交换了身体？究竟发生了什么让他们在黑暗狭小空间里直面心里，用灵魂对抗枷锁破除诅咒。最终在舞台绽放独特光芒。",
+    tag: "无料 · 有条件",
+    title: "心意相通，从此刻开始",
+    paragraphs: [],
+    conditions: ["给摊位上的努努拍张照，就可以领取这本无料"]
   },
   zool: {
-    title: "《睡到哪里就组哪里噜！》",
+    blurb: "特摄梗+声优梗+？\n动物园激情做梦\n白天睡觉最香了",
+    keywords: ["ŹOOĻ","一般向","搞笑","特摄梗","声优梗"],
+    specs: {"开本":"A5","篇幅":"28P"},
+    title: "睡到哪里就组哪里噜！",
     cover: "assets/zool-cover.webp",
-    tag: "寄售 · 15r",
-    paragraphs: ["幽霊霊霊。", "zool一般向搞笑黑白漫画，A5 28P（特摄梗+声优梗较多）。"],
+    consigned: true,
+    tag: "售卖 · 15r",
+    paragraphs: [],
     preview: [
       "assets/zool-preview-1.webp",
       "assets/zool-preview-2.webp",
@@ -97,23 +150,27 @@ const items = {
     ]
   },
   detective: {
-    title: "《Detective Zzz 睡梦名侦探》",
+    blurb: "无敌侦探和他强劲的对手\n还有会倒垃圾的狗\nCP33，与你见面！",
+    keywords: ["千百","一般向"],
+    specs: {"开本":"A5","篇幅":"52P"},
+    title: "Detective Zzz 睡梦名侦探",
     cover: "assets/detective-cover.webp",
-    tag: "寄售 · 15r",
-    paragraphs: ["妹妹头いいね！", "千百本，A5 一般向小说，52P。"],
+    consigned: true,
+    tag: "售卖 · 15r",
+    paragraphs: [],
     link: { label: "微博试阅", url: "https://weibo.com/1314287991/5332756361642447" }
   }
 };
 
 
 const gameItems = [
-  { icon: "✦", title: "钓鱼了了", description: "拿起鱼竿，把偶像钓进鱼篮。", url: "https://lzl2lzl.github.io/SHIRYO99-public/#/game/idol-fishing" },
-  { icon: "≈", title: "我讨厌划船", description: "SHIRYO99 划船小游戏。", url: "https://lzl2lzl.github.io/SHIRYO99-public/#/game/i-hate-rowing" }
+  { cover:"assets/game-fishing.png", title: "钓鱼了了", description: "月云了获得了一个|可以捕捉偶像的鱼竿\n钓到的偶像会被捉进鱼篮里\n遇见……可怕的事……", duration:"预计通关时间 8–12 分钟", url: "https://lzl2lzl.github.io/SHIRYO99-public/#/game/idol-fishing" },
+  { cover:"assets/game-rowing.png", title: "我讨厌划船", duration:"预计通关时间 ∞ 分钟", description: "这条河流究竟|什么时候才会有尽头？？？", url: "https://lzl2lzl.github.io/SHIRYO99-public/#/game/i-hate-rowing" }
 ];
-const liveGame = { icon: "♪", title: "TSUKUMO99 LIVE", description: "模拟买票、买周边，下载写着自己名字的电子票。", url: liveUrl };
+const liveGame = { icon: "♪", title: "TSUKUMO99 LIVE", description: "ŹOOĻ 乐队paro，|扫码进入乐队官网，\n模拟购票、听歌、阅读成员故事。", url: liveUrl };
 const onlineItems = [
-  { icon: "□", title: "霸道了了在房间", description: "给用 iPad 画画的亲友做的轻量陪伴网页。", url: "https://ryocube.netlify.app/" },
-  { icon: "◇", title: "霸道桌宠他姓月", description: "月云了桌宠，提供 Windows 和 macOS 下载。", url: "https://lzl2lzl.github.io/tsukumo99-download/" }
+  { cover:"assets/game-ryocube.png", portrait:"room", title: "霸道了了在房间", description: "桌宠简易版，轻量陪伴网页，\n支持手机&平板使用。", url: "https://ryocube.netlify.app/" },
+  { cover:"assets/game-desktop-pet.png", portrait:"pet", title: "霸道桌宠他姓月", description: "月云了桌宠，仅支持\nWindows & macOS 电脑使用。", url: "https://lzl2lzl.github.io/tsukumo99-download/" }
 ];
 
 const detailTitle = document.querySelector("#item-title");
@@ -121,8 +178,24 @@ const detailBody = document.querySelector("#item-content");
 function makeElement(tag, className, text) {
   const el = document.createElement(tag);
   if (className) el.className = className;
-  if (text) el.textContent = text;
+  if (typeof text==="string" && text.includes("ŹOOĻ")) {
+    for(const part of text.split(/(ŹOOĻ)/)){
+      if(part!=="ŹOOĻ"){el.append(part);continue}
+      const name=document.createElement("span");
+      name.className="zool-name";
+      name.textContent=part;
+      el.append(name);
+    }
+  } else if (text) el.textContent = text;
   return el;
+}
+
+function heartsCover(title) {
+  const book=makeElement("span","hearts-cover");
+  book.setAttribute("aria-hidden","true");
+  const cut=title.indexOf("，")+1;
+  book.append(makeElement("span","",title.slice(0,cut)),makeElement("span","",title.slice(cut)));
+  return book;
 }
 
 function makeImage(src, alt, className) {
@@ -133,22 +206,51 @@ function makeImage(src, alt, className) {
   return img;
 }
 
-function makePostcardDisclosure() {
-  const disclosure = makeElement("details", "postcard-disclosure");
-  const gallery = makeElement("div", "postcard-extras");
-  const note = makeElement("p", "postcard-note", "如果有老师想吃的话可以偷偷跟我说，我再偷偷拿出来，怪不好意思的。");
-  disclosure.append(makeElement("summary", null, "实际上……"), gallery, note);
-  disclosure.addEventListener("toggle", () => {
-    if (!disclosure.open || gallery.hasChildNodes()) return;
-    extraPostcards.forEach((image, index) => {
-      gallery.append(makeImage(image, `另外三张 Cosplay 明信片的第 ${index + 1} 张`));
-    });
-  });
+function makePostcardDisclosure(actions) {
+  const disclosure = makeElement("section", "postcard-disclosure");
+  disclosure.setAttribute("aria-label","明信片小剧场");
+  function scene(step) {
+    const line = makeElement("p","ink-line",{
+      first:"你真的要吃吗？", again:"你真的要吃吗？？？？",
+      stop:"哦", reveal:"实际上我还有一些……"
+    }[step]);
+    const asking = step === "first" || step === "again";
+    if (asking) line.replaceChildren(makeElement("span","ink-pause","……"),makeElement("span","ink-question",line.textContent));
+    line.tabIndex = -1;
+    disclosure.replaceChildren(line);
+    if (step === "reveal") {
+      const note = makeElement("p","postcard-note","如果有老师想吃的话可以偷偷联系@北极天鹅（当天COS月云了），ta会偷偷拿出来……怪不好意思的！！！");
+      const gallery = makeElement("div","postcard-extras");
+      extraPostcards.forEach((image,index) => {
+        gallery.append(makeImage(image, `另外三张 Cosplay 明信片的第 ${index + 1} 张`));
+      });
+      disclosure.append(note,gallery);
+      actions.append(action("围观正片","http://xhslink.com/o/As1vPEBVIUS",true));
+    } else if (asking) {
+      const choices = makeElement("div","ink-choices");
+      function choice(text,next) {
+        const button = makeElement("button",null,text);
+        button.type = "button";
+        button.onclick = () => scene(next);
+        choices.append(button);
+      }
+      choice("是的",step === "first" ? "again" : "reveal");
+      choice("不是","stop");
+      choice("你猜","stop");
+      disclosure.append(choices);
+    }
+    if (disclosure.isConnected) {
+      line.focus({preventScroll:true});
+      line.scrollIntoView({block:"nearest"});
+    }
+  }
+  scene("first");
   return disclosure;
 }
 
 function addPreview(actions, item) {
-  const previewButton = makeElement("button", "item-action", "试阅");
+  const previewLabel = "站内试阅";
+  const previewButton = makeElement("button", "item-action", previewLabel);
   previewButton.type = "button";
   previewButton.setAttribute("aria-controls", "manga-preview");
   previewButton.setAttribute("aria-expanded", "false");
@@ -166,7 +268,7 @@ function addPreview(actions, item) {
     }
     preview.hidden = !preview.hidden;
     previewButton.setAttribute("aria-expanded", String(!preview.hidden));
-    previewButton.textContent = preview.hidden ? "试阅" : "收起试阅";
+    previewButton.textContent = preview.hidden ? previewLabel : "收起试阅";
     if (!preview.hidden) preview.scrollIntoView({ block: "nearest" });
   });
 
@@ -175,22 +277,33 @@ function addPreview(actions, item) {
 }
 
 const $ = s => document.querySelector(s);
-const authors = ["并不知道什么叫做可爱","不愿透露姓名的狗丸透真粉丝","天悠酱崛起","幽霊霊霊","妹妹头いいね！","郁川拾","兰澜"];
+const authors = ["并不知道什么叫做可爱","不愿透露姓名的狗丸透真粉丝","天悠酱崛起","幽霊霊霊","妹妹头いいね！","郁川拾","兰澜","lzl2lzl","北极天鹅"];
 const catalog = [];
 function register(id, author, kind, type, item=items[id]){
-  catalog.push({...item,id,author:authors[author],kind,type});
+  const group=["文本","漫本"].includes(kind)?"同人本":kind==="明信片"?"明信片":"其他";
+  catalog.push({...item,id,author:authors[author],kind,group,type});
 }
+register("live",null,"传单","无料");
+register("glassBird",7,"文本","无料");
+register("zero",1,"文本","无料");
+register("hearts",2,"文本","无料");
+register("zool",3,"漫本","售卖");
+register("detective",4,"文本","售卖");
+register("notFriends",0,"文本","非卖品");
 register("stickers",0,"贴纸","售卖");
-register("glassBird",0,"本子","无料");
-register("zero",1,"本子","无料");
-register("hearts",2,"本子","待定");
-register("zool",3,"本子","寄售");
-register("detective",4,"本子","寄售");
-register("live",0,"海报","无料");
-postcardShelves.flatMap(s=>s.cards).forEach((card,i)=>{
+register("pass",null,"小卡","无料");
+register("pins",null,"吧唧","无料");
+postcardShelves.flatMap(s=>s.cards)
+  .map((card,i)=>({card,i}))
+  .sort((a,b)=>Number(!!a.card.secret)-Number(!!b.card.secret))
+  .forEach(({card,i})=>{
   register("card"+i, [5,5,0,0,6,6,0][i],"明信片","无料",{
-    ...card,tag:"无料 · 领取待定",cover:card.image,
-    paragraphs:["约 10 × 15 cm · "+(i<4?"竖版":"横版")+"。领取方式待定。"]
+    ...card,tag:"无料 · 有条件",cover:card.image,
+    conditions:[{
+      text:"对上过眼神，是搞爱娜娜的人",
+      hint:"询问坐摊的老师能不能吃，只要是不讨厌月云了的娜人就会同意"
+    }],
+    paragraphs:[]
   });
 });
 const byId = id => catalog.find(it=>it.id===id);
@@ -202,9 +315,9 @@ function selectButtons(selector,labels,selected,change){
   box.replaceChildren(...labels.map(label=>{
     const b=makeElement("button","",label);
     b.type="button";
-    b.setAttribute("aria-pressed",label==="全部"?!selected.length:selected.includes(label));
+    b.setAttribute("aria-pressed",selected.includes(label));
     b.onclick=()=>{
-      const next=label==="全部"?[]:selected.includes(label)?selected.filter(x=>x!==label):[...selected,label];
+      const next=selected.includes(label)?selected.filter(x=>x!==label):[...selected,label];
       change(next);
 
     };
@@ -214,27 +327,61 @@ function selectButtons(selector,labels,selected,change){
 function remember(state){
   history.replaceState({...history.state,...state},"");
 }
+function productLabel(it){
+  if(it.type==="非卖品")return ["display-only","非卖品"];
+  if(it.type==="售卖")return ["sale",it.consigned?"寄售":"制品"];
+  if(it.type==="待定")return ["pending","领取待定"];
+  if(it.tag==="无料 · 有条件")return ["limited","有条件无料"];
+  if(it.tag==="无料 · 随便拿")return ["free","无条件无料"];
+  return ["pending","无料 · 条件待定"];
+}
+function giveawayArt(it){
+  const art=makeElement("span","giveaway "+it.id);
+  if(it.secondPass){
+    art.append(makeImage(it.cover,"大神万理 STAFF PASS · 白衣"),makeImage(it.secondPass,"大神万理 STAFF PASS · 西装"));
+  }else{
+    for(let i=1;i<=3;i++){
+      const pin=makeElement("span","pin");
+      pin.append(makeImage(it.cover,"吧唧第 "+i+" 款"));
+      art.append(pin);
+    }
+  }
+  return art;
+}
 function filter(){
-  const {types=[]}=history.state?.selections||{};
-  const set=values=>{remember({selections:{types,...values}});filter()};
-  selectButtons("#types",["全部","无料","售卖","寄售"],types,v=>set({types:v}));
-  const found=catalog.filter(it=>(!types.length||types.includes(it.type)));
-  $("#reset").disabled=!types.length;
-  $("#reset").onclick=()=>set({types:[]});
-
-  $("#count").textContent=found.length ? "共 "+found.length+" 件" : "没有符合条件的展品，试试重置筛选。";
+  const {kinds=[]}=history.state?.selections||{};
+  const set=values=>{remember({selections:{kinds,...values}});filter()};
+  selectButtons("#kinds",["同人本","明信片","其他"],kinds,v=>set({kinds:v}));
+  const found=catalog.filter(it=>
+    (!kinds.length||kinds.includes(it.group)));
+  $("#count").textContent="共 "+found.length+" 件";
   $("#grid").replaceChildren(...found.map(it=>{
     const a=makeElement("a","product");
     a.href="#item/"+it.id;
     a.dataset.type=it.type;
-    a.setAttribute("aria-label",[it.title,it.author,it.kind,it.tag].join("，"));
-    const img=it.cover?makeImage(it.cover,""):makeElement("span","placeholder","暂无封面");
+    const [tone,label]=productLabel(it);
+    const price=tone==="sale"?it.tag.split(" · ")[1].replace(/r$/i,""):"";
+    const visibleTerms=it.keywords||[];
+    a.setAttribute("aria-label",[it.title,it.englishTitle,it.subtitle,it.kind==="明信片" ? (it.sponsored ? "感谢 @"+it.author+" 友情赞助" : "") : it.author,it.kind,...visibleTerms,label,price].filter(Boolean).join("，"));
+    const img=it.id==="pass"||it.id==="pins"?giveawayArt(it):it.id==="hearts"?heartsCover(it.title):it.cover?makeImage(it.cover,""):makeElement("span","placeholder",it.title);
+
+    if(it.id==="notFriends")img.classList.add("right-front");
     const plate=makeElement("span","plate");
-    plate.append(img);
-    a.append(plate,
-      makeElement("small","byline",it.author),makeElement("b","",it.kind+" · "+it.tag));
+    const badge=makeElement("span","badge "+tone,label);
+    if(price)badge.append(makeElement("span","price",price));
+    const artwork=it.id==="glassBird"?makeElement("span","a6-front"):img;
+    if(artwork!==img)artwork.append(img);
+    plate.append(artwork,badge,makeElement("span","kind-label",it.kind));
+    if(it.group==="同人本" && visibleTerms.length){
+      const tags=makeElement("span","attributes");
+      tags.append(...visibleTerms.map(text=>makeElement("span",text===it.keywords[0]?"tag-subject":"tag-feature",text)));
+      plate.append(tags);
+    }
+    a.append(plate);
+    if(it.kind==="明信片")a.classList.add("postcard");
     return a;
   }));
+  if(!found.length)$("#grid").append(makeElement("p","empty","没有符合条件的展品，试试重置筛选。"));
 }
 function action(text,url,external=false){
   const a=makeElement("a","item-action",text);
@@ -247,62 +394,168 @@ function gameUrl(url,source){
   u.searchParams.set("cp33",source);
   return u.href;
 }
-function info(title,body){
-  const d=makeElement("details");
-  d.append(makeElement("summary","",title),makeElement("p","",body));
-  return d;
-}
+
 function showItem(it){
+  detailBody.classList.toggle("tour-page",it.id==="live");
   detailTitle.textContent=it.title;
-  detailBody.replaceChildren(makeElement("b","",it.kind+" · "+it.tag+"　"+it.author));
-  if(it.cover) detailBody.append(makeImage(it.cover,it.title,"cover"));
-  if(it.credit)detailBody.append(makeElement("small","",it.credit));
+  if(it.id==="live"){
+    const [logo,...tour]=it.title.split(" ");
+    detailTitle.replaceChildren(makeElement("em","tour-logo",logo)," "+tour.join(" "));
+  }
+  if(it.subtitle)detailTitle.append(makeElement("span","item-subtitle",it.subtitle));
+  if(it.englishTitle){
+    const subtitle=makeElement("span","english-title"," "+it.englishTitle);
+    subtitle.lang="en";
+    detailTitle.append(subtitle);
+  }
+  const tags=makeElement("div","item-tags");
+  const [tone,method]=productLabel(it);
+  const terms=it.keywords||[];
+  const acquisition=makeElement("span","tag-method "+tone,method);
+  if(tone==="sale")acquisition.append(makeElement("span","price",it.tag.split(" · ")[1]));
+  tags.append(makeElement("span","tag-kind",it.kind),acquisition);
+  const [subject,...features]=terms;
+  if(subject)tags.append(makeElement("span","tag-subject",subject));
+  for(const term of features)tags.append(makeElement("span","tag-feature",term));
+  detailBody.replaceChildren(tags);
+  if(it.author && !it.credits && it.kind!=="明信片"){
+    const author=makeElement("div","item-author");
+    author.append(makeElement("span","","作者"),document.createTextNode(it.author));
+    detailBody.prepend(author);
+  }
+  if(it.notice){
+    const notice=makeElement("aside","reading-notice");
+    notice.append(makeElement("strong","","纸本仅限现场翻阅"),makeElement("p","",it.notice));
+    detailBody.append(notice);
+  }
+  if(it.specs){
+    const section=makeElement("section","book-specs");
+    const list=makeElement("dl");
+    for(const [key,value] of Object.entries(it.specs)){
+      const pair=makeElement("div");
+      pair.append(makeElement("dt","",key),makeElement("dd","",value));
+      list.append(pair);
+    }
+    section.append(list);
+    detailBody.append(section);
+  }
+  if(it.id==="hearts") detailBody.append(heartsCover(it.title));
+  if(it.id==="pass"||it.id==="pins") detailBody.append(giveawayArt(it));
+  else if(it.backCover){
+    const spread=makeElement("figure","flyer-spread");
+    spread.append(makeImage(it.cover,it.title+" 正面 · 乐队插画","cover"),makeImage(it.backCover,it.title+" 背面 · LIVE 二维码","cover"));
+    detailBody.append(spread);
+  }else if(it.cover) detailBody.append(makeImage(it.cover,it.title,"cover"));
+  for(const line of it.captions||[]) detailBody.append(makeElement("p","sponsor-credit giveaway-caption",line));
+  if(it.stories){
+    const contents=makeElement("section","book-contents");
+    const list=makeElement("ol");
+    for(const title of it.stories) list.append(makeElement("li","","《"+title+"》"));
+    contents.append(makeElement("h3","","收录篇目"),list);
+    detailBody.append(contents);
+  }
+  if(it.slogan){
+    const slogan=makeElement("p","tour-slogan");
+    slogan.lang="en";
+    const split=it.slogan.indexOf(", ")+1;
+    slogan.append(makeElement("span","",it.slogan.slice(0,split))," ",makeElement("span","",it.slogan.slice(split+1)));
+    detailBody.append(slogan);
+  }
+  if(it.credits){
+    const credits=makeElement("dl",it.stories?"book-credits":"tour-credits");
+    const roles=it.author?{"作者":it.author,...it.credits}:it.credits;
+    for(const [role,name] of Object.entries(roles)){
+      const credit=makeElement("div",role==="作者"?"item-author":"");
+      credit.append(makeElement("dt","",role),makeElement("dd","",name));
+      credits.append(credit);
+    }
+    detailBody.append(credits);
+  }
+  if(it.blurb){
+    const blurb=makeElement("p",it.id==="glassBird"?"book-blurb book-excerpt":"book-blurb");
+    for(const line of it.blurb.split("\n")){
+      if(blurb.childElementCount)blurb.append("\n");
+      blurb.append(makeElement("span","",line));
+    }
+    detailBody.append(blurb);
+  }
   for(const p of it.paragraphs) if(p!==it.author+"。")detailBody.append(makeElement("p","",p));
-  if(it.secret) detailBody.append(makePostcardDisclosure());
+  const credit=it.credit || (it.sponsored ? "感谢 @"+it.author+" 友情赞助" : "");
+  if(credit) detailBody.append(makeElement("p","sponsor-credit",credit));
+
   if(it.conditions){
     const box=makeElement("div","paper");
-    box.append(makeElement("h3","","领取条件 · 满足任一即可"));
-    it.conditions.forEach((t,i)=>{
-      const row=makeElement("p","",t+"　");
-      if(i===0)row.append(action("去玩游戏 →","#games"));
-      if(i===1)row.append(action("看售卖与寄售 →","#paid"));
-      if(i===2)row.append(info("怎么自证？","可以打开自己发布的相关作品给摊主看。"));
-      if(i===4)row.append(info("怎么交换？","带上自己的无料本来找摊主，具体作品可以当面聊。"));
-      box.append(row);
+    const multiple=it.conditions.length>1;
+    const heading=makeElement("div","rules-heading");
+    heading.append(makeElement("h3","","领取条件"));
+    if(multiple) heading.append(makeElement("span","",it.id==="glassBird"?"01–07 任选一项":"任选一项"));
+    box.append(heading);
+    const list=multiple?makeElement("ol","rule-list"):box;
+    if(multiple) box.append(list);
+    it.conditions.forEach(entry=>{
+      const rule=typeof entry==="string"?{text:entry}:entry;
+      const row=makeElement(multiple?"li":"p");
+      if(rule.addon)row.classList.add("rule-addon");
+      row.append(makeElement("span","rule-title",rule.text));
+      if(rule.hint)row.append(makeElement("span","rule-hint",rule.hint));
+      if(rule.note)row.append(makeElement("small","rule-note",rule.note));
+      if(rule.link)row.append(action(rule.link,rule.href));
+      list.append(row);
     });
+    if(it.kind==="明信片"){
+      box.classList.add("postcard-rules");
+      if(it.sponsored) box.append(makeElement("p","mail-note","如果你有想塞给画师@"+it.author+"的无料，可以塞给摊主后续邮寄"));
+    }
     detailBody.append(box);
   }
+  if(it.notes?.length)detailBody.append(makeElement("h3","note-heading","补充说明"));
   for(const p of it.notes||[]) detailBody.append(makeElement("p","note",p));
-  if(it.id==="zero")detailBody.append(action("查看念台词小游戏 →","#event"));
   const actions=makeElement("div","row");
+  if(it.secret) detailBody.append(makePostcardDisclosure(actions));
   detailBody.append(actions);
   if(it.link) actions.append(action(it.link.label,it.id==="live"?gameUrl(liveUrl,"item/live"):it.link.url,true));
   if(it.preview)addPreview(actions,it);
 }
 function links(selector,entries,source){
   $(selector).replaceChildren(...entries.map(it=>{
-    const a=action("",source?gameUrl(it.url,source):it.url,true);
+    const a=action("",it===liveGame?gameUrl(it.url,"games"):source?gameUrl(it.url,source):it.url,true);
     a.className="game";
-    const art=it.url===liveUrl?makeImage("assets/live-art.webp",""):makeElement("i","",it.icon);
+    const art=it.cover?makeImage(it.cover,"",onlineItems.includes(it)?"":"game-cover"):it.url===liveUrl?makeImage("assets/live-art.webp",""):makeElement("i","",it.icon);
     if(art.tagName==="I"){
-      const symbols=["<svg viewBox=\"0 0 36 36\" width=\"28\" height=\"28\" fill=\"none\" stroke=\"currentColor\" stroke-linejoin=\"round\" stroke-linecap=\"round\" stroke-width=\"2.5\" aria-hidden=\"true\"><path d=\"M3 18Q12 3 26 15l7-5v16l-7-5Q12 33 3 18ZM13 11q4 7 0 14\"/><circle cx=\"9\" cy=\"17\" r=\"1\"/></svg>","<svg viewBox=\"0 0 36 36\" width=\"28\" height=\"28\" fill=\"none\" stroke=\"currentColor\" stroke-linejoin=\"round\" stroke-linecap=\"round\" stroke-width=\"2.5\" aria-hidden=\"true\"><path d=\"M3 22h30l-5 7H9zM17 21V4L6 17h11m4-9 9 9h-9zM5 33h26\"/></svg>","<svg viewBox=\"0 0 36 36\" width=\"28\" height=\"28\" fill=\"none\" stroke=\"currentColor\" stroke-linejoin=\"round\" stroke-linecap=\"round\" stroke-width=\"2.5\" aria-hidden=\"true\"><path d=\"m18 3 4 10 11 1-8 8 2 11-9-6-10 6 3-11-8-8 11-1Z\"/></svg>","<svg viewBox=\"0 0 36 36\" width=\"28\" height=\"28\" fill=\"none\" stroke=\"currentColor\" stroke-linejoin=\"round\" stroke-linecap=\"round\" stroke-width=\"2.5\" aria-hidden=\"true\"><path d=\"M4 16 18 4l14 12M8 14v17h7V21h6v10h7V14\"/></svg>"];
-      art.innerHTML=symbols[[...gameItems,...onlineItems].indexOf(it)]||"";
+      const symbols=["<svg viewBox=\"0 0 36 36\" width=\"28\" height=\"28\" fill=\"none\" stroke=\"currentColor\" stroke-linejoin=\"round\" stroke-linecap=\"round\" stroke-width=\"2.5\" aria-hidden=\"true\"><path d=\"m18 3 4 10 11 1-8 8 2 11-9-6-10 6 3-11-8-8 11-1Z\"/></svg>","<svg viewBox=\"0 0 36 36\" width=\"28\" height=\"28\" fill=\"none\" stroke=\"currentColor\" stroke-linejoin=\"round\" stroke-linecap=\"round\" stroke-width=\"2.5\" aria-hidden=\"true\"><path d=\"M4 16 18 4l14 12M8 14v17h7V21h6v10h7V14\"/></svg>"];
+      art.innerHTML=symbols[onlineItems.indexOf(it)]||"";
     }
-    const copy=makeElement("span");
-    copy.append(makeElement("strong","",it.title+" ↗"),makeElement("small","",it.description));
-    a.append(art,copy);
+    const copy=makeElement("span","game-copy");
+    const description=makeElement("small","game-description");
+    for(const line of it.description.split("\n")){
+      const row=makeElement("span","game-line");
+      for(const phrase of line.split("|"))row.append(makeElement("span","game-phrase",phrase));
+      description.append(row);
+    }
+    const heading=makeElement("strong","game-title",it.title);
+    const arrow=makeElement("span","game-arrow","↗");
+    arrow.setAttribute("aria-hidden","true");
+    heading.append(arrow);
+    copy.append(heading,description);
+    if(it.duration)copy.append(makeElement("small","game-duration",it.duration));
+    if(it.portrait){
+      const frame=makeElement("span","game-portrait portrait-"+it.portrait);
+      frame.append(art);
+      a.append(frame,copy);
+    }else a.append(art,copy);
     return a;
   }));
 }
 function renderGames(archive){
   const source=history.state?.from?.endsWith("/glassBird")?"item/glassBird":"games";
-  $("#game-types").replaceChildren(...["本次参展角色","历史发布"].map((label,i)=>{
+  $("#game-types").replaceChildren(...["摊位游戏","历史发布"].map((label,i)=>{
     const button=makeElement("button","",label);
     button.setAttribute("aria-pressed",Boolean(i)===archive);
     button.onclick=()=>{remember({archive:Boolean(i)});renderGames(Boolean(i))};
     return button;
   }));
-  links("#games-list",archive?onlineItems:[...gameItems,liveGame],archive?null:source);
+  $("#game-credits").hidden=!!archive;
+  links("#games-list",archive?[liveGame,...onlineItems]:gameItems,archive?null:source);
 }
 const roles=["月云了","宇都木士郎","狗丸透真","亥清悠","枣巳波","御堂虎於","和泉一织","二阶堂大和","和泉三月","四叶环","逢坂壮五","六弥凪","七濑陆","八乙女乐","九条天","十龙之介","百","千","小鸟游纺","大神万理","姊鹭薰","冈崎凛人"];
 const players=$("#players"),cast=$("#cast");
@@ -363,10 +616,10 @@ history.scrollRestoration="manual";
 let current="",poll;
 
 const stampWays=[
-  ["任意消费","挑选本摊制品或寄售本，在摊位完成任意一笔消费。","查看售卖与寄售","#paid"],
-  ["摊位线上游戏通关","选择摊位线上游戏，通关后保留通关画面给摊主看。","去线上游玩","#games"],
-  ["台词复读","等摊主招呼后，选择人数和角色，在摊位念出台词。","去念台词小游戏","#event"],
-  ["写下月云了相关留言","写下和月云了有关的留言，公开或不公开都可以。发送后可只出示回执。","给月云了留言","#cp33/write"]
+  ["任意消费",purchaseHint,"查看展品目录","#catalog"],
+  ["线上游戏通关","玩一局可能要几分钟，可以先通关再来摊位。记得把通关画面给坐摊的老师看。","去玩游戏","#games"],
+  ["现场念台词","和坐摊的老师一起选好角色和人数，抽一句或自选一句羞耻台词，大声念出来！",recitalRule.link,recitalRule.href],
+  ["写下留言","写给谁都可以，公开或不公开都算。"+messageHint,"去写留言","#cp33/write"]
 ];
 function stampGuide(choice){
   const box=$("#stamp-guide");
@@ -406,7 +659,7 @@ function render(){
   $("main nav a[href=\"#catalog\"]").hidden=page!=="item";
   if(page==="catalog"){
     if(!history.state?.selections){
-      remember({selections:{types:raw==="paid"?["售卖","寄售"]:[]}});
+      remember({selections:{kinds:raw==="guide/postcards"?["明信片"]:[]}});
     }
     filter();
   }
@@ -436,7 +689,7 @@ document.addEventListener("click",e=>{
   if(a.hash==="#cp33/write"){
     postResult.textContent="";
     if(!note.value.trim()){
-      const target=current==="stamp"?"月云了":current==="cp33/guestbook"&&selectedTargets.length===1?selectedTargets[0]:null;
+      const target=current==="cp33/guestbook"&&selectedTargets.length===1?selectedTargets[0]:null;
       noteForm.querySelectorAll("input[type=radio]").forEach(r=>r.checked=r.name==="recipient"&&r.value===target);
       $("#success").textContent="";
       updateRecipient();
@@ -479,11 +732,14 @@ let successTimer;
 function showMessages(preserve=false){
   const previous=[...messages.children].find(el=>el.getBoundingClientRect().bottom>60);
   const oldTop=previous?.getBoundingClientRect().top;
-  selectButtons("#recipients-filter",["全部",...targets],selectedTargets,next=>{
+  const setTargets=next=>{
     selectedTargets=next;
     remember({targets:next});
     showMessages();
-  });
+  };
+  $("#reset-targets").hidden=!selectedTargets.length;
+  $("#reset-targets").onclick=()=>setTargets([]);
+  selectButtons("#recipients-filter",targets,selectedTargets,setTargets);
   if(!entriesCache)return;
   const visible=entriesCache.filter(e=>!selectedTargets.length||selectedTargets.includes(e.to));
   loadResult.textContent=visible.length+" 条公开留言";
@@ -576,11 +832,8 @@ noteForm.addEventListener("submit", async event => {
       body: JSON.stringify(pending), signal: AbortSignal.timeout(15000)
     });
     if (!response.ok || (await response.json()).id !== pending.id) throw new Error();
-    $("#receipt-link").hidden=to!=="月云了";
-    if(to==="月云了"){
-      $("#sent-time").textContent=new Date().toLocaleString("zh-CN");
-      $("#receipt-link").hidden=false;
-    }
+    $("#sent-time").textContent=new Date().toLocaleString("zh-CN");
+    $("#receipt-link").hidden=false;
     pending = null;
     nickname.value = note.value = "";
     sent();

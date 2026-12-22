@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#312061">
 <title>叁U23 · 月云社长才不会这么可爱！ · CP33</title>
-<link rel="stylesheet" href="style.css?v=36a">
-<script defer src="app.js?v=35b"></script>
+<link rel="stylesheet" href="style.css?v=143">
+<script defer src="app.js?v=144"></script>
 </head>
 <body>
 <header data-screen="entrance">
@@ -15,15 +15,17 @@
 <div class="poster">
 <div class="poster-art">
 <svg class="sign" viewBox="0 0 846 1200" role="img" aria-label="月云特别企划，怦然心动">
-  <g transform="translate(121 333) rotate(-20.5)">
-    <text x="-18" y="-155" font-size="54" letter-spacing="9" rotate="-4 2 -2 3 -3 2">月云特别企划</text>
-    <text x="0 151 306 456" y="-12 -16 -10 -14" font-size="143" rotate="-4 3 -3 2">怦然心动</text>
+  <g transform="translate(121 316) rotate(-20.5)">
+    <text x="-22" y="-153" font-size="53" letter-spacing="7">月云特别企划</text>
+    <text x="0 151 306 456" y="-12 -16 -10 -14" font-size="151">怦然心动</text>
   </g>
 </svg>
 </div>
+<div class="poster-caption">
 <h1><span>月云社长</span><span>才不会这么可爱！</span></h1>
+<div class="booth-id"><strong>叁U23<svg aria-hidden="true" viewBox="0 0 160 60"><path d="M119 9C80 0 4 13 4 36S132 62 154 28C170 0 44 2 16 21M105 53Q146 45 157 35" stroke="currentColor" stroke-width="3" stroke-linecap="round" fill="none"/></svg></strong></div>
 </div>
-<div class="booth-id"><span>摊位号</span><strong>叁U23<svg aria-hidden="true" viewBox="0 0 160 60"><path d="M119 9C80 0 4 13 4 36S132 62 154 28C170 0 44 2 16 21M105 53Q146 45 157 35" stroke="currentColor" stroke-width="3" stroke-linecap="round" fill="none"/></svg></strong></div>
+</div>
 <div class="menu">
 <a href="#games"><svg viewBox="0 0 36 36" width="28" height="28" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="2.5" aria-hidden="true"><path d="M10 10h16c5 0 7 8 8 16 0 5-4 6-7 2l-3-4H12l-3 4c-3 4-7 3-7-2 1-8 3-16 8-16Z"/><path d="M8 17h7m-3.5-3.5v7M18 10V6h5"/><circle cx="23" cy="18.5" r="1"/><circle cx="27" cy="15" r="1"/></svg>线上游玩</a>
 <a href="#catalog"><svg viewBox="0 0 36 36" width="28" height="28" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="2.5" aria-hidden="true"><path d="M18 10Q11 5 3 8v21q8-3 15 2 7-5 15-2V8q-8-3-15 2Zm0 0v21M8 14l5 1m-5 5 5 1m10-6 5-1m-5 7 5-1"/></svg>展品目录</a>
@@ -36,15 +38,21 @@
 <main hidden>
 <nav><button id="back">← 上一步</button><a href="#catalog">展品目录</a><a href="#entrance"><svg viewBox="0 0 36 36" width="28" height="28" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="2.5" aria-hidden="true"><path d="M4 16 18 4l14 12M8 14v17h7V21h6v10h7V14"/></svg>首页</a></nav>
 <section data-screen="catalog" hidden>
+<div class="catalog-header">
 <h2><svg viewBox="0 0 36 36" width="28" height="28" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="2.5" aria-hidden="true"><path d="M18 10Q11 5 3 8v21q8-3 15 2 7-5 15-2V8q-8-3-15 2Zm0 0v21M8 14l5 1m-5 5 5 1m10-6 5-1m-5 7 5-1"/></svg>展品目录</h2>
-<div id="filters"><div class="choices" role="group" aria-label="获取方式，可多选" id="types"></div></div>
-<div class="catalog-meta"><span id="count" role="status"></span><button id="reset">重置</button></div><div id="grid"></div>
-<p>想留给我们的无料，可以放在桌子后排右侧的收无料盒里。</p>
+<div class="catalog-meta">
+  <span id="count" role="status"></span>
+</div>
+</div>
+<div id="filters">
+  <div class="choices" role="group" aria-label="展品类型，可多选" id="kinds"></div>
+  <div id="grid"></div>
+</div>
 </section>
 <section data-screen="item" hidden><h2 id="item-title"></h2><div id="item-content"></div></section>
 <section data-screen="games" hidden>
 <h2><svg viewBox="0 0 36 36" width="28" height="28" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="2.5" aria-hidden="true"><path d="M10 10h16c5 0 7 8 8 16 0 5-4 6-7 2l-3-4H12l-3 4c-3 4-7 3-7-2 1-8 3-16 8-16Z"/><path d="M8 17h7m-3.5-3.5v7M18 10V6h5"/><circle cx="23" cy="18.5" r="1"/><circle cx="27" cy="15" r="1"/></svg>线上游玩</h2>
-<div class="choices" role="group" aria-label="线上游玩分类" id="game-types"></div><div id="games-list"></div></section>
+<div class="choices" role="group" aria-label="线上游玩分类" id="game-types"></div><div id="games-list"></div><footer id="game-credits">感谢@蒲绒绒 赞助立绘<a target="_blank" rel="noopener" href="https://lzl2lzl.github.io/SHIRYO99-public/?cp33=games#/game/i-hate-rowing">如果你有想塞给@蒲绒绒的无料，可以让摊主邮寄</a></footer></section>
 <section data-screen="event" hidden>
 <p class="eyebrow">CP33　·　现场活动</p><h2><svg viewBox="0 0 36 36" width="28" height="28" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="2.5" aria-hidden="true"><rect x="12" y="3" width="12" height="20" rx="6"/><path d="M7 15a11 11 0 0 0 22 0M18 26v6m-6 0h12M12 11h4m-4 5h4"/></svg>念台词小游戏</h2>
 <div class="scene" aria-hidden="true"></div><p>在摊位和朋友一起挑角色，大声念出喜欢的《IDOLiSH7》台词。一个人来也可以！</p>
@@ -73,7 +81,7 @@
 
         <p class="eyebrow"><svg viewBox="0 0 36 36" width="28" height="28" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="2.5" aria-hidden="true"><rect x="3" y="7" width="30" height="22" rx="3"/><path d="M4 9l14 11L32 9M4 27l10-10m8 0 10 10"/></svg> CP33 留言板</p>
         <h2 tabindex="-1">喜欢了了就要<span style="display:block">大声说出来！！！</span></h2>
-        <div class="board-head"><span id="load-result" role="status">正在读取留言…</span><a href="#cp33/write" class="action">发布留言</a></div>
+        <div class="board-head"><span id="load-result" role="status">正在读取留言…</span><button id="reset-targets" class="reset-filter" type="button" hidden>重置</button><a href="#cp33/write" class="action">发布留言</a></div>
         <div class="choices" role="group" aria-label="按收件人筛选" id="recipients-filter"></div>
         <div class="feedback"><span id="success" role="status"></span><a hidden id="receipt-link" href="#receipt">出示留言回执 →</a></div>
         <div id="messages"></div>
@@ -108,7 +116,7 @@
         </form>
       </section>
     <section data-screen="receipt" hidden>
-<h2>CP33 · 留言回执</h2><div class="paper"><strong>留言已送达</strong><p id="sent-time"></p><p>谢谢你给月云了留言！</p></div>
+<h2>CP33 · 留言回执</h2><div class="paper"><strong>留言已送达</strong><p id="sent-time"></p><p>请把这张回执给坐摊的老师看</p></div>
 <a href="#stamp">回集章指引</a></section>
 </main>
 </body></html>

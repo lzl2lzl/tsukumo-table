@@ -134,6 +134,7 @@ const items = {
     conditions: ["给摊位上的努努拍张照，就可以领取这本无料"]
   },
   zool: {
+    authorUrl: "https://xhslink.com/m/7LqE3KtmJw5",
     blurb: "特摄梗+声优梗+？\n动物园激情做梦\n白天睡觉最香了",
     keywords: ["ŹOOĻ","一般向","搞笑","特摄梗","声优梗"],
     specs: {"开本":"A5","篇幅":"28P"},
@@ -150,6 +151,7 @@ const items = {
     ]
   },
   detective: {
+    authorUrl: "https://xhslink.com/m/8aeyuDV4ive",
     blurb: "无敌侦探和他强劲的对手\n还有会倒垃圾的狗\nCP33，与你见面！",
     keywords: ["千百","一般向"],
     specs: {"开本":"A5","篇幅":"52P"},
@@ -515,6 +517,7 @@ function showItem(it){
   detailBody.append(actions);
   if(it.link) actions.append(action(it.link.label,it.id==="live"?gameUrl(liveUrl,"item/live"):it.link.url,true));
   if(it.preview)addPreview(actions,it);
+  if(it.authorUrl)actions.append(action("联系作者",it.authorUrl,true));
 }
 function links(selector,entries,source){
   $(selector).replaceChildren(...entries.map(it=>{

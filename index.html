@@ -5,10 +5,20 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#312061">
 <title>叁U23 · 月云社长才不会这么可爱！ · CP33</title>
-<link rel="stylesheet" href="style.css?v=143">
-<script defer src="app.js?v=147"></script>
+<script>
+if(location.hash&&location.hash!=="#entrance")document.documentElement.classList.add("direct");
+else{
+  const image=document.createElement("link");
+  image.rel="preload"; image.as="image"; image.fetchPriority="high";
+  image.href=matchMedia("(min-width: 500px)").matches?"assets/large-booth-characters-142d9d48d2.webp":"assets/home-booth-characters-526187bfd4.webp";
+  document.head.append(image);
+}
+</script>
+<link rel="stylesheet" href="style.css?v=149">
+<script defer src="app.js?v=149" onerror="document.documentElement.classList.remove('direct');document.getElementById('reload-site').hidden=false"></script>
 </head>
 <body>
+<button id="reload-site" hidden onclick="location.reload()">网络不稳定，点这里重新加载</button>
 <header data-screen="entrance">
 <nav><b>CP33</b><a href="#about">关于我们 ↗</a></nav>
 <div class="home">

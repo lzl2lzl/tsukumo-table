@@ -200,13 +200,132 @@ function heartsCover(title) {
   return book;
 }
 
-function makeImage(src, alt, className) {
-  const img = makeElement("img", className);
-  img.src = src;
-  img.alt = alt;
-  img.decoding = "async";
+// Media files are generated at build time. Entries: detail file, size, optional tile file.
+const media = {"detective-cover.webp":["detective-cover.webp",680,1020,"thumb-detective-cover-d67ee0f6e9.webp"],
+  "game-desktop-pet.png":["game-game-desktop-pet-d8d0ad9593.webp",400,436],
+  "game-fishing.png":["game-game-fishing-568d20355b.webp",218,243],
+  "game-rowing.png":["game-game-rowing-04cf5c37c4.webp",218,214],
+  "game-ryocube.png":["game-game-ryocube-1658192570.webp",218,238],
+  "glass-bird.webp":["glass-bird.webp",940,670,"thumb-glass-bird-30a7ebc2a4.webp"],
+  "live-art.webp":["game-live-art-9563e95209.webp",218,291],
+  "live-back.png":["detail-live-back-6c966fe401.webp",960,1324],
+  "live-front.png":["detail-live-front-e6abe1a269.webp",600,800,"thumb-live-front-8b5b8793cf.webp"],
+  "not-friends.png":["detail-not-friends-e182a19866.webp",1360,942,"thumb-not-friends-b6482a416a.webp"],
+  "pass-1.jpg":["detail-pass-1-0af9bdaf67.webp",270,430,"detail-pass-1-0af9bdaf67.webp"],
+  "pass-2.jpg":["detail-pass-2-9bdb96fe18.webp",270,430,"detail-pass-2-9bdb96fe18.webp"],
+  "pins.jpg":["detail-pins-fcc802ce7b.webp",547,254,"detail-pins-fcc802ce7b.webp"],
+  "postcard-cos-1.webp":["detail-postcard-cos-1-f5b72bb5b0.webp",800,1200,"thumb-postcard-cos-1-307552ba13.webp"],
+  "postcard-cos-2.webp":["detail-postcard-cos-2-6e4adbf722.webp",800,1200,"thumb-postcard-cos-2-dbbfa263c6.webp"],
+  "postcard-cos-extra-1.webp":["detail-postcard-cos-extra-1-a212da5890.webp",960,540],
+  "postcard-cos-extra-2.webp":["detail-postcard-cos-extra-2-a098fa705e.webp",960,540],
+  "postcard-cos-extra-3.webp":["detail-postcard-cos-extra-3-f0e7cf84fe.webp",960,540],
+  "postcard-lanlan-ducks.webp":["detail-postcard-lanlan-ducks-e6f9a9e31e.webp",820,615,"thumb-postcard-lanlan-ducks-6cc91560d8.webp"],
+  "postcard-lanlan-orange.webp":["detail-postcard-lanlan-orange-8ef02dd918.webp",820,615,"thumb-postcard-lanlan-orange-ae3bd838ca.webp"],
+  "postcard-night.webp":["detail-postcard-night-1c7ab3484a.webp",820,582,"thumb-postcard-night-e94810c643.webp"],
+  "postcard-yuchuan-holiday.webp":["detail-postcard-yuchuan-holiday-646cc88675.webp",800,1200,"thumb-postcard-yuchuan-holiday-6193678d6e.webp"],
+  "postcard-yuchuan-snow.webp":["detail-postcard-yuchuan-snow-c417488478.webp",820,1093,"thumb-postcard-yuchuan-snow-10868955a7.webp"],
+  "shiryo-stickers.webp":["shiryo-stickers.webp",458,711,"thumb-shiryo-stickers-5c1e353474.webp"],
+  "zool-cover.webp":["zool-cover.webp",680,1020,"thumb-zool-cover-d7fd3ea4cf.webp"],
+  "zool-preview-1.webp":["page-zool-preview-1-61e51adaed.webp",1000,1402],
+  "zool-preview-2.webp":["page-zool-preview-2-b6b9e76d0f.webp",1000,1402],
+  "zool-preview-3.webp":["page-zool-preview-3-1213b40f6c.webp",1000,1402],
+  "zool-preview-4.webp":["page-zool-preview-4-8711a6a102.webp",1000,1402]};
+const loadedPictures = new Set();
+const cards = new Map();
+let loadingTiles=0, tileFrame=0;
+const tileObserver=typeof IntersectionObserver==="function"
+  ? new IntersectionObserver(scheduleTiles) : null;
+function scheduleTiles(){
+  if(tileFrame || document.hidden)return;
+  tileFrame=requestAnimationFrame(()=>{
+    tileFrame=0;
+    if(current!=="catalog"||document.hidden)return;
+    for(const card of document.querySelectorAll("#grid .product")){
+      if(loadingTiles>=2)break;
+      const rect=card.getBoundingClientRect();
+      if(rect.bottom<=0 || rect.top>=innerHeight)continue;
+      for(const img of card.querySelectorAll("img[data-tile]")){
+        if(loadingTiles>=2)break;
+        loadingTiles++;
+        const done=()=>{
+          img.removeEventListener("load",done);
+          img.removeEventListener("error",done);
+          loadingTiles--;
+          scheduleTiles();
+        };
+        img.addEventListener("load",done);
+        img.addEventListener("error",done);
+        img.fetchPriority=rect.top<innerHeight/3?"high":"low";
+        const src=img.dataset.tile;
+        delete img.dataset.tile;
+        img.src=src;
+      }
+    }
+  });
+}
+if(!tileObserver)window.addEventListener("scroll",scheduleTiles,{passive:true});
+window.addEventListener("resize",scheduleTiles);
+document.addEventListener("visibilitychange",scheduleTiles);
+
+const pageObserver=typeof IntersectionObserver==="function"
+  ? new IntersectionObserver(entries=>{
+    for(const {target,isIntersecting} of entries){
+      if(!isIntersecting||!target.isConnected||!target.dataset.page)continue;
+      pageObserver.unobserve(target);
+      target.src=target.dataset.page;
+      delete target.dataset.page;
+    }
+  }):null;
+
+function makeImage(src,alt,className,mode="detail"){
+  const img=makeElement("img",className);
+  const asset=media[src.slice(7)];
+  const [file,width,height,tile]=asset||[];
+  const url=asset?"assets/"+(mode==="tile"&&tile?tile:file):src;
+  img.alt=alt;
+  img.decoding="async";
+  img.addEventListener("load",()=>{
+    loadedPictures.add(url);
+    img.classList.remove("image-failed");
+    img.style.removeProperty("background-image");
+    const card=img.closest(".product");
+    if(card)card.querySelector(".tile-name")?.remove();
+  });
+  img.addEventListener("error",()=>{
+    img.classList.add("image-failed");
+    if(!img.dataset.retried && navigator.onLine){
+      img.dataset.retried="1";
+      setTimeout(()=>{if(img.isConnected&&img.offsetWidth&&img.classList.contains("image-failed"))img.src=url},2200);
+    }
+  });
+  if(mode==="tile"){
+    img.dataset.tile=url;
+    return img;
+  }
+  if(asset&&(mode==="page"||className==="cover")){
+    img.width=width;
+    img.height=height;
+    if(className==="cover")img.style.setProperty("--ratio",width/height);
+    if(tile&&tile!==file&&loadedPictures.has("assets/"+tile)){
+      img.style.backgroundImage='url("assets/'+tile+'")';
+    }
+  }
+  if(mode==="page"&&pageObserver){
+    img.dataset.page=url;
+    pageObserver.observe(img);
+  }else{
+    if(className==="cover")img.fetchPriority="high";
+    img.src=url;
+  }
   return img;
 }
+window.addEventListener("online",()=>{
+  for(const img of document.querySelectorAll("img.image-failed")){
+    if(img.offsetWidth)img.src=img.src;
+  }
+  scheduleTiles();
+});
+
 
 function makePostcardDisclosure(actions) {
   const disclosure = makeElement("section", "postcard-disclosure");
@@ -224,7 +343,7 @@ function makePostcardDisclosure(actions) {
       const note = makeElement("p","postcard-note","如果有老师想吃的话可以偷偷联系@北极天鹅（当天COS月云了），ta会偷偷拿出来……怪不好意思的！！！");
       const gallery = makeElement("div","postcard-extras");
       extraPostcards.forEach((image,index) => {
-        gallery.append(makeImage(image, `另外三张 Cosplay 明信片的第 ${index + 1} 张`));
+        gallery.append(makeImage(image, `另外三张 Cosplay 明信片的第 ${index + 1} 张`,null,"page"));
       });
       disclosure.append(note,gallery);
       actions.append(action("围观正片","http://xhslink.com/o/As1vPEBVIUS",true));
@@ -263,15 +382,14 @@ function addPreview(actions, item) {
   previewButton.addEventListener("click", () => {
     if (preview.hidden && !preview.hasChildNodes()) {
       item.preview.forEach((src, index) => {
-        const page = makeImage(src, `${item.title}试阅第 ${index + 1} 页`);
-        page.loading = "lazy";
+        const page = makeImage(src, `${item.title}试阅第 ${index + 1} 页`,null,"page");
         preview.append(page);
       });
     }
     preview.hidden = !preview.hidden;
     previewButton.setAttribute("aria-expanded", String(!preview.hidden));
     previewButton.textContent = preview.hidden ? previewLabel : "收起试阅";
-    if (!preview.hidden) preview.scrollIntoView({ block: "nearest" });
+    if (!preview.hidden) preview.scrollIntoView({ block: "start" });
   });
 
   actions.append(previewButton);
@@ -343,14 +461,14 @@ function productLabel(it){
   if(it.tag==="无料 · 随便拿")return ["free","无条件无料"];
   return ["pending","无料 · 条件待定"];
 }
-function giveawayArt(it){
+function giveawayArt(it,mode){
   const art=makeElement("span","giveaway "+it.id);
   if(it.secondPass){
-    art.append(makeImage(it.cover,"大神万理 STAFF PASS · 白衣"),makeImage(it.secondPass,"大神万理 STAFF PASS · 西装"));
+    art.append(makeImage(it.cover,"大神万理 STAFF PASS · 白衣",null,mode),makeImage(it.secondPass,"大神万理 STAFF PASS · 西装",null,mode));
   }else{
     for(let i=1;i<=3;i++){
       const pin=makeElement("span","pin");
-      pin.append(makeImage(it.cover,"吧唧第 "+i+" 款"));
+      pin.append(makeImage(it.cover,"吧唧第 "+i+" 款",null,mode));
       art.append(pin);
     }
   }
@@ -363,7 +481,10 @@ function filter(){
   const found=catalog.filter(it=>
     (!kinds.length||kinds.includes(it.group)));
   $("#count").textContent="共 "+found.length+" 件";
-  $("#grid").replaceChildren(...found.map(it=>{
+  tileObserver?.disconnect();
+  const grid=$("#grid");
+  const matches=found.map(it=>{
+    if(cards.has(it.id))return cards.get(it.id);
     const a=makeElement("a","product");
     a.href="#item/"+it.id;
     a.dataset.type=it.type;
@@ -371,7 +492,7 @@ function filter(){
     const price=tone==="sale"?it.tag.split(" · ")[1].replace(/r$/i,""):"";
     const visibleTerms=it.keywords||[];
     a.setAttribute("aria-label",[it.title,it.englishTitle,it.subtitle,it.kind==="明信片" ? (it.sponsored ? "感谢 @"+it.author+" 友情赞助" : "") : it.author,it.kind,...visibleTerms,label,price].filter(Boolean).join("，"));
-    const img=it.id==="pass"||it.id==="pins"?giveawayArt(it):it.id==="hearts"?heartsCover(it.title):it.cover?makeImage(it.cover,""):makeElement("span","placeholder",it.title);
+    const img=it.id==="pass"||it.id==="pins"?giveawayArt(it,"tile"):it.id==="hearts"?heartsCover(it.title):it.cover?makeImage(it.cover,"",null,"tile"):makeElement("span","placeholder",it.title);
 
     if(it.id==="notFriends")img.classList.add("right-front");
     const plate=makeElement("span","plate");
@@ -385,10 +506,19 @@ function filter(){
       tags.append(...visibleTerms.map(text=>makeElement("span",text===it.keywords[0]?"tag-subject":"tag-feature",text)));
       plate.append(tags);
     }
+    if(it.cover){
+      const name=makeElement("span","tile-name",it.kind==="小卡"||it.kind==="吧唧"?it.kind:it.title);
+      name.setAttribute("aria-hidden","true");
+      plate.append(name);
+    }
     a.append(plate);
+    cards.set(it.id,a);
     if(it.kind==="明信片")a.classList.add("postcard");
     return a;
-  }));
+  });
+  if(matches.length!==grid.childElementCount||matches.some((node,i)=>grid.children[i]!==node))grid.replaceChildren(...matches);
+  for(const card of matches)if(card.querySelector("[data-tile]"))tileObserver?.observe(card);
+  scheduleTiles();
   if(!found.length)$("#grid").append(makeElement("p","empty","没有符合条件的展品，试试重置筛选。"));
 }
 function action(text,url,external=false){
@@ -660,7 +790,10 @@ function render(){
   if(item)page="item";
   else if(!["catalog","games","event","draw","cp33/write","about","stamp","receipt","cp33/guestbook"].includes(page))page="entrance";
   current=page;
-  clearInterval(poll);
+  document.documentElement.classList.remove("direct");
+  pageObserver?.disconnect();
+  if(page!=="catalog")tileObserver?.disconnect();
+  stopBoard();
   $("main").hidden=page==="entrance";
   document.querySelectorAll("[data-screen]").forEach(el=>el.hidden=el.dataset.screen!==page);
   if(page==="stamp")stampGuide(history.state?.choice);
@@ -676,11 +809,11 @@ function render(){
   if(page==="games")renderGames(history.state?.archive??(raw==="extras"));
   if(page==="cp33/guestbook"){
     selectedTargets=history.state?.targets||[];
+    clearBoard();
     showMessages();
     loadMessages();
-    poll=setInterval(()=>{if(!document.hidden&&!reading)loadMessages()},10000);
   }
-  if(page==="entrance")loadMessages();
+  if(page==="entrance")loadCount();
   document.title=(page==="entrance"?"月云社长才不会这么可爱！":document.querySelector("[data-screen]:not([hidden]) h2").textContent)+" · 叁U23 · CP33";
   window.scrollTo(0,history.state?.y||0);
 }
@@ -711,7 +844,11 @@ document.addEventListener("click",e=>{
 window.addEventListener("popstate",render);
 window.addEventListener("pageshow",e=>{if(e.persisted)render()});
 document.addEventListener("visibilitychange",()=>{
-  if(!document.hidden&&["entrance","cp33/guestbook"].includes(current))loadMessages();
+  if(!document.hidden&&current==="entrance")loadCount();
+  if(current==="cp33/guestbook"){
+    if(document.hidden)stopBoard();
+    else loadMessages();
+  }
 });
 
 const boardUrl = "https://tsukumo-table-cp33.netlify.app/cp33/messages";
@@ -736,7 +873,6 @@ let selectedTargets=[];
 let entriesCache=null;
 let pending;
 let requestNumber=0;
-let reading=false;
 let successTimer;
 function showMessages(preserve=false){
   const previous=[...messages.children].find(el=>el.getBoundingClientRect().bottom>60);
@@ -744,14 +880,17 @@ function showMessages(preserve=false){
   const setTargets=next=>{
     selectedTargets=next;
     remember({targets:next});
+    clearBoard();
     showMessages();
+    loadMessages();
   };
   $("#reset-targets").hidden=!selectedTargets.length;
   $("#reset-targets").onclick=()=>setTargets([]);
   selectButtons("#recipients-filter",targets,selectedTargets,setTargets);
   if(!entriesCache)return;
   const visible=entriesCache.filter(e=>!selectedTargets.length||selectedTargets.includes(e.to));
-  loadResult.textContent=visible.length+" 条公开留言";
+  loadResult.textContent=boardTotal+" 条公开留言";
+  moreMessages.hidden=entriesCache.length>=boardTotal;
   messages.replaceChildren();
   if(!visible.length)messages.append(makeElement("p","note",selectedTargets.length?"还没有写给所选收件人的公开留言。":"还没有公开留言。"));
   for(const entry of visible){
@@ -767,26 +906,85 @@ function showMessages(preserve=false){
     if(next)scrollBy(0,next.getBoundingClientRect().top-oldTop);
   }
 }
-async function loadMessages(){
-  const number=++requestNumber;
-  reading=true;
-  try{
-    const response=await fetch(boardUrl,{signal:AbortSignal.timeout(12000)});
-    if(!response.ok)throw Error();
-    const entries=await response.json();
-    if(number!==requestNumber)return;
-    $("#total").textContent=entries.length||"";
-    const changed=JSON.stringify(entriesCache)!==JSON.stringify(entries);
-    entriesCache=entries;
-    if(current==="cp33/guestbook"&&(changed||loadResult.dataset.error))showMessages(true);
-    delete loadResult.dataset.error;
-  }catch{
-    if(number===requestNumber){
-      loadResult.dataset.error="1";
-      loadResult.textContent="网络不稳定，稍后自动重试。";
-    }
-  }finally{if(number===requestNumber)reading=false}
+let lastCount=0, boardVersion="", boardTotal=0, pauseMs=10000, countPending=false;
+const moreMessages=makeElement("button","item-action","查看更多留言");
+moreMessages.hidden=true;
+messages.after(moreMessages);
+moreMessages.onclick=()=>loadMessages("next");
+function updateCount(total){
+  if(!Number.isInteger(total))return;
+  lastCount=Date.now();
+  $("#total").textContent=total||"";
 }
+async function loadCount(){
+  if(countPending||Date.now()-lastCount<30000||document.hidden)return;
+  countPending=true;
+  const started=Date.now();
+  try{
+    const response=await fetch(boardUrl+"?view=count",{priority:"low",signal:AbortSignal.timeout(8000)});
+    if(!response.ok)throw Error();
+    const result=await response.json();
+    if(lastCount<started)updateCount(Array.isArray(result)?result.length:result.total);
+  }catch{
+    if(lastCount<started)$("#total").textContent="";
+  }finally{countPending=false}
+}
+function clearBoard(){
+  entriesCache=null;
+  boardVersion="";
+  messages.replaceChildren();
+  moreMessages.hidden=true;
+  loadResult.textContent="正在读取留言…";
+}
+function stopBoard(){
+  clearTimeout(poll);
+  requestNumber++;
+}
+async function loadMessages(mode="check"){
+  if(current!=="cp33/guestbook"||document.hidden)return;
+  clearTimeout(poll);
+  const number=++requestNumber;
+  const url=new URL(boardUrl);
+  url.searchParams.set("view","page");
+  for(const to of selectedTargets)url.searchParams.append("to",to);
+  const more=mode==="next"&&entriesCache?.length;
+  if(more){
+    url.searchParams.set("offset",entriesCache.length);
+    url.searchParams.set("version",boardVersion);
+  }else if(boardVersion)url.searchParams.set("since",boardVersion);
+  moreMessages.disabled=true;
+  try{
+    const response=await fetch(url,{signal:AbortSignal.timeout(12000)});
+    if(!response.ok)throw Error();
+    const result=await response.json();
+    if(number!==requestNumber)return;
+    pauseMs=10000;
+    if(result.unchanged&&entriesCache)return;
+    // An older deployment returns an array. It can still serve the same UI.
+    const rows=Array.isArray(result)?result.filter(e=>!selectedTargets.length||selectedTargets.includes(e.to)):result.entries;
+    if(!Array.isArray(rows))throw Error();
+    updateCount(Array.isArray(result)?result.length:result.total);
+    boardTotal=result.count??rows.length;
+    boardVersion=result.version||"";
+    entriesCache=more&&result.start===entriesCache.length?entriesCache.concat(rows):rows;
+    showMessages(true);
+  }catch{
+    if(number!==requestNumber)return;
+    pauseMs=Math.min(60000,pauseMs*2);
+    clearBoard();
+    loadResult.textContent="网络不稳定，稍后自动重试。";
+  }finally{
+    if(number===requestNumber){
+      moreMessages.disabled=false;
+      if(!document.hidden&&current==="cp33/guestbook")poll=setTimeout(loadMessages,pauseMs);
+    }
+  }
+}
+window.addEventListener("online",()=>{
+  if(current==="cp33/guestbook")loadMessages();
+  if(current==="entrance")loadCount();
+});
+
 function sent(){
   postResult.textContent="";
   noteForm.querySelectorAll('[name="visibility"]').forEach(radio=>radio.checked=false);
@@ -857,3 +1055,17 @@ noteForm.addEventListener("submit", async event => {
 
 
 render();
+
+// Keep the worker scoped to this Pages project. Never install on the admin origin.
+if("serviceWorker" in navigator && ["/tsukumo-table/","/tsukumo-table/index.html"].includes(location.pathname)){
+  window.addEventListener("load",async()=>{
+    try{
+      await navigator.serviceWorker.register("./sw.js",{scope:"./"});
+      const registration=await navigator.serviceWorker.ready;
+      const paths=performance.getEntriesByType("resource").map(r=>new URL(r.name))
+        .filter(u=>u.origin===location.origin&&u.pathname.startsWith("/tsukumo-table/assets/"))
+        .map(u=>u.pathname);
+      registration.active?.postMessage({type:"warm",paths});
+    }catch{/* Private modes and unsupported storage fall back to HTTP caching. */}
+  },{once:true});
+}

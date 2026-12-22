@@ -17,8 +17,17 @@ self.addEventListener("install",event=>{
       if(!response.ok||response.redirected)throw Error("Missing static file");
       return response;
     }));
-    const html=await files[0].clone().text();
-    if(!core.slice(1).every(path=>html.includes(path)))throw Error("Version mismatch");
+    const matches=async response=>{
+      if(!response.ok||response.redirected)return false;
+      const html=await response.clone().text();
+      return core.slice(1).every(path=>html.includes(path));
+    };
+    // Visitors can arrive via a new QR query while the canonical URL still
+    // has an older document in the HTTP cache. Only revalidate on mismatch.
+    if(!await matches(files[0])){
+      files[0]=await fetch(scope,{cache:"reload",credentials:"omit"});
+      if(!await matches(files[0]))throw Error("Version mismatch");
+    }
     await Promise.all(files.map((file,i)=>cache.put(scope+core[i],file)));
   })());
 });

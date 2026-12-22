@@ -166,7 +166,7 @@ const items = {
 
 
 const gameItems = [
-  { id:"missingRoom", cover:"assets/game-missing-room.webp", title:"并不存在的房间", description:"你捡到一台紫色游戏机。\n有人在门后，|但不肯承认在等你。", duration:"预计通关时间 5–8 分钟", url:"https://tsukumoryo.netlify.app/" },
+  { id:"missingRoom", cover:"assets/game-missing-room.webp", title:"并不存在的房间", description:"你路过月云事务所的|原社长办公室。\n门口放着一个紫色的游戏机，|没有人知道它的来历。", duration:"预计通关时间 5–8 分钟", url:"https://tsukumoryo.netlify.app/" },
   { id:"fish", cover:"assets/game-fishing.png", title: "钓鱼了了", description: "月云了获得了一个|可以捕捉偶像的鱼竿\n钓到的偶像会被捉进鱼篮里\n遇见……可怕的事……", duration:"预计通关时间 8–12 分钟", url: "https://lzl2lzl.github.io/SHIRYO99-public/#/game/idol-fishing" },
   { id:"row", cover:"assets/game-rowing.png", title: "我讨厌划船", duration:"预计通关时间 ∞ 分钟", description: "这条河流究竟|什么时候才会有尽头？？？", url: "https://lzl2lzl.github.io/SHIRYO99-public/#/game/i-hate-rowing" }
 ];

@@ -22,7 +22,7 @@ nav svg{width:21px}
 header{container-type:inline-size}
 .home{text-align:center;overflow:hidden;background:#f2ebff;min-height:calc(100svh - 54px);padding-bottom:max(8px,env(safe-area-inset-bottom))}
 .poster{isolation:isolate;position:relative;width:100%;height:clamp(111cqw,57svh,121cqw)}
-.poster-art{display:block;position:absolute;inset:0;width:100%;height:100%;border:none;border-radius:0;background:#ffe4a5 url('assets/booth-characters.webp') center 34%/cover no-repeat;clip-path:polygon(0 0,100% 0,100% 90%,0 99%);container-type:size}
+.poster-art{display:block;position:absolute;inset:0;width:100%;height:100%;border:none;border-radius:0;background:#ffe4a5 url('assets/booth-characters.webp') center top/100% auto no-repeat;clip-path:polygon(0 0,100% 0,100% 90%,0 99%);container-type:size}
 h1{position:absolute;bottom:0;left:0;right:0;margin:0;font-size:10.9cqw;letter-spacing:-.035em;line-height:1.19;transform:rotate(-5deg) skew(-5deg);pointer-events:none;filter:drop-shadow(1px 3px 0 #27184ad4)}
 h1 span{display:block;color:white;font-weight:1000;width:fit-content;margin:auto;background:var(--ink);padding:0 .24em .1em;line-height:1.13;-webkit-text-stroke:.028em;text-shadow:0 .06em 0 #8055d2}
 h1 span:first-child{font-size:.8em;text-align:left;margin-left:9%;transform:rotate(-2deg) translateY(.06em);color:var(--sun);text-shadow:0 .07em 0 #f37654}
@@ -114,9 +114,8 @@ header nav b{font:italic 950 1.3rem/1 system-ui;letter-spacing:-.04em;color:var(
 header nav b:after{content:" ♥";color:#ff71ab;font-size:1rem}
 .home{background:var(--paper);min-height:calc(100svh - 48px)}
 .poster{height:clamp(108cqw,54svh,118cqw)}
-.sign{position:absolute;top:calc(34cqh - 34.6cqw);left:9.5%;width:54%;transform:rotate(-20deg);color:var(--ink);line-height:1;white-space:nowrap}
-.sign small{font-size:3.9cqw;letter-spacing:.29em;font-weight:850;color:inherit;margin:0 0 .7cqw -16cqw}
-.sign b{display:block;font-size:11.6cqw;letter-spacing:1.4cqw;padding-left:1.4cqw;color:#b60855;font-weight:1000}
+.sign{position:absolute;inset:0 auto auto 0;width:100%;height:auto;pointer-events:none;text-anchor:start;font-family:"Microsoft YaHei","PingFang SC",sans-serif;font-weight:1000;fill:var(--ink);stroke:var(--ink);stroke-width:1.5;stroke-linejoin:round}
+.sign text+text{fill:#b60855;stroke:#b60855;stroke-width:4}
 .product .byline{text-wrap:balance;font-size:.82rem;line-height:1.5}
 h1{font-size:10cqw;filter:drop-shadow(1px 3px 0 #c80764)}
 h1 span{text-shadow:none}
@@ -183,16 +182,10 @@ header nav b,.menu a:nth-child(2) svg{color:#e1d5ff}
 #note-form :is(input,textarea)[aria-invalid=true],#note-form fieldset:has([aria-invalid=true]) .recipients{outline:2px solid var(--pop);outline-offset:2px}
 #post-result{color:#a60050;font-weight:600}
 .message time{font-size:.8rem}
-@media(max-aspect-ratio:2/3) and (max-height:750px){
-  .poster{height:98cqw}
-  .poster-art{background-position:center 22%}.sign{top:3.6cqw}
-
-}
-@media(min-aspect-ratio:54/100) and (max-aspect-ratio:2/3){
+@media (max-aspect-ratio:2/3) and (max-height:750px), (min-aspect-ratio:54/100) and (max-aspect-ratio:2/3){
   .poster{height:97cqw}
-  .poster-art{background-position:center 22%}.sign{top:3.6cqw}
-
-  .menu{width:82%}
-  .shortcuts{margin-top:12px}
-  .booth-id{margin:3.8cqw 0 4.8cqw}
+  h1{bottom:-4cqw;font-size:8.8cqw}
+  .menu{width:78%}
+  .shortcuts{margin-top:10px}
+  .booth-id{margin:7cqw 0 3.5cqw}
 }

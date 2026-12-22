@@ -419,3 +419,19 @@ html.direct body>header{display:none}
 #note-form :is(input,textarea):focus-visible{outline:2px solid var(--purple);outline-offset:2px}
 #note-form input[type=radio]{width:1px;height:1px;min-height:0;padding:0}
 @media(max-width:355px){[data-screen=stamp] .catalog-header small{font-size:.775rem}.stamps{gap:8px}.board-head{font-size:.935rem}}
+
+#privacy{margin:24px 0;color:#544564;font-size:.9rem}#privacy summary,#privacy label{display:flex;align-items:center;gap:8px;min-height:44px;cursor:pointer}#privacy summary:before{content:"＋"}#privacy[open] summary:before{content:"−"}#skip-stats{width:20px;min-height:20px;accent-color:var(--purple)}
+
+/* Sold-out work stays in its original position and can still be opened. */
+.product.is-unavailable .plate{filter:grayscale(1)}
+.product.is-unavailable:active .plate{filter:grayscale(1) brightness(.94)}
+.product.is-unavailable .plate::before{content:"";position:absolute;inset:0;background:#fffcfa52;pointer-events:none;z-index:1}
+.stock-stamp:empty{display:none}
+.stock-stamp{position:absolute;z-index:2;pointer-events:none;transform:rotate(-8deg);background:#24212bef;color:white;border:1px solid #fff;box-shadow:0 0 0 3px #24212bef,0 3px 9px #19112933;padding:.23em .72em;border-radius:3px;letter-spacing:.1em;text-indent:.1em;font-weight:850;font-size:clamp(1.05rem,4.5vw,1.38rem);line-height:1.35;white-space:nowrap}
+.item-tags>.stock-tag{background:#383440;color:#fff;font-weight:750}
+.stock-hint{display:block;margin-top:10px;font-size:.83rem;color:#734261}
+
+
+.entry-code{display:block;margin-top:15px}
+#note-form .entry-privacy{font-size:.805rem;margin-top:7px}
+#post-result:not(:empty){padding:10px 0;color:#922056}

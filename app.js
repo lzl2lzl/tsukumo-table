@@ -475,6 +475,79 @@ function giveawayArt(it,mode){
   }
   return art;
 }
+const stockView=(()=>{
+  let badges={},timer,request,failed=false,wait=15000,lastSuccess=0;
+  const active=()=>!document.hidden&&(current==="catalog"||current==="item");
+  function paint(){
+    if(current==="catalog"){
+      for(const card of document.querySelectorAll("#grid .product")){
+        const label=badges[card.dataset.itemId]||"";
+        const stamp=card.querySelector(".stock-stamp");
+        if(stamp.textContent===label)continue;
+        stamp.textContent=label;
+        card.classList.toggle("is-unavailable",!!label);
+        card.setAttribute("aria-label",label?label+"，"+card.dataset.description:card.dataset.description);
+      }
+    }
+    if(current==="item"){
+      const label=badges[detailBody.dataset.itemId]||"";
+      const tag=detailBody.querySelector(".stock-tag");
+      if(tag){tag.textContent=label;tag.hidden=!label}
+      const notice=detailBody.querySelector(".reading-notice");
+      if(notice)notice.hidden=!!label;
+    }
+    const hint=document.querySelector('[data-screen="'+current+'"] .stock-hint');
+    if(hint)hint.hidden=!failed;
+  }
+  async function sync(){
+    clearTimeout(timer);
+    if(!active()||request)return;
+    const controller=new AbortController();
+    request=controller;
+    const timeout=setTimeout(()=>controller.abort(),6500);
+    try{
+      const res=await fetch(new URL("/cp33/stock",boardUrl),{signal:controller.signal,cache:"no-store",credentials:"omit",referrerPolicy:"no-referrer"});
+      if(!res.ok)throw Error();
+      const next=await res.json();
+      if(!next||Array.isArray(next)||typeof next!=="object"||
+        !Object.values(next).every(s=>typeof s==="string"&&s.length<=8))throw Error();
+      if(request!==controller)return;
+      badges=next;
+      failed=false;
+      lastSuccess=Date.now();
+      wait=15000;
+    }catch{
+      if(request!==controller)return;
+      failed=true;
+      wait=Math.min(wait*2,60000);
+    }finally{
+      clearTimeout(timeout);
+      if(request===controller){
+        request=null;
+        if(active()){
+          paint();
+          timer=setTimeout(sync,wait);
+        }
+      }
+    }
+  }
+  function stop(){
+    clearTimeout(timer);
+    request?.abort();
+    request=null;
+  }
+  function route(){
+    if(!active())return stop();
+    paint();
+    if(failed||Date.now()-lastSuccess>=2000)sync();
+    else if(!request){clearTimeout(timer);timer=setTimeout(sync,15000)}
+  }
+  document.addEventListener("visibilitychange",()=>document.hidden?stop():sync());
+  window.addEventListener("online",sync);
+  window.addEventListener("pagehide",stop);
+  window.addEventListener("pageshow",e=>{if(e.persisted)sync()});
+  return {paint,route};
+})();
 function filter(){
   const {kinds=[]}=history.state?.selections||{};
   const set=values=>{remember({selections:{kinds,...values}});filter()};
@@ -488,7 +561,7 @@ function filter(){
     if(cards.has(it.id))return cards.get(it.id);
     const a=makeElement("a","product");
     a.href="#item/"+it.id;
-    a.dataset.type=it.type;
+    a.dataset.type=it.type;a.dataset.itemId=it.id;
     const [tone,label]=productLabel(it);
     const price=tone==="sale"?it.tag.split(" · ")[1].replace(/r$/i,""):"";
     const visibleTerms=it.keywords||[];
@@ -512,6 +585,10 @@ function filter(){
       name.setAttribute("aria-hidden","true");
       plate.append(name);
     }
+    const stamp=makeElement("span","stock-stamp","");
+    stamp.setAttribute("aria-hidden","true");
+    plate.append(stamp);
+    a.dataset.description=a.getAttribute("aria-label");
     a.append(plate);
     cards.set(it.id,a);
     if(it.kind==="明信片")a.classList.add("postcard");
@@ -519,7 +596,7 @@ function filter(){
   });
   if(matches.length!==grid.childElementCount||matches.some((node,i)=>grid.children[i]!==node))grid.replaceChildren(...matches);
   for(const card of matches)if(card.querySelector("[data-tile]"))tileObserver?.observe(card);
-  scheduleTiles();
+  scheduleTiles();stockView.paint();
   if(!found.length)$("#grid").append(makeElement("p","empty","没有符合条件的展品，试试重置筛选。"));
 }
 function action(text,url,external=false){
@@ -535,6 +612,7 @@ function gameUrl(url,source){
 }
 
 function showItem(it){
+  detailBody.dataset.itemId=it.id;
   detailBody.classList.toggle("tour-page",it.id==="live");
   detailTitle.textContent=it.title;
   if(it.id==="live"){
@@ -552,7 +630,9 @@ function showItem(it){
   const terms=it.keywords||[];
   const acquisition=makeElement("span","tag-method "+tone,method);
   if(tone==="sale")acquisition.append(makeElement("span","price",it.tag.split(" · ")[1]));
-  tags.append(makeElement("span","tag-kind",it.kind),acquisition);
+  const stockTag=makeElement("span","stock-tag","");
+  stockTag.hidden=true;stockTag.setAttribute("role","status");
+  tags.append(stockTag,makeElement("span","tag-kind",it.kind),acquisition);
   const [subject,...features]=terms;
   if(subject)tags.append(makeElement("span","tag-subject",subject));
   for(const term of features)tags.append(makeElement("span","tag-feature",term));
@@ -816,6 +896,9 @@ function render(){
     loadMessages();
   }
   if(page==="entrance")loadCount();
+  stockView.route();
+  window.boothPage=item?"item/"+item.id:page;
+  window.dispatchEvent(new Event("cp33-route"));
   document.title=(page==="entrance"?"月云社长才不会这么可爱！":document.querySelector("[data-screen]:not([hidden]) h2").textContent)+" · 叁U23 · CP33";
   window.scrollTo(0,history.state?.y||0);
 }
@@ -914,7 +997,7 @@ function showMessages(preserve=false){
 let lastCount=0, boardVersion="", boardTotal=0, pauseMs=10000, countPending=false;
 const moreMessages=makeElement("button","item-action","查看更多留言");
 moreMessages.hidden=true;
-messages.after(moreMessages);
+moreMessages.id="more-messages";messages.after(moreMessages);
 moreMessages.onclick=()=>loadMessages("next");
 function updateCount(total){
   if(!Number.isInteger(total))return;
@@ -1013,6 +1096,17 @@ noteForm.addEventListener("input",()=>{
     el.removeAttribute("aria-describedby");
   });
 });
+let temporaryBoardKey;
+function getBoardKey(){
+  const key="cp33.board.key";
+  try{
+    const saved=localStorage.getItem(key);
+    if(saved&&/^([0-9a-f]{8}-)([0-9a-f]{4}-){3}[0-9a-f]{12}$/.test(saved))return saved;
+    temporaryBoardKey??=crypto.randomUUID();
+    localStorage.setItem(key,temporaryBoardKey);
+    return temporaryBoardKey;
+  }catch{return temporaryBoardKey??=crypto.randomUUID()}
+}
 noteForm.addEventListener("submit", async event => {
   event.preventDefault();
   const text = note.value.trim();
@@ -1030,6 +1124,9 @@ noteForm.addEventListener("submit", async event => {
   if(!targets.includes(to))return warn(noteForm.elements.recipient[0],"请选择收件人。");
   if(!text||text.length>300)return warn(note,"请填写留言，最多 300 个字。");
   if(!["private","public"].includes(mode))return warn(noteForm.elements.visibility[0],"请选择公开留言或不公开留言。");
+  const field=$("#passcode"),code=field.value.trim();
+  if(!code)return warn(field,"请找坐摊的老师询问口令。");
+  field.readOnly=true;
   const hiddenPost=mode==="private";
   if(pending?.visibility!==mode||pending.text!==text||pending.name!==name||pending.to!==to)
     pending={id:crypto.randomUUID(),name,to,text,visibility:mode};
@@ -1041,18 +1138,25 @@ noteForm.addEventListener("submit", async event => {
   try {
     const response = await fetch(hiddenPost?new URL("/cp33/private",boardUrl):boardUrl, {
       method: "POST", headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(pending), signal: AbortSignal.timeout(15000)
+      credentials:"omit",referrerPolicy:"no-referrer",body: JSON.stringify({...pending,boardKey:getBoardKey(),code}), signal: AbortSignal.timeout(15000)
     });
+    if(response.status===403){
+      field.value="";
+      window.dispatchEvent(new Event("cp33-invalid"));
+      return warn(field,"口令不对，请找坐摊的老师确认一下。");
+    }
+    if(response.status===429)return warn(field,"尝试过于频繁，请稍等片刻再发送。");
     if (!response.ok || (await response.json()).id !== pending.id) throw new Error();
     $("#sent-time").textContent=new Date().toLocaleString("zh-CN");
     $("#receipt-link").hidden=false;
     pending = null;
-    nickname.value = note.value = "";
+    nickname.value = note.value = field.value = "";
+    window.dispatchEvent(new Event("cp33-success"));
     sent();
   } catch {
     postResult.textContent = "暂时无法确认是否发送成功。请稍等，或用原文重试。";
   } finally {
-    nickname.readOnly=note.readOnly=false;
+    field.readOnly=nickname.readOnly=note.readOnly=false;
     noteForm.querySelectorAll("fieldset").forEach(f=>f.disabled=false);
     button.disabled = false;
   }

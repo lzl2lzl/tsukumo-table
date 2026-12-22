@@ -14,8 +14,9 @@ else{
   document.head.append(image);
 }
 </script>
-<link rel="stylesheet" href="style.css?v=150">
-<script defer src="app.js?v=150" onerror="document.documentElement.classList.remove('direct');document.getElementById('reload-site').hidden=false"></script>
+<link rel="stylesheet" href="style.css?v=151">
+<script defer src="app.js?v=151" onerror="document.documentElement.classList.remove('direct');document.getElementById('reload-site').hidden=false"></script>
+<script defer src="measure.js?v=151"></script>
 </head>
 <body>
 <button id="reload-site" hidden onclick="location.reload()">网络不稳定，点这里重新加载</button>
@@ -56,10 +57,10 @@ else{
 </div>
 <div id="filters">
   <div class="choices" role="group" aria-label="展品类型，可多选" id="kinds"></div>
-  <div id="grid"></div>
+  <small class="stock-hint" role="status" hidden>暂时无法更新余量，请以摊位现场为准</small><div id="grid"></div>
 </div>
 </section>
-<section data-screen="item" hidden><h2 id="item-title"></h2><div id="item-content"></div></section>
+<section data-screen="item" hidden><h2 id="item-title"></h2><small class="stock-hint" role="status" hidden>暂时无法更新余量，请以摊位现场为准</small><div id="item-content"></div></section>
 <section data-screen="games" hidden>
 <h2><svg viewBox="0 0 36 36" width="28" height="28" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="2.5" aria-hidden="true"><path d="M10 10h16c5 0 7 8 8 16 0 5-4 6-7 2l-3-4H12l-3 4c-3 4-7 3-7-2 1-8 3-16 8-16Z"/><path d="M8 17h7m-3.5-3.5v7M18 10V6h5"/><circle cx="23" cy="18.5" r="1"/><circle cx="27" cy="15" r="1"/></svg>线上游玩</h2>
 <div class="choices" role="group" aria-label="线上游玩分类" id="game-types"></div><div id="games-list"></div><footer id="game-credits">感谢@蒲绒绒 赞助立绘<a target="_blank" rel="noopener" href="https://lzl2lzl.github.io/SHIRYO99-public/?cp33=games#/game/i-hate-rowing">如果你有想塞给@蒲绒绒的无料，可以让摊主邮寄</a></footer></section>
@@ -85,7 +86,7 @@ else{
 <figure><span class="stamp second" role="img" aria-label="B 款印章"></span><figcaption>B 款</figcaption></figure></div>
 
 <div id="stamp-guide"></div></section>
-<section data-screen="about" hidden><h2>月云社长才不会这么可爱！</h2><p>CP33 · 叁U23</p><p>这次的「月云特别企划」有月云了个人向的《玻璃鸟》，也有平行世界里的乐队 TSUKUMO99。</p><p>感谢 @郁川拾 和 @兰澜 友情赞助明信片。</p><p><a href="#catalog">去看展品</a>　<a href="#games">线上游玩</a>　<a href="#cp33/guestbook">留言板</a></p></section>
+<section data-screen="about" hidden><h2>月云社长才不会这么可爱！</h2><p>CP33 · 叁U23</p><p>这次的「月云特别企划」有月云了个人向的《玻璃鸟》，也有平行世界里的乐队 TSUKUMO99。</p><p>感谢 @郁川拾 和 @兰澜 友情赞助明信片。</p><p><a href="#catalog">去看展品</a>　<a href="#games">线上游玩</a>　<a href="#cp33/guestbook">留言板</a></p><details id="privacy"><summary>关于使用统计</summary><p>为了改进逛摊体验，我们按小时汇总页面浏览、前台可见时长和按钮使用次数。统计不含姓名、留言、口令或访客编号。</p><label><input type="checkbox" id="skip-stats"> 在此浏览器停止统计</label><small id="stats-note"></small></details></section>
 
 <section id="guestbook" class="screen" data-screen="cp33/guestbook" hidden>
 
@@ -119,7 +120,9 @@ else{
               <label><input type="radio" name="visibility" value="private" required><span>不公开留言</span></label>
             </div>
           </fieldset>
-          <small id="audience">不公开留言仅由天鹅不定期查看。</small>
+          <small id="audience">不公开留言仅由北极天鹅不定期查看。</small>
+          <label class="entry-code">现场留言口令<input type="password" id="passcode" maxlength="32" autocomplete="off" placeholder="请向坐摊的老师询问" required></label>
+          <small class="entry-privacy">发送时会为这个浏览器分配留言编号，方便摊主管理重复留言。编号不会公开，也不用于浏览统计。</small>
           <button class="item-action" type="submit">发送</button>
           <p id="post-result" role="status"></p>
         </form>

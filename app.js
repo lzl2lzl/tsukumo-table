@@ -280,10 +280,18 @@ function addPreview(actions, item) {
 
 const $ = s => document.querySelector(s);
 const authors = ["并不知道什么叫做可爱","不愿透露姓名的狗丸透真粉丝","天悠酱崛起","幽霊霊霊","妹妹头いいね！","郁川拾","兰澜","lzl2lzl","北极天鹅"];
+// 展品展示权重，数值越大越靠前。按编号设置，筛选不会改变相对顺序。
+const displayWeights = {
+  live: 170, glassBird: 160, zero: 150, hearts: 140,
+  zool: 130, detective: 120, notFriends: 110, stickers: 100,
+  card0: 90, card1: 80, card4: 70, card5: 60, card6: 50,
+  card2: 40, card3: 30, // 两张 Cosplay 明信片
+  pass: 20, pins: 10   // 小卡、吧唧
+};
 const catalog = [];
 function register(id, author, kind, type, item=items[id]){
   const group=["文本","漫本"].includes(kind)?"同人本":kind==="明信片"?"明信片":"其他";
-  catalog.push({...item,id,author:authors[author],kind,group,type});
+  catalog.push({...item,id,author:authors[author],kind,group,type,weight:displayWeights[id] ?? 0});
 }
 register("live",null,"传单","无料");
 register("glassBird",7,"文本","无料");
@@ -295,10 +303,7 @@ register("notFriends",0,"文本","非卖品");
 register("stickers",0,"贴纸","售卖");
 register("pass",null,"小卡","无料");
 register("pins",null,"吧唧","无料");
-postcardShelves.flatMap(s=>s.cards)
-  .map((card,i)=>({card,i}))
-  .sort((a,b)=>Number(!!a.card.secret)-Number(!!b.card.secret))
-  .forEach(({card,i})=>{
+postcardShelves.flatMap(s=>s.cards).forEach((card,i)=>{
   register("card"+i, [5,5,0,0,6,6,0][i],"明信片","无料",{
     ...card,tag:"无料 · 有条件",cover:card.image,
     conditions:[{
@@ -308,6 +313,7 @@ postcardShelves.flatMap(s=>s.cards)
     paragraphs:[]
   });
 });
+catalog.sort((a,b)=>b.weight-a.weight);
 const byId = id => catalog.find(it=>it.id===id);
 function options(el, values){
   el.replaceChildren(...values.map(v=>new Option(v,v)));

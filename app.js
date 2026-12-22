@@ -29,7 +29,7 @@ const postcardShelves = [
 
 const recitalRule = {
   text:"在 CP33 现场大声念出羞耻台词",
-  hint:"请先找坐摊的老师，一起选好角色和人数，再抽取或自选台词",
+  hint:"请先找坐摊的老师，随机抽取或自选一段台词，现场念出来",
   link:"打开念台词小工具",
   href:"#event"
 };
@@ -434,9 +434,6 @@ postcardShelves.flatMap(s=>s.cards).forEach((card,i)=>{
 });
 catalog.sort((a,b)=>b.weight-a.weight);
 const byId = id => catalog.find(it=>it.id===id);
-function options(el, values){
-  el.replaceChildren(...values.map(v=>new Option(v,v)));
-}
 function selectButtons(selector,labels,selected,change){
   const box=$(selector);
   box.replaceChildren(...labels.map(label=>{
@@ -778,60 +775,27 @@ function renderGames(archive){
   $("#game-credits").hidden=!!archive;
   links("#games-list",archive?[liveGame,...onlineItems]:gameItems,archive?null:source);
 }
-const roles=["月云了","宇都木士郎","狗丸透真","亥清悠","枣巳波","御堂虎於","和泉一织","二阶堂大和","和泉三月","四叶环","逢坂壮五","六弥凪","七濑陆","八乙女乐","九条天","十龙之介","百","千","小鸟游纺","大神万理","姊鹭薰","冈崎凛人"];
-const players=$("#players"),cast=$("#cast");
-options(players,roles.map((_,i)=>(i+1)+" 人"));
-function clearCast(){
-  cast.replaceChildren();
-  $("#script-panel").hidden=true;
-  $("#lines").value="";
-  $("#script-result").replaceChildren();
-}
-function pickLine(random){
-  const lines=$("#lines").value.split("\n").map(t=>t.trim()).filter(Boolean);
-  const result=$("#script-result");
-  result.replaceChildren();
-  if(!lines.length){result.textContent="请先填入候选台词。";return}
-  const show=t=>result.replaceChildren(makeElement("p","paper",t));
-  if(random)show(lines[Math.floor(Math.random()*lines.length)]);
-  else for(const t of lines){
-    const button=makeElement("button","",t);
-    button.onclick=()=>show(t);
-    result.append(button);
+const recitalUrl=new URL("recital.js",document.currentScript.src);
+recitalUrl.search=new URL(document.currentScript.src).search;
+let recitalModule;
+function renderRecital(){
+  const area=$("#recital");
+  if(!recitalModule){
+    $("#recital-title").textContent="念台词小游戏";
+    area.replaceChildren(makeElement("p","note","正在打开台本…"));
+    recitalModule=import(recitalUrl.href);
   }
+  recitalModule.then(({showRecital})=>{
+    if(current==="draw")showRecital({el:makeElement,render,remember});
+  }).catch(error=>{
+    recitalModule=null;
+    console.error("无法打开台本",error);
+    if(current!=="draw")return;
+    const retry=makeElement("button","","重新加载");
+    retry.onclick=renderRecital;
+    area.replaceChildren(makeElement("p","note","台本暂时没有加载成功。"),retry);
+  });
 }
-$("#pick").onclick=()=>pickLine(true);
-$("#manual").onclick=()=>pickLine(false);
-$("#lines").oninput=()=>$("#script-result").replaceChildren();
-function prepare(){
-  clearCast();
-  $("#roles").replaceChildren(...roles.slice(0,players.selectedIndex+1).map((_,i)=>{
-    const l=makeElement("label","","第 "+(i+1)+" 位");
-    const s=makeElement("select");
-    options(s,["随机角色",...roles,"其他角色（自己定）"]);
-    s.onchange=clearCast;
-    l.append(s);
-    return l;
-  }));
-}
-players.onchange=prepare;
-$("#again").onclick=()=>{players.selectedIndex=0;prepare();players.focus()};
-prepare();
-function assign(random){
-  const fixed=[...document.querySelectorAll("#roles select")].map(s=>s.selectedIndex?s.value:"");
-  if(!random&&fixed.includes("")){$("#script-panel").hidden=true;cast.textContent="请为每个人选好角色，或者点「抽取角色」补齐。";return}
-  const pool=roles.filter(r=>!fixed.includes(r));
-  const card=makeElement("div","paper");
-  card.append(makeElement("h3","","今天，由你来配音！"));
-  fixed.forEach((r,i)=>card.append(makeElement("p","","第 "+(i+1)+" 位　"+(r||pool.splice(Math.floor(Math.random()*pool.length),1)[0]))));
-  card.append(makeElement("p","","选一句这个角色的台词，和摊主面对面念出来吧！台词可以自选，也可以在下方填写后抽取。"));
-  cast.replaceChildren(card);
-  $("#script-panel").hidden=false;
-  $("#script-result").replaceChildren();
-  cast.scrollIntoView({block:"nearest"});
-}
-$("#random").onclick=()=>assign(true);
-$("#choose").onclick=()=>assign(false);
 
 history.scrollRestoration="manual";
 let current="",poll;
@@ -839,7 +803,7 @@ let current="",poll;
 const stampWays=[
   ["任意消费",purchaseHint,"查看展品目录","#catalog"],
   ["线上游戏通关","玩一局可能要几分钟，可以先通关再来摊位。记得把通关画面给坐摊的老师看。","去玩游戏","#games"],
-  ["现场念台词","和坐摊的老师一起选好角色和人数，抽一句或自选一句羞耻台词，大声念出来！",recitalRule.link,recitalRule.href],
+  ["现场念台词","和坐摊的老师一起，随机抽取或自选一段羞耻台词，大声念出来！",recitalRule.link,recitalRule.href],
   ["写下留言","写给谁都可以，公开或不公开都算。"+messageHint,"去写留言","#cp33/write"]
 ];
 function stampGuide(choice=0){
@@ -867,6 +831,7 @@ function stampGuide(choice=0){
 function render(){
   const raw=location.hash.slice(1);
   let page=({extras:"games",guide:"catalog",desk:"catalog",booth:"catalog",guestbook:"cp33/guestbook","guide/postcards":"catalog",paid:"catalog"})[raw]||raw;
+  if(page.startsWith("draw/"))page="draw";
   const item=/^(guide|item)\//.test(page)&&byId(page.split("/")[1]);
   if(page==="receipt"&&$("#receipt-link").hidden)page="cp33/guestbook";
   if(item)page="item";
@@ -887,7 +852,8 @@ function render(){
     }
     filter();
   }
-  if(page==="draw"&&history.state?.from==="#event")$("#again").click();
+  if(page==="draw")renderRecital();
+  else $("#recital dialog[open]")?.close();
   if(page==="games")renderGames(history.state?.archive??(raw==="extras"));
   if(page==="cp33/guestbook"){
     selectedTargets=history.state?.targets||[];

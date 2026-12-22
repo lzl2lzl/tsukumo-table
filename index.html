@@ -14,9 +14,9 @@ else{
   document.head.append(image);
 }
 </script>
-<link rel="stylesheet" href="style.css?v=153">
-<script defer src="app.js?v=153" onerror="document.documentElement.classList.remove('direct');document.getElementById('reload-site').hidden=false"></script>
-<script defer src="measure.js?v=153"></script>
+<link rel="stylesheet" href="style.css?v=154">
+<script defer src="app.js?v=154" onerror="document.documentElement.classList.remove('direct');document.getElementById('reload-site').hidden=false"></script>
+<script defer src="measure.js?v=154"></script>
 </head>
 <body>
 <button id="reload-site" hidden onclick="location.reload()">网络不稳定，点这里重新加载</button>
@@ -66,20 +66,12 @@ else{
 <div class="choices" role="group" aria-label="线上游玩分类" id="game-types"></div><div id="games-list"></div><footer id="game-credits">感谢@蒲绒绒 赞助立绘<a target="_blank" rel="noopener" href="https://lzl2lzl.github.io/SHIRYO99-public/?cp33=games#/game/i-hate-rowing">如果你有想塞给@蒲绒绒的无料，可以让摊主邮寄</a></footer></section>
 <section data-screen="event" hidden>
 <p class="eyebrow">CP33　·　现场活动</p><h2><svg viewBox="0 0 36 36" width="28" height="28" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="2.5" aria-hidden="true"><rect x="12" y="3" width="12" height="20" rx="6"/><path d="M7 15a11 11 0 0 0 22 0M18 26v6m-6 0h12M12 11h4m-4 5h4"/></svg>念台词小游戏</h2>
-<div class="scene" aria-hidden="true"></div><p>在摊位和朋友一起挑角色，大声念出喜欢的《IDOLiSH7》台词。一个人来也可以！</p>
-<p>等摊主招呼你，再一起点下面的按钮。</p><a class="action" href="#draw">和摊主一起开始 →</a>
+<div class="scene" aria-hidden="true"></div><p>随机抽一段，或自选喜欢的台词。一个人念，或和朋友一起分角色念都可以！</p>
+<p>台词还在准备中，可以先看看有哪些角色组合。</p><a class="action" href="#draw">查看台词类别 →</a>
 </section>
 <section data-screen="draw" hidden>
-<h2><svg viewBox="0 0 36 36" width="28" height="28" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="2.5" aria-hidden="true"><rect x="12" y="3" width="12" height="20" rx="6"/><path d="M7 15a11 11 0 0 0 22 0M18 26v6m-6 0h12M12 11h4m-4 5h4"/></svg>念台词小游戏</h2>
-<label>一起念台词的人数<select id="players"></select></label>
-<p>每人选一个角色，也可以只选想演的角色，剩下的交给抽签。</p>
-<div id="roles"></div>
-<div class="row"><button class="action" id="random">抽取角色</button><button id="choose">就按我的选择</button></div>
-<div id="cast" role="status"></div>
-<details id="script-panel" hidden><summary>想抽台词？现场填入候选台词</summary>
-<label>每行一段，按本组角色准备。只在本页使用。<textarea rows="4" id="lines"></textarea></label>
-<button id="pick">抽一段</button> <button id="manual">自己选</button>
-<div id="script-result" role="status"></div></details><button id="again">下一组 · 重新选择</button>
+<h2><svg viewBox="0 0 36 36" width="28" height="28" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="2.5" aria-hidden="true"><rect x="12" y="3" width="12" height="20" rx="6"/><path d="M7 15a11 11 0 0 0 22 0M18 26v6m-6 0h12M12 11h4m-4 5h4"/></svg><span id="recital-title" tabindex="-1">念台词小游戏</span></h2>
+<div id="recital"></div>
 </section>
 <section data-screen="stamp" hidden><div class="catalog-header"><h2><svg viewBox="0 0 36 36" width="28" height="28" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="2.5" aria-hidden="true"><path d="M5 26v-6h7q3-2 1-7C7 0 29 0 23 13q-2 5 1 7h7v6zM6 31h24"/></svg>集章预览</h2><small>两款印章均可选择</small></div>
 <div class="stamps"><figure><span class="stamp first" role="img" aria-label="A 款印章"></span><figcaption>A 款</figcaption></figure>

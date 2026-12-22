@@ -33,7 +33,6 @@ const items = {
   live: {
     tag: "无料 · 随便拿",
     title: "TSUKUMO99 LIVE — DICE AWAY",
-    deskLabel: "TSUKUMO99 红海报",
     thumbnail: "assets/live-art.webp",
     cover: "assets/live-poster.webp",
     paragraphs: [
@@ -228,10 +227,11 @@ function filter(){
     const a=makeElement("a","product");
     a.href="#item/"+it.id;
     a.dataset.type=it.type;
-    const img=it.cover?makeImage(it.cover,""):makeElement("span","placeholder",it.title);
+    a.setAttribute("aria-label",[it.title,it.author,it.kind,it.tag].join("，"));
+    const img=it.cover?makeImage(it.cover,""):makeElement("span","placeholder","暂无封面");
     const plate=makeElement("span","plate");
     plate.append(img);
-    a.append(plate,makeElement("strong","",it.deskLabel||it.title),
+    a.append(plate,
       makeElement("small","byline",it.author),makeElement("b","",it.kind+" · "+it.tag));
     return a;
   }));

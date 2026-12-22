@@ -117,7 +117,7 @@ header nav b:after{content:" ♥";color:#ff71ab;font-size:1rem}
 .sign{position:absolute;top:calc(34cqh - 34.6cqw);left:9.5%;width:54%;transform:rotate(-20deg);color:var(--ink);line-height:1;white-space:nowrap}
 .sign small{font-size:3.9cqw;letter-spacing:.29em;font-weight:850;color:inherit;margin:0 0 .7cqw -16cqw}
 .sign b{display:block;font-size:11.6cqw;letter-spacing:1.4cqw;padding-left:1.4cqw;color:#b60855;font-weight:1000}
-.product .byline{font-size:.82rem;line-height:1.5}
+.product .byline{text-wrap:balance;font-size:.82rem;line-height:1.5}
 h1{font-size:10cqw;filter:drop-shadow(1px 3px 0 #c80764)}
 h1 span{text-shadow:none}
 h1 span:first-child{color:white;background:var(--pop);text-shadow:none}

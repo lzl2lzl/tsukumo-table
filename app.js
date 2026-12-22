@@ -166,13 +166,14 @@ const items = {
 
 
 const gameItems = [
-  { cover:"assets/game-fishing.png", title: "钓鱼了了", description: "月云了获得了一个|可以捕捉偶像的鱼竿\n钓到的偶像会被捉进鱼篮里\n遇见……可怕的事……", duration:"预计通关时间 8–12 分钟", url: "https://lzl2lzl.github.io/SHIRYO99-public/#/game/idol-fishing" },
-  { cover:"assets/game-rowing.png", title: "我讨厌划船", duration:"预计通关时间 ∞ 分钟", description: "这条河流究竟|什么时候才会有尽头？？？", url: "https://lzl2lzl.github.io/SHIRYO99-public/#/game/i-hate-rowing" }
+  { id:"missingRoom", cover:"assets/game-missing-room.webp", title:"并不存在的房间", description:"你捡到一台紫色游戏机。\n有人在门后，|但不肯承认在等你。", duration:"预计通关时间 5–8 分钟", url:"https://tsukumoryo.netlify.app/" },
+  { id:"fish", cover:"assets/game-fishing.png", title: "钓鱼了了", description: "月云了获得了一个|可以捕捉偶像的鱼竿\n钓到的偶像会被捉进鱼篮里\n遇见……可怕的事……", duration:"预计通关时间 8–12 分钟", url: "https://lzl2lzl.github.io/SHIRYO99-public/#/game/idol-fishing" },
+  { id:"row", cover:"assets/game-rowing.png", title: "我讨厌划船", duration:"预计通关时间 ∞ 分钟", description: "这条河流究竟|什么时候才会有尽头？？？", url: "https://lzl2lzl.github.io/SHIRYO99-public/#/game/i-hate-rowing" }
 ];
-const liveGame = { icon: "♪", title: "TSUKUMO99 LIVE", description: "ŹOOĻ 乐队paro，|扫码进入乐队官网，\n模拟购票、听歌、阅读成员故事。", url: liveUrl };
+const liveGame = { id:"live", icon: "♪", title: "TSUKUMO99 LIVE", description: "ŹOOĻ 乐队paro，|扫码进入乐队官网，\n模拟购票、听歌、阅读成员故事。", url: liveUrl };
 const onlineItems = [
-  { cover:"assets/game-ryocube.png", portrait:"room", title: "霸道了了在房间", description: "桌宠简易版，轻量陪伴网页，\n支持手机&平板使用。", url: "https://ryocube.netlify.app/" },
-  { cover:"assets/game-desktop-pet.png", portrait:"pet", title: "霸道桌宠他姓月", description: "月云了桌宠，仅支持\nWindows & macOS 电脑使用。", url: "https://lzl2lzl.github.io/tsukumo99-download/" }
+  { id:"room", cover:"assets/game-ryocube.png", portrait:"room", title: "霸道了了在房间", description: "桌宠简易版，轻量陪伴网页，\n支持手机&平板使用。", url: "https://ryocube.netlify.app/" },
+  { id:"pet", cover:"assets/game-desktop-pet.png", portrait:"pet", title: "霸道桌宠他姓月", description: "月云了桌宠，仅支持\nWindows & macOS 电脑使用。", url: "https://lzl2lzl.github.io/tsukumo99-download/" }
 ];
 
 const detailTitle = document.querySelector("#item-title");
@@ -659,6 +660,7 @@ function links(selector,entries,source){
   $(selector).replaceChildren(...entries.map(it=>{
     const a=action("",it===liveGame?gameUrl(it.url,"games"):source?gameUrl(it.url,source):it.url,true);
     a.className="game";
+    a.dataset.game=it.id;
     const art=it.cover?makeImage(it.cover,"",onlineItems.includes(it)?"":"game-cover"):it.url===liveUrl?makeImage("assets/live-art.webp",""):makeElement("i","",it.icon);
     if(art.tagName==="I"){
       const symbols=["<svg viewBox=\"0 0 36 36\" width=\"28\" height=\"28\" fill=\"none\" stroke=\"currentColor\" stroke-linejoin=\"round\" stroke-linecap=\"round\" stroke-width=\"2.5\" aria-hidden=\"true\"><path d=\"m18 3 4 10 11 1-8 8 2 11-9-6-10 6 3-11-8-8 11-1Z\"/></svg>","<svg viewBox=\"0 0 36 36\" width=\"28\" height=\"28\" fill=\"none\" stroke=\"currentColor\" stroke-linejoin=\"round\" stroke-linecap=\"round\" stroke-width=\"2.5\" aria-hidden=\"true\"><path d=\"M4 16 18 4l14 12M8 14v17h7V21h6v10h7V14\"/></svg>"];
@@ -760,17 +762,17 @@ const stampWays=[
   ["现场念台词","和坐摊的老师一起选好角色和人数，抽一句或自选一句羞耻台词，大声念出来！",recitalRule.link,recitalRule.href],
   ["写下留言","写给谁都可以，公开或不公开都算。"+messageHint,"去写留言","#cp33/write"]
 ];
-function stampGuide(choice){
+function stampGuide(choice=0){
   const box=$("#stamp-guide");
   const way=stampWays[choice];
-  box.replaceChildren(makeElement("h3","","集章条件 · 四选一"));
+  const heading=makeElement("h3","","集章条件"); heading.append(makeElement("small","","四选一")); box.replaceChildren(heading);
   const buttons=makeElement("div","ways");
   stampWays.forEach(([label],i)=>{
     const b=makeElement("button","",label);
     b.setAttribute("aria-pressed",i===choice);
     b.onclick=()=>{
       history.replaceState({...history.state,choice:i},"");
-      stampGuide(i);
+      stampGuide(i); box.querySelectorAll("button")[i].focus({preventScroll:true});
       $("#next-step").scrollIntoView({block:"nearest"});
     };
     buttons.append(b);
@@ -858,9 +860,10 @@ const postResult = document.querySelector("#post-result");
 const loadResult = document.querySelector("#load-result");
 const messages = document.querySelector("#messages");
 const nickname=$("#nickname");
+const recipientLabel=value=>value==="摊主"?"摊位":value;
 const recipient=()=>noteForm.elements.recipient.value;
 function updateRecipient(){
-  note.placeholder=recipient()?"想对"+recipient()+"说……":"写下想说的话……";
+  note.placeholder=recipient()?"想对"+recipientLabel(recipient())+"说……":"写下想说的话……";
 }
 noteForm.addEventListener("change",e=>{
   if(e.target.name!=="recipient")return;
@@ -887,6 +890,7 @@ function showMessages(preserve=false){
   $("#reset-targets").hidden=!selectedTargets.length;
   $("#reset-targets").onclick=()=>setTargets([]);
   selectButtons("#recipients-filter",targets,selectedTargets,setTargets);
+  $("#recipients-filter").lastElementChild.textContent="摊位";
   if(!entriesCache)return;
   const visible=entriesCache.filter(e=>!selectedTargets.length||selectedTargets.includes(e.to));
   loadResult.textContent=boardTotal+" 条公开留言";
@@ -897,7 +901,8 @@ function showMessages(preserve=false){
     const article=makeElement("article","message");
     article.dataset.id=entry.id;
     const time=new Date(entry.time).toLocaleString("zh-CN",{dateStyle:"medium",timeStyle:"short"});
-    article.append(makeElement("strong",null,(entry.name||"匿名")+(entry.to?" 对 "+entry.to+" 说":"")),
+    const heading=makeElement("header"); heading.append(makeElement("strong",null,entry.name||"匿名")); if(entry.to)heading.append(" 写给 ",makeElement("strong",null,recipientLabel(entry.to)));
+    article.append(heading,
       makeElement("p",null,entry.text),makeElement("time",null,time));
     messages.append(article);
   }

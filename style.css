@@ -193,13 +193,10 @@ header nav b:after{content:" ♥";color:#ff71ab;font-size:1rem}
 .stamps figure{margin:0;padding:10px 0;border:1px solid #d2c4de;border-radius:12px;text-align:center;background:white}
 .stamp{width:94%;margin:auto}
 .stamps figcaption{font-weight:700;font-size:.94rem}
-.stamp-note{text-align:center;font-size:.94rem;margin:10px 0 24px}
 #next-step{margin-top:14px;border:1px solid var(--line);border-radius:14px;padding:14px 16px 6px}
 #next-step .item-action{display:inline-flex;align-items:center;font-size:.94rem}
 #next-step p{font-size:.94rem;line-height:1.75;text-wrap:pretty}
 #next-step p{margin:0;padding:0;border:none}
-#guestbook h2{font-size:clamp(1.55rem,7.4vw,2rem);line-height:1.23;margin-bottom:22px}
-#guestbook h2 span{background:linear-gradient(transparent 70%,var(--pink) 70%);width:fit-content}
 #recipients-filter{margin:10px 0}
 .message{background:none;border:0;border-top:1px solid var(--line);border-radius:0;padding:16px 0;margin:0}
 .message strong{color:var(--purple);font-size:.94rem}
@@ -394,3 +391,31 @@ html.direct body>header{display:none}
 .cover{background-position:center;background-repeat:no-repeat;background-size:contain}
 .manga-preview img,.postcard-extras img{height:auto;background-color:#efeaf4}
 .manga-preview img:not([src]),.postcard-extras img:not([src]){color:transparent}
+
+/* 集章、留言板沿用目录的标题和选择状态 */
+.stamps{margin:17px 0 23px}
+.stamps figure{position:relative;padding:14px 0;background:#eee8fc;border-color:#e6dafb}
+.stamps figure+figure{background:#ffe7ed;border-color:#ffdae6}
+.stamps figcaption{position:absolute;bottom:0;left:0;background:var(--purple);color:white;padding:2px 9px;border-radius:0 8px 0 10px;font-size:.82rem}
+.stamps .stamp{width:88%}
+#stamp-guide h3{display:flex;align-items:center;justify-content:space-between;margin:0}
+#stamp-guide h3 small{color:var(--purple);font-weight:700}
+#stamp-guide .ways{gap:7px;margin:10px 0 0}
+#recipients-filter button,.ways button,.recipients span{color:#503e65;background:#f0eaf7;border:none;border-radius:12px;font-weight:600}
+#recipients-filter [aria-pressed=true],.ways button[aria-pressed=true],.recipients input:checked+span{color:white;background:var(--ink);box-shadow:inset 0 -3px #ad81ed}
+#next-step{padding:15px 0 0;background:none;border:none;border-top:1px solid var(--line);border-radius:0}
+#next-step .item-action{margin:10px 0 0;padding:8px 15px;background:var(--purple);color:white;border-radius:10px}
+#guestbook .action{font-size:.93rem;min-height:44px}
+.board-head{border:0;margin:0;padding:0;font-size:1rem}
+.board-head strong{background:linear-gradient(transparent 70%,#ffcee5 70%)}
+#recipients-filter{margin:16px 0 2px;display:grid;grid-template-columns:1fr 1.5fr .8fr .8fr}
+.mail-total{display:flex;align-items:center;justify-content:space-between;min-height:44px}
+.message{padding:15px 0}
+.message header{font-size:.84rem;color:#756584}
+.message header strong:first-child{color:var(--ink)}
+.message p{margin:5px 0 4px;line-height:1.7}
+.message time{color:#736780}
+#note-form{margin-top:18px}
+#note-form :is(input,textarea):focus-visible{outline:2px solid var(--purple);outline-offset:2px}
+#note-form input[type=radio]{width:1px;height:1px;min-height:0;padding:0}
+@media(max-width:355px){[data-screen=stamp] .catalog-header small{font-size:.775rem}.stamps{gap:8px}.board-head{font-size:.935rem}}

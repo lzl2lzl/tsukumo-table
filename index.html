@@ -14,8 +14,8 @@ else{
   document.head.append(image);
 }
 </script>
-<link rel="stylesheet" href="style.css?v=149">
-<script defer src="app.js?v=149" onerror="document.documentElement.classList.remove('direct');document.getElementById('reload-site').hidden=false"></script>
+<link rel="stylesheet" href="style.css?v=150">
+<script defer src="app.js?v=150" onerror="document.documentElement.classList.remove('direct');document.getElementById('reload-site').hidden=false"></script>
 </head>
 <body>
 <button id="reload-site" hidden onclick="location.reload()">网络不稳定，点这里重新加载</button>
@@ -80,24 +80,23 @@ else{
 <button id="pick">抽一段</button> <button id="manual">自己选</button>
 <div id="script-result" role="status"></div></details><button id="again">下一组 · 重新选择</button>
 </section>
-<section data-screen="stamp" hidden><h2><svg viewBox="0 0 36 36" width="28" height="28" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="2.5" aria-hidden="true"><path d="M5 26v-6h7q3-2 1-7C7 0 29 0 23 13q-2 5 1 7h7v6zM6 31h24"/></svg>集章预览</h2>
+<section data-screen="stamp" hidden><div class="catalog-header"><h2><svg viewBox="0 0 36 36" width="28" height="28" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="2.5" aria-hidden="true"><path d="M5 26v-6h7q3-2 1-7C7 0 29 0 23 13q-2 5 1 7h7v6zM6 31h24"/></svg>集章预览</h2><small>两款印章均可选择</small></div>
 <div class="stamps"><figure><span class="stamp first" role="img" aria-label="A 款印章"></span><figcaption>A 款</figcaption></figure>
 <figure><span class="stamp second" role="img" aria-label="B 款印章"></span><figcaption>B 款</figcaption></figure></div>
-<p class="stamp-note">两款印章均可选择</p>
+
 <div id="stamp-guide"></div></section>
 <section data-screen="about" hidden><h2>月云社长才不会这么可爱！</h2><p>CP33 · 叁U23</p><p>这次的「月云特别企划」有月云了个人向的《玻璃鸟》，也有平行世界里的乐队 TSUKUMO99。</p><p>感谢 @郁川拾 和 @兰澜 友情赞助明信片。</p><p><a href="#catalog">去看展品</a>　<a href="#games">线上游玩</a>　<a href="#cp33/guestbook">留言板</a></p></section>
 
 <section id="guestbook" class="screen" data-screen="cp33/guestbook" hidden>
 
-        <p class="eyebrow"><svg viewBox="0 0 36 36" width="28" height="28" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="2.5" aria-hidden="true"><rect x="3" y="7" width="30" height="22" rx="3"/><path d="M4 9l14 11L32 9M4 27l10-10m8 0 10 10"/></svg> CP33 留言板</p>
-        <h2 tabindex="-1">喜欢了了就要<span style="display:block">大声说出来！！！</span></h2>
-        <div class="board-head"><span id="load-result" role="status">正在读取留言…</span><button id="reset-targets" class="reset-filter" type="button" hidden>重置</button><a href="#cp33/write" class="action">发布留言</a></div>
+        <div class="catalog-header"><h2 tabindex="-1"><svg viewBox="0 0 36 36" width="28" height="28" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="2.5" aria-hidden="true"><rect x="3" y="7" width="30" height="22" rx="3"/><path d="M4 9l14 11L32 9M4 27l10-10m8 0 10 10"/></svg>留言板</h2><a href="#cp33/write" class="action">发布留言</a></div>
+        <div class="board-head"><strong>喜欢了了就要大声说出来！！！</strong></div>
         <div class="choices" role="group" aria-label="按收件人筛选" id="recipients-filter"></div>
-        <div class="feedback"><span id="success" role="status"></span><a hidden id="receipt-link" href="#receipt">出示留言回执 →</a></div>
+        <div class="mail-total"><span id="load-result" role="status">正在读取留言…</span><button id="reset-targets" class="reset-filter" type="button" hidden>重置</button></div><div class="feedback"><span id="success" role="status"></span><a hidden id="receipt-link" href="#receipt">出示留言回执 →</a></div>
         <div id="messages"></div>
       </section>
       <section data-screen="cp33/write" hidden>
-        <h2>发布留言</h2>
+        <div class="catalog-header"><h2><svg viewBox="0 0 36 36" width="28" height="28" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="2.5" aria-hidden="true"><rect x="3" y="7" width="30" height="22" rx="3"/><path d="M4 9l14 11L32 9M4 27l10-10m8 0 10 10"/></svg>发布留言</h2><a href="#cp33/guestbook">看留言</a></div>
         <form id="note-form" novalidate class="screen-section">
           <label>你的名字
             <input name="nickname" id="nickname" required maxlength="30" placeholder="请填写昵称" autocomplete="off">
@@ -108,7 +107,7 @@ else{
               <label><input type="radio" name="recipient" value="月云了" required><span>月云了</span></label>
               <label><input type="radio" name="recipient" value="宇都木士郎"><span>宇都木士郎</span></label>
               <label><input type="radio" name="recipient" value="士了"><span>士了</span></label>
-              <label><input type="radio" name="recipient" value="摊主"><span>摊主</span></label>
+              <label><input type="radio" name="recipient" value="摊主"><span>摊位</span></label>
             </div>
           </fieldset>
           <label for="note">留言内容</label>

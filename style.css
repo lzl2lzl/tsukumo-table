@@ -356,7 +356,9 @@ header nav b,.menu a:nth-child(2) svg{color:#e1d5ff}
 .postcard-rules p:not(.mail-note){color:var(--purple);font-weight:700}
 .postcard-rules .rule-hint{display:block;margin:6px 0 0;max-width:none;color:#000;font-size:.875rem;font-weight:400;line-height:1.6}
 #game-credits,#game-credits a{font-weight:400}
-#game-credits{margin:24px auto 0;text-align:center;color:#685676;font-size:.875rem;line-height:1.7;text-wrap:balance}
+main:has(> [data-screen=games]:not([hidden]) #game-credits:not([hidden])){display:flex;flex-direction:column;min-height:100dvh;padding-bottom:max(16px,env(safe-area-inset-bottom))}
+[data-screen=games]:has(#game-credits:not([hidden])){display:flex;flex-direction:column;flex:1}
+#game-credits{margin:auto auto 0;padding-top:24px;text-align:center;color:#685676;font-size:.875rem;line-height:1.7;text-wrap:balance}
 #game-credits a{display:block;margin-top:4px;color:inherit;text-underline-offset:3px;text-decoration-color:#c4b6cf}
 .postcard-rules .mail-note{font-size:.875rem;color:#685676;line-height:1.65}
 .postcard-rules p:last-child{margin-bottom:0}

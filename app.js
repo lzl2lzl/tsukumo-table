@@ -48,7 +48,7 @@ const gameRule = {
 
 const messageRule = {
   text:"写下留言",
-  hint:"线上发布留言，把回执给坐摊的老师确认。\n发之前记得截图存档，回执不含留言正文！",
+  hint:"来到摊位，向坐摊的老师展示准备发布的内容，然后当场发布~",
   link:"去写留言 →",
   href:"#cp33/write"
 };
@@ -617,7 +617,7 @@ function appendRuleDetails(container,rule,tag="span"){
   if(rule.hint){
     for(const line of rule.hint.split("\n")){
       const hint=makeElement(tag,"rule-hint");
-      const parts=line.split(/(一段台词，|在摊位前|获取纸质版~|老师确认。|留言正文！)/);
+      const parts=line.split(/(一段台词，|在摊位前|获取纸质版~|当场发布~)/);
       parts.forEach((part,i)=>hint.append(i%2?makeElement("span","keep-together",part):part));
       container.append(hint);
     }

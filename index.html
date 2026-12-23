@@ -14,9 +14,9 @@ else{
   document.head.append(image);
 }
 </script>
-<link rel="stylesheet" href="style.css?v=162">
-<script defer src="app.js?v=162" onerror="document.documentElement.classList.remove('direct');document.getElementById('reload-site').hidden=false"></script>
-<script defer src="measure.js?v=162"></script>
+<link rel="stylesheet" href="style.css?v=163">
+<script defer src="app.js?v=163" onerror="document.documentElement.classList.remove('direct');document.getElementById('reload-site').hidden=false"></script>
+<script defer src="measure.js?v=163"></script>
 </head>
 <body>
 <button id="reload-site" hidden onclick="location.reload()">网络不稳定，点这里重新加载</button>
@@ -83,7 +83,7 @@ else{
         <div class="catalog-header"><h2 tabindex="-1"><svg viewBox="0 0 36 36" width="28" height="28" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="2.5" aria-hidden="true"><rect x="3" y="7" width="30" height="22" rx="3"/><path d="M4 9l14 11L32 9M4 27l10-10m8 0 10 10"/></svg>留言板</h2><a href="#cp33/write" class="action">发布留言</a></div>
         <div class="board-head"><strong>喜欢了了就要大声说出来！！！</strong></div>
         <div class="choices" role="group" aria-label="按收件人筛选" id="recipients-filter"></div>
-        <div class="mail-total"><span id="load-result" role="status">正在读取留言…</span><button id="reset-targets" class="reset-filter" type="button" hidden>重置</button></div><div class="feedback"><span id="success" role="status"></span><a hidden id="receipt-link" href="#receipt">出示留言回执 →</a></div>
+        <div class="mail-total"><span id="load-result" role="status">正在读取留言…</span><button id="reset-targets" class="reset-filter" type="button" hidden>重置</button></div><div class="feedback"><span id="success" role="status"></span><a hidden id="receipt-link" href="#receipt">查看留言回执 →</a></div>
         <div id="messages"></div>
       </section>
       <section data-screen="cp33/write" hidden>
@@ -132,7 +132,7 @@ else{
         </dialog>
       </section>
     <section data-screen="receipt" hidden>
-<h2>CP33 · 留言回执</h2><div class="paper"><strong>留言已送达</strong><p id="sent-time"></p><p>请把这张回执给坐摊的老师看</p></div>
+<h2>CP33 · 留言回执</h2><div class="paper"><strong>留言已送达</strong><p id="sent-time"></p></div>
 <a href="#stamp">回集章指引</a></section>
 </main>
 </body></html>

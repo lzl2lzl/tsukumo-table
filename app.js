@@ -29,7 +29,7 @@ const postcardShelves = [
 
 const recitalRule = {
   text:"在 CP33 现场大声念出羞耻台词",
-  hint:"请先找坐摊的老师，随机抽取或自选一段台词，现场念出来",
+  hint:"使用念台词小工具，随机抽取或自选一段台词，在摊位前大声念出来！\n如果手机没电了，请找坐摊的老师获取纸质版~",
   link:"打开念台词小工具",
   href:"#event"
 };
@@ -39,8 +39,25 @@ const creationRule = {
   hint:"请向坐摊的老师展示自己的作品"
 };
 
-const gameClearHint = "玩一局可能要几分钟，可以先通关再来摊位。记得把通关画面截图给坐摊的老师看。";
-const messageHint = "仅限现场。发送后，请把留言回执给坐摊的老师确认。";
+const gameRule = {
+  text:"摊位线上游戏通关",
+  hint:"玩一局可能要几分钟，可以先通关再来摊位。记得把通关画面截图给坐摊的老师看。",
+  link:"去玩游戏 →",
+  href:"#games"
+};
+
+const messageRule = {
+  text:"写下留言",
+  hint:"线上发布留言，把回执给坐摊的老师确认。\n发之前记得截图存档，回执不含留言正文！",
+  link:"去写留言 →",
+  href:"#cp33/write"
+};
+
+const purchaseRule = {
+  text:"任意消费",
+  hint:"不知道如何在这个全是无料的摊位消费？",
+  note:"询问坐摊的老师！"
+};
 
 const giveaway = {
   title:"求一下月云了可能会悄悄给你",tag:"无料 · 随便拿",paragraphs:[],
@@ -90,13 +107,13 @@ const items = {
     cover: "assets/glass-bird.webp",
     paragraphs: ["*注：宇都木士郎仅为剧情需要出场200字，无 CP 属性。"],
     conditions: [
-      {text:"摊位线上游戏通关",hint:gameClearHint,link:"去玩游戏 →",href:"#games"},
+      gameRule,
       recitalRule,
-      {text:"写下留言",hint:messageHint,link:"前往留言板 →",href:"#cp33/guestbook"},
-      {text:"任意消费",hint:"不知道如何在这个全是无料的摊位消费？",note:"询问坐摊的老师！"},
+      messageRule,
+      purchaseRule,
       {text:creationRule.text,hint:"CPP 可添加的同人创作类别都算",note:"请向坐摊的老师展示！"},
       {text:"消费过 ŹOOĻ 经纪人的官谷或同人制品",hint:"月云了或宇都木士郎相关任意消费，需要购买记录或实物自证",note:"请向坐摊的老师展示！"},
-      {text:"无料本互换",hint:"看过的作品，都可以跨 IP 交换",note:"现场咨询 @并不知道什么叫做可爱"},
+      {text:"无料本互换",hint:"跨 IP，啥都吃",note:"现场咨询 @并不知道什么叫做可爱"},
       {addon:true,text:"非要买的话也可以，和泉三月",hint:"满足前七项中的任意一项后，才可以加购复数"}
     ],
     link: { label: "全文试阅", url: "http://xhslink.com/o/231inFi2ijg" }
@@ -596,6 +613,18 @@ function filter(){
   scheduleTiles();stockView.paint();
   if(!found.length)$("#grid").append(makeElement("p","empty","没有符合条件的展品，试试重置筛选。"));
 }
+function appendRuleDetails(container,rule,tag="span"){
+  if(rule.hint){
+    for(const line of rule.hint.split("\n")){
+      const hint=makeElement(tag,"rule-hint");
+      const parts=line.split(/(一段台词，|在摊位前|获取纸质版~|老师确认。|留言正文！)/);
+      parts.forEach((part,i)=>hint.append(i%2?makeElement("span","keep-together",part):part));
+      container.append(hint);
+    }
+  }
+  if(rule.note)container.append(makeElement("small","rule-note",rule.note));
+  if(rule.link)container.append(action(rule.link,rule.href));
+}
 function action(text,url,external=false){
   const a=makeElement("a","item-action",text);
   a.href=url;
@@ -713,9 +742,7 @@ function showItem(it){
       const row=makeElement(multiple?"li":"p");
       if(rule.addon)row.classList.add("rule-addon");
       row.append(makeElement("span","rule-title",rule.text));
-      if(rule.hint)row.append(makeElement("span","rule-hint",rule.hint));
-      if(rule.note)row.append(makeElement("small","rule-note",rule.note));
-      if(rule.link)row.append(action(rule.link,rule.href));
+      appendRuleDetails(row,rule);
       list.append(row);
     });
     if(it.kind==="明信片"){
@@ -801,18 +828,18 @@ history.scrollRestoration="manual";
 let current="",poll;
 
 const stampWays=[
-  ["任意消费","买贴纸或寄售本都可以","查看展品目录","#catalog"],
-  ["线上游戏通关",gameClearHint,"去玩游戏","#games"],
-  ["现场念台词","使用念台词小工具，随机抽取或自选一段台词，在摊位前大声念出来！\n如果手机没电了，请找坐摊的老师获取纸质版~",recitalRule.link,recitalRule.href],
-  ["写下留言","线上发布留言，把回执给坐摊的老师确认。\n发之前记得截图存档，回执不含留言正文！","去写留言","#cp33/write"]
+  {...purchaseRule,link:"查看展品目录 →",href:"#catalog"},
+  {...gameRule,text:"线上游戏通关"},
+  {...recitalRule,text:"现场念台词",link:recitalRule.link+" →"},
+  messageRule
 ];
 function stampGuide(choice=0){
   const box=$("#stamp-guide");
   const way=stampWays[choice];
   const heading=makeElement("h3","","集章条件"); heading.append(makeElement("small","","四选一")); box.replaceChildren(heading);
   const buttons=makeElement("div","ways");
-  stampWays.forEach(([label],i)=>{
-    const b=makeElement("button","",label);
+  stampWays.forEach((rule,i)=>{
+    const b=makeElement("button","",rule.text);
     b.setAttribute("aria-pressed",i===choice);
     b.onclick=()=>{
       history.replaceState({...history.state,choice:i},"");
@@ -825,8 +852,7 @@ function stampGuide(choice=0){
   if(!way)return;
   const step=makeElement("div","paper");
   step.id="next-step";
-  for(const line of way[1].split("\n"))step.append(makeElement("p","",line));
-  step.append(action(way[2]+" →",way[3]));
+  appendRuleDetails(step,way,"p");
   box.append(step);
 }
 function render(){

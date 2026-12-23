@@ -191,8 +191,7 @@ body{background:#e8e2f1}
 .stamp{width:94%;margin:auto}
 .stamps figcaption{font-weight:700;font-size:.94rem}
 #next-step{margin-top:14px;border:1px solid var(--line);border-radius:14px;padding:14px 16px 6px}
-#next-step p{font-size:.94rem;line-height:1.75;text-wrap:balance}
-#next-step p{margin:0;padding:0;border:none}
+#next-step p{font-size:.94rem;line-height:1.75;margin:0;padding:0;border:none}
 #next-step p+p{margin-top:.25rem}
 #recipients-filter{margin:10px 0}
 .message{background:none;border:0;border-top:1px solid var(--line);border-radius:0;padding:16px 0;margin:0}
@@ -342,11 +341,12 @@ body{background:#e8e2f1}
 .rule-list li:last-child{padding-bottom:0}
 .rule-list .rule-addon{border-top:2px dashed var(--line);margin-top:4px}
 .rule-addon .rule-title{color:var(--purple)}
-.rule-list .rule-hint,.rule-list .rule-note{text-wrap:pretty}
+.rule-hint .keep-together{white-space:nowrap}
+.rule-list .rule-note{text-wrap:pretty}
 .rule-list li::before{content:counter(condition,decimal-leading-zero);position:absolute;left:0;top:16px;width:24px;line-height:24px;background:#f2eaff;border-radius:6px;text-align:center;font-size:.8125rem;color:var(--purple);font-weight:700;font-variant-numeric:tabular-nums}
 .rule-title{display:block;font-weight:650;text-wrap:pretty}
-.rule-list .rule-hint,.rule-list .rule-note{display:block;margin:6px 0 0;line-height:1.7;color:#534d5c;font-size:.875rem;font-weight:400}
-.rule-list .rule-note{color:var(--purple);font-weight:700;font-size:.9rem}
+.rule-list .rule-hint,.rule-list .rule-note,#next-step .rule-note{display:block;margin:6px 0 0;line-height:1.7;color:#534d5c;font-size:.875rem;font-weight:400}
+.rule-list .rule-note,#next-step .rule-note{color:var(--purple);font-weight:700;font-size:.9rem}
 .rule-list .item-action,#next-step .item-action{display:flex;width:fit-content;background:transparent;line-height:1.55;align-items:center;margin:4px 0 -8px;font-size:.9rem;text-decoration:underline;text-decoration-color:#ceb8eb;text-underline-offset:4px}
 
 .postcard-rules p:not(.mail-note){color:var(--purple);font-weight:700}

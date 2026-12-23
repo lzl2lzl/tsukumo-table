@@ -14,9 +14,9 @@ else{
   document.head.append(image);
 }
 </script>
-<link rel="stylesheet" href="style.css?v=155">
-<script defer src="app.js?v=155" onerror="document.documentElement.classList.remove('direct');document.getElementById('reload-site').hidden=false"></script>
-<script defer src="measure.js?v=155"></script>
+<link rel="stylesheet" href="style.css?v=156">
+<script defer src="app.js?v=156" onerror="document.documentElement.classList.remove('direct');document.getElementById('reload-site').hidden=false"></script>
+<script defer src="measure.js?v=156"></script>
 </head>
 <body>
 <button id="reload-site" hidden onclick="location.reload()">网络不稳定，点这里重新加载</button>
@@ -91,8 +91,8 @@ else{
       <section data-screen="cp33/write" hidden>
         <div class="catalog-header"><h2><svg viewBox="0 0 36 36" width="28" height="28" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="2.5" aria-hidden="true"><rect x="3" y="7" width="30" height="22" rx="3"/><path d="M4 9l14 11L32 9M4 27l10-10m8 0 10 10"/></svg>发布留言</h2><a href="#cp33/guestbook">看留言</a></div>
         <form id="note-form" novalidate class="screen-section">
-          <label>你的名字
-            <input name="nickname" id="nickname" required maxlength="30" placeholder="请填写昵称" autocomplete="off">
+          <label>你是谁？
+            <input name="nickname" id="nickname" required maxlength="30" autocomplete="off">
           </label>
           <fieldset>
             <legend>想对谁说？</legend>
@@ -103,7 +103,7 @@ else{
               <label><input type="radio" name="recipient" value="摊主"><span>摊位</span></label>
             </div>
           </fieldset>
-          <label for="note">留言内容</label>
+          <label for="note">要说什么？</label>
           <textarea id="note" rows="4" maxlength="300" required placeholder="写下想说的话……"></textarea>
           <fieldset>
             <legend class="sr-only">留言可见范围</legend>
@@ -112,8 +112,6 @@ else{
               <label><input type="radio" name="visibility" value="private" required><span>不公开留言</span></label>
             </div>
           </fieldset>
-          <small id="audience">不公开留言仅由北极天鹅不定期查看。</small>
-          <label class="entry-code">现场留言口令<input type="password" id="passcode" maxlength="32" autocomplete="off" placeholder="请向坐摊的老师询问" required></label>
           <small class="entry-privacy">发送时会为这个浏览器分配留言编号，方便摊主管理重复留言。编号不会公开，也不用于浏览统计。</small>
           <button class="item-action" type="submit">发送</button>
           <p id="post-result" role="status"></p>

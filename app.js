@@ -885,7 +885,7 @@ document.addEventListener("click",e=>{
       const target=current==="cp33/guestbook"&&selectedTargets.length===1?selectedTargets[0]:null;
       noteForm.querySelectorAll("input[type=radio]").forEach(r=>r.checked=r.name==="recipient"&&r.value===target);
       $("#success").textContent="";
-      updateRecipient();
+      updateNotePrompt();
     }else postResult.textContent="已保留草稿，请确认收件人和留言内容。";
   }
   history.replaceState({...history.state,y:scrollY},"");
@@ -911,15 +911,18 @@ const messages = document.querySelector("#messages");
 const nickname=$("#nickname");
 const recipientLabel=value=>value==="摊主"?"摊位":value;
 const recipient=()=>noteForm.elements.recipient.value;
-function updateRecipient(){
-  note.placeholder=recipient()?"想对"+recipientLabel(recipient())+"说……":"写下想说的话……";
+const visibility=()=>noteForm.elements.visibility.value;
+function updateNotePrompt(){
+  const mode=visibility();
+  if(mode==="public")note.placeholder="写下想说的话，发布后所有人都能看见！";
+  else if(mode==="private")note.placeholder="仅摊主不定期后台查看，不会公开！";
+  else note.placeholder=recipient()?"想对"+recipientLabel(recipient())+"说……":"写下想说的话……";
 }
 noteForm.addEventListener("change",e=>{
-  if(e.target.name!=="recipient")return;
-  updateRecipient();
+  if(e.target.name==="recipient"||e.target.name==="visibility")updateNotePrompt();
 });
-updateRecipient();
-const visibility=()=>noteForm.elements.visibility.value;
+window.addEventListener("pageshow",updateNotePrompt);
+updateNotePrompt();
 const targets=Array.from(noteForm.elements.recipient,r=>r.value);
 let selectedTargets=[];
 let entriesCache=null;
@@ -1042,6 +1045,7 @@ window.addEventListener("online",()=>{
 function sent(){
   postResult.textContent="";
   noteForm.querySelectorAll('[name="visibility"]').forEach(radio=>radio.checked=false);
+  updateNotePrompt();
   if(current!=="cp33/write")return;
   const success=$("#success");
   success.textContent="已送达";
@@ -1090,9 +1094,6 @@ noteForm.addEventListener("submit", async event => {
   if(!targets.includes(to))return warn(noteForm.elements.recipient[0],"请选择收件人。");
   if(!text||text.length>300)return warn(note,"请填写留言，最多 300 个字。");
   if(!["private","public"].includes(mode))return warn(noteForm.elements.visibility[0],"请选择公开留言或不公开留言。");
-  const field=$("#passcode"),code=field.value.trim();
-  if(!code)return warn(field,"请找坐摊的老师询问口令。");
-  field.readOnly=true;
   const hiddenPost=mode==="private";
   if(pending?.visibility!==mode||pending.text!==text||pending.name!==name||pending.to!==to)
     pending={id:crypto.randomUUID(),name,to,text,visibility:mode};
@@ -1104,25 +1105,20 @@ noteForm.addEventListener("submit", async event => {
   try {
     const response = await fetch(hiddenPost?new URL("/cp33/private",boardUrl):boardUrl, {
       method: "POST", headers: { "Content-Type": "application/json" },
-      credentials:"omit",referrerPolicy:"no-referrer",body: JSON.stringify({...pending,boardKey:getBoardKey(),code}), signal: AbortSignal.timeout(15000)
+      credentials:"omit",referrerPolicy:"no-referrer",body: JSON.stringify({...pending,boardKey:getBoardKey()}), signal: AbortSignal.timeout(15000)
     });
-    if(response.status===403){
-      field.value="";
-      window.dispatchEvent(new Event("cp33-invalid"));
-      return warn(field,"口令不对，请找坐摊的老师确认一下。");
-    }
-    if(response.status===429)return warn(field,"尝试过于频繁，请稍等片刻再发送。");
+    if(response.status===429){postResult.textContent="发送太频繁，请稍后再试。";return}
     if (!response.ok || (await response.json()).id !== pending.id) throw new Error();
     $("#sent-time").textContent=new Date().toLocaleString("zh-CN");
     $("#receipt-link").hidden=false;
     pending = null;
-    nickname.value = note.value = field.value = "";
+    nickname.value = note.value = "";
     window.dispatchEvent(new Event("cp33-success"));
     sent();
   } catch {
     postResult.textContent = "暂时无法确认是否发送成功。请稍等，或用原文重试。";
   } finally {
-    field.readOnly=nickname.readOnly=note.readOnly=false;
+    nickname.readOnly=note.readOnly=false;
     noteForm.querySelectorAll("fieldset").forEach(f=>f.disabled=false);
     button.disabled = false;
   }

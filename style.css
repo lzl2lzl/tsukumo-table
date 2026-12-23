@@ -201,7 +201,6 @@ header nav b:after{content:" ♥";color:#ff71ab;font-size:1rem}
 #note-form label,#note-form legend{font-size:.94rem;font-weight:600}
 #note-form input:not([type=radio]),#note-form textarea{background:white;border:1px solid var(--line);border-radius:10px;margin:6px 0 0;padding:10px 12px;line-height:1.5;font-weight:400}
 #note-form fieldset{margin:18px 0}
-#note-form fieldset:last-of-type{margin-bottom:6px}
 .recipients span{background:#f0eaf5;font-weight:500}
 #note-form button{margin-top:18px}
 .sr-only{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
@@ -429,7 +428,6 @@ html.direct body>header{display:none}
 .stock-hint{display:block;margin-top:10px;font-size:.83rem;color:#734261}
 
 
-.entry-code{display:block;margin-top:15px}
 #note-form .entry-privacy{font-size:.805rem;margin-top:7px}
 #post-result:not(:empty){padding:10px 0;color:#922056}
 

@@ -828,7 +828,7 @@ history.scrollRestoration="manual";
 let current="",poll;
 
 const stampWays=[
-  {...purchaseRule,link:"查看展品目录 →",href:"#catalog"},
+  purchaseRule,
   {...gameRule,text:"线上游戏通关"},
   {...recitalRule,text:"现场念台词",link:recitalRule.link+" →"},
   messageRule

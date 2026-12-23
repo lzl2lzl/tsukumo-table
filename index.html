@@ -14,9 +14,9 @@ else{
   document.head.append(image);
 }
 </script>
-<link rel="stylesheet" href="style.css?v=165">
-<script defer src="app.js?v=165" onerror="document.documentElement.classList.remove('direct');document.getElementById('reload-site').hidden=false"></script>
-<script defer src="measure.js?v=165"></script>
+<link rel="stylesheet" href="style.css?v=166">
+<script defer src="app.js?v=166" onerror="document.documentElement.classList.remove('direct');document.getElementById('reload-site').hidden=false"></script>
+<script defer src="measure.js?v=166"></script>
 </head>
 <body>
 <button id="reload-site" hidden onclick="location.reload()">网络不稳定，点这里重新加载</button>
@@ -135,4 +135,17 @@ else{
 <h2>CP33 · 留言回执</h2><div class="paper"><strong>留言已送达</strong><p id="sent-time"></p></div>
 <a href="#stamp">回集章指引</a></section>
 </main>
+<!-- 临时公告开始：把 true 改为 false，或删除本段到「临时公告结束」，即可同时撤下三处提示。 -->
+<script>
+{
+  const showTemporaryNotices = true;
+  if(showTemporaryNotices){
+    document.getElementById("games-list").insertAdjacentHTML("afterend",
+      '<p class="temporary-notice">（工事中……并非完全体……<span>请12/25再来！！）</span></p>');
+    document.querySelector('[data-screen="event"]').insertAdjacentHTML("beforeend",
+      '<p class="temporary-notice">工事中！</p>');
+  }
+}
+</script>
+<!-- 临时公告结束 -->
 </body></html>

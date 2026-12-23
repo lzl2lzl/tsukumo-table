@@ -14,9 +14,9 @@ else{
   document.head.append(image);
 }
 </script>
-<link rel="stylesheet" href="style.css?v=156">
-<script defer src="app.js?v=156" onerror="document.documentElement.classList.remove('direct');document.getElementById('reload-site').hidden=false"></script>
-<script defer src="measure.js?v=156"></script>
+<link rel="stylesheet" href="style.css?v=157">
+<script defer src="app.js?v=157" onerror="document.documentElement.classList.remove('direct');document.getElementById('reload-site').hidden=false"></script>
+<script defer src="measure.js?v=157"></script>
 </head>
 <body>
 <button id="reload-site" hidden onclick="location.reload()">网络不稳定，点这里重新加载</button>
@@ -103,8 +103,8 @@ else{
               <label><input type="radio" name="recipient" value="摊主"><span>摊位</span></label>
             </div>
           </fieldset>
-          <label for="note">要说什么？</label>
-          <textarea id="note" rows="4" maxlength="300" required placeholder="写下想说的话……"></textarea>
+          <div class="note-heading"><label for="note">要说什么？</label><span id="note-count">0 / 200</span></div>
+          <textarea id="note" rows="4" data-limit="200" required placeholder="写下想说的话……"></textarea>
           <fieldset>
             <legend class="sr-only">留言可见范围</legend>
             <div class="recipients">
@@ -113,9 +113,26 @@ else{
             </div>
           </fieldset>
           <small class="entry-privacy">发送时会为这个浏览器分配留言编号，方便摊主管理重复留言。编号不会公开，也不用于浏览统计。</small>
-          <button class="item-action" type="submit">发送</button>
+          <button class="item-action" type="submit" aria-haspopup="dialog" aria-controls="send-review">发送</button>
           <p id="post-result" role="status"></p>
         </form>
+        <dialog id="send-review" aria-labelledby="review-title" aria-describedby="review-visibility review-rules">
+          <div class="review-content">
+            <h3 id="review-title" tabindex="-1" autofocus>确认发给<span id="review-to"></span>吗？</h3>
+            <p id="review-visibility"></p>
+            <div class="review-letter">
+              <p id="review-text" dir="auto"></p>
+              <div class="review-meta"><span id="review-more" hidden>下方还有内容 ↓</span><span class="review-sender">署名　<bdi id="review-name"></bdi></span></div>
+            </div>
+            <p id="review-rules">请勿发布色情、赌博、涉毒、诈骗等违法信息，也请勿辱骂骚扰他人、泄露隐私或刷屏发广告。发现违规的公开留言，摊主会将其下架。</p>
+          </div>
+          <div class="review-footer">
+            <div class="review-actions">
+              <button type="button" id="edit-note">返回修改</button>
+              <button type="button" id="confirm-note" class="action">确认发送</button>
+            </div>
+          </div>
+        </dialog>
       </section>
     <section data-screen="receipt" hidden>
 <h2>CP33 · 留言回执</h2><div class="paper"><strong>留言已送达</strong><p id="sent-time"></p><p>请把这张回执给坐摊的老师看</p></div>

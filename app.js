@@ -39,7 +39,7 @@ const creationRule = {
   hint:"请向坐摊的老师展示自己的作品"
 };
 
-const purchaseHint = "买贴纸或寄售本都可以";
+const gameClearHint = "玩一局可能要几分钟，可以先通关再来摊位。记得把通关画面截图给坐摊的老师看。";
 const messageHint = "仅限现场。发送后，请把留言回执给坐摊的老师确认。";
 
 const giveaway = {
@@ -90,13 +90,13 @@ const items = {
     cover: "assets/glass-bird.webp",
     paragraphs: ["*注：宇都木士郎仅为剧情需要出场200字，无 CP 属性。"],
     conditions: [
-      {text:"玩一款本摊的线上游戏",hint:"任选一款参与即可，无需通关",link:"去玩游戏 →",href:"#games"},
+      {text:"摊位线上游戏通关",hint:gameClearHint,link:"去玩游戏 →",href:"#games"},
       recitalRule,
       {text:"写下留言",hint:messageHint,link:"前往留言板 →",href:"#cp33/guestbook"},
-      {text:"任意消费",hint:purchaseHint,link:"查看展品目录 →",href:"#catalog"},
-      {...creationRule,note:"CPP 可添加的同人创作类别都算"},
-      {text:"买过 ŹOOĻ 经纪人的官谷或同人制品",hint:"月云了或宇都木士郎的都可以",note:"请向坐摊的老师展示购买记录或实物"},
-      {text:"无料本互换",hint:"请在现场咨询 @并不知道什么叫做可爱",note:"只要是 ta 看过的作品，都可以跨 IP 交换"},
+      {text:"任意消费",hint:"不知道如何在这个全是无料的摊位消费？",note:"询问坐摊的老师！"},
+      {text:creationRule.text,hint:"CPP 可添加的同人创作类别都算",note:"请向坐摊的老师展示！"},
+      {text:"消费过 ŹOOĻ 经纪人的官谷或同人制品",hint:"月云了或宇都木士郎相关任意消费，需要购买记录或实物自证",note:"请向坐摊的老师展示！"},
+      {text:"无料本互换",hint:"看过的作品，都可以跨 IP 交换",note:"现场咨询 @并不知道什么叫做可爱"},
       {addon:true,text:"非要买的话也可以，和泉三月",hint:"满足前七项中的任意一项后，才可以加购复数"}
     ],
     link: { label: "全文试阅", url: "http://xhslink.com/o/231inFi2ijg" }
@@ -801,8 +801,8 @@ history.scrollRestoration="manual";
 let current="",poll;
 
 const stampWays=[
-  ["任意消费",purchaseHint,"查看展品目录","#catalog"],
-  ["线上游戏通关","玩一局可能要几分钟，可以先通关再来摊位。记得把通关画面给坐摊的老师看。","去玩游戏","#games"],
+  ["任意消费","买贴纸或寄售本都可以","查看展品目录","#catalog"],
+  ["线上游戏通关",gameClearHint,"去玩游戏","#games"],
   ["现场念台词","和坐摊的老师一起，随机抽取或自选一段羞耻台词，大声念出来！",recitalRule.link,recitalRule.href],
   ["写下留言","写给谁都可以，公开或不公开都算。"+messageHint,"去写留言","#cp33/write"]
 ];
@@ -836,6 +836,7 @@ function render(){
   if(page==="receipt"&&$("#receipt-link").hidden)page="cp33/guestbook";
   if(item)page="item";
   else if(!["catalog","games","event","draw","cp33/write","about","stamp","receipt","cp33/guestbook"].includes(page))page="entrance";
+  if(page!=="cp33/write"&&review.open)review.close("edit");
   current=page;
   document.documentElement.classList.remove("direct");
   pageObserver?.disconnect();
@@ -905,6 +906,16 @@ document.addEventListener("visibilitychange",()=>{
 const boardUrl = "https://tsukumo-table-cp33.netlify.app/cp33/messages";
 const noteForm = document.querySelector("#note-form");
 const note = document.querySelector("#note");
+const noteLimit=Number(note.dataset.limit);
+const noteLength=text=>Array.from(text.trim()).length;
+function updateNoteCount(){
+  const length=noteLength(note.value);
+  const counter=$("#note-count");
+  counter.classList.toggle("too-long",length>noteLimit);
+  counter.textContent=length+" / "+noteLimit+(length>noteLimit?" · 超出 "+(length-noteLimit)+" 字":"");
+}
+note.addEventListener("input",updateNoteCount);
+window.addEventListener("pageshow",updateNoteCount);
 const postResult = document.querySelector("#post-result");
 const loadResult = document.querySelector("#load-result");
 const messages = document.querySelector("#messages");
@@ -1077,10 +1088,44 @@ function getBoardKey(){
     return temporaryBoardKey;
   }catch{return temporaryBoardKey??=crypto.randomUUID()}
 }
+const review=$("#send-review");
+const previewText=$("#review-text");
+function updatePreviewScroll(){
+  if(!review.open)return;
+  const more=previewText.scrollHeight-previewText.clientHeight;
+  $("#review-more").hidden=more-previewText.scrollTop<2;
+  previewText.tabIndex=more>1?0:-1;
+}
+previewText.addEventListener("scroll",updatePreviewScroll,{passive:true});
+if("ResizeObserver" in window)new ResizeObserver(updatePreviewScroll).observe(previewText);
+$("#edit-note").onclick=()=>review.close("edit");
+$("#confirm-note").onclick=()=>review.close("send");
+function confirmNote(name,to,text,mode){
+  const audience=mode==="public"?"公开留言 · 所有人都能看见":"不公开留言 · 仅摊主不定期查看";
+  const target=to==="摊主"?"摊位":to;
+  if(!review.showModal){
+    return window.confirm(["确认发给"+target+"吗？",audience,text,"署名　"+name,$("#review-rules").textContent].join("\n\n"));
+  }
+  $("#review-to").textContent=target;
+  $("#review-name").textContent=name;
+  previewText.textContent=text;
+  $("#review-visibility").textContent=audience;
+  review.returnValue="";
+  review.showModal();
+  review.querySelector(".review-content").scrollTop=0;
+  previewText.scrollTop=0;
+  updatePreviewScroll();
+  return new Promise(resolve=>{
+    review.addEventListener("close",()=>{
+      previewText.textContent=$("#review-name").textContent="";
+      resolve(review.returnValue==="send");
+    },{once:true});
+  });
+}
 noteForm.addEventListener("submit", async event => {
   event.preventDefault();
+  if(note.readOnly||review.open||current!=="cp33/write")return;
   const text = note.value.trim();
-  if(note.readOnly)return;
   const name=nickname.value.trim();
   const to=recipient();
   const mode=visibility();
@@ -1092,8 +1137,16 @@ noteForm.addEventListener("submit", async event => {
   }
   if(!name||name.length>30)return warn(nickname,"请填写名字，最多 30 个字。");
   if(!targets.includes(to))return warn(noteForm.elements.recipient[0],"请选择收件人。");
-  if(!text||text.length>300)return warn(note,"请填写留言，最多 300 个字。");
+  if(!text)return warn(note,"请填写留言。");
+  if(noteLength(text)>noteLimit)return warn(note,"留言最多 "+noteLimit+" 字，请精简后再发送。");
   if(!["private","public"].includes(mode))return warn(noteForm.elements.visibility[0],"请选择公开留言或不公开留言。");
+  postResult.textContent="";
+  if(!await confirmNote(name,to,text,mode))return;
+  if(current!=="cp33/write"||note.readOnly)return;
+  if(name!==nickname.value.trim()||to!==recipient()||text!==note.value.trim()||mode!==visibility()){
+    postResult.textContent="留言已修改，请重新确认。";
+    return;
+  }
   const hiddenPost=mode==="private";
   if(pending?.visibility!==mode||pending.text!==text||pending.name!==name||pending.to!==to)
     pending={id:crypto.randomUUID(),name,to,text,visibility:mode};
@@ -1107,12 +1160,14 @@ noteForm.addEventListener("submit", async event => {
       method: "POST", headers: { "Content-Type": "application/json" },
       credentials:"omit",referrerPolicy:"no-referrer",body: JSON.stringify({...pending,boardKey:getBoardKey()}), signal: AbortSignal.timeout(15000)
     });
+    if(response.status===400){postResult.textContent="请核对留言内容和字数后再发送。";return}
     if(response.status===429){postResult.textContent="发送太频繁，请稍后再试。";return}
     if (!response.ok || (await response.json()).id !== pending.id) throw new Error();
     $("#sent-time").textContent=new Date().toLocaleString("zh-CN");
     $("#receipt-link").hidden=false;
     pending = null;
     nickname.value = note.value = "";
+    updateNoteCount();
     window.dispatchEvent(new Event("cp33-success"));
     sent();
   } catch {

@@ -250,7 +250,24 @@ const media = {"detective-cover.webp":["detective-cover.webp",680,1020,"thumb-de
   "zool-preview-4.webp":["page-zool-preview-4-8711a6a102.webp",1000,1402]};
 const loadedPictures = new Set();
 const cards = new Map();
-let loadingTiles=0, tileFrame=0;
+function watchPreview(plate){
+  const images=Array.from(plate.querySelectorAll("img"));
+  function update(){
+    if(images.some(img=>img.naturalWidth)){
+      delete plate.dataset.preview;
+    }else{
+      plate.dataset.preview=images.every(img=>img.hasAttribute("src")&&img.complete)?"failed":"loading";
+    }
+  }
+  for(const img of images){
+    // The catalog link already carries the accessible product name.
+    img.alt="";
+    img.addEventListener("load",update);
+    img.addEventListener("error",update);
+  }
+  update();
+}
+let tileFrame=0;
 const tileObserver=typeof IntersectionObserver==="function"
   ? new IntersectionObserver(scheduleTiles) : null;
 function scheduleTiles(){
@@ -259,20 +276,11 @@ function scheduleTiles(){
     tileFrame=0;
     if(current!=="catalog"||document.hidden)return;
     for(const card of document.querySelectorAll("#grid .product")){
-      if(loadingTiles>=2)break;
       const rect=card.getBoundingClientRect();
       if(rect.bottom<=0 || rect.top>=innerHeight)continue;
+      // Let the browser prioritize visible thumbnails independently of slow earlier requests.
+      tileObserver?.unobserve(card);
       for(const img of card.querySelectorAll("img[data-tile]")){
-        if(loadingTiles>=2)break;
-        loadingTiles++;
-        const done=()=>{
-          img.removeEventListener("load",done);
-          img.removeEventListener("error",done);
-          loadingTiles--;
-          scheduleTiles();
-        };
-        img.addEventListener("load",done);
-        img.addEventListener("error",done);
         img.fetchPriority=rect.top<innerHeight/3?"high":"low";
         const src=img.dataset.tile;
         delete img.dataset.tile;
@@ -300,20 +308,24 @@ function makeImage(src,alt,className,mode="detail"){
   const asset=media[src.slice(7)];
   const [file,width,height,tile]=asset||[];
   const url=asset?"assets/"+(mode==="tile"&&tile?tile:file):src;
-  img.alt=alt;
+  if(className==="cover"){
+    // Keep the description for screen readers without printing it over a pending image.
+    img.alt="";
+    img.setAttribute("aria-label",alt);
+    img.addEventListener("load",()=>{img.alt=alt});
+    img.addEventListener("error",()=>{img.alt=img.style.backgroundImage?"":"图片加载失败"});
+  }else img.alt=alt;
   img.decoding="async";
   img.addEventListener("load",()=>{
     loadedPictures.add(url);
     img.classList.remove("image-failed");
     img.style.removeProperty("background-image");
-    const card=img.closest(".product");
-    if(card)card.querySelector(".tile-name")?.remove();
   });
   img.addEventListener("error",()=>{
     img.classList.add("image-failed");
     if(!img.dataset.retried && navigator.onLine){
       img.dataset.retried="1";
-      setTimeout(()=>{if(img.isConnected&&img.offsetWidth&&img.classList.contains("image-failed"))img.src=url},2200);
+      setTimeout(()=>retryImage(img),2200);
     }
   });
   if(mode==="tile"){
@@ -337,10 +349,14 @@ function makeImage(src,alt,className,mode="detail"){
   }
   return img;
 }
+function retryImage(img){
+  const plate=img.closest(".plate");
+  if(!img.isConnected||!(plate||img).offsetWidth||!img.classList.contains("image-failed"))return;
+  if(plate?.dataset.preview==="failed")plate.dataset.preview="loading";
+  img.src=img.src;
+}
 window.addEventListener("online",()=>{
-  for(const img of document.querySelectorAll("img.image-failed")){
-    if(img.offsetWidth)img.src=img.src;
-  }
+  document.querySelectorAll("img.image-failed").forEach(retryImage);
   scheduleTiles();
 });
 
@@ -594,11 +610,7 @@ function filter(){
       tags.append(...visibleTerms.map(text=>makeElement("span",text===it.keywords[0]?"tag-subject":"tag-feature",text)));
       plate.append(tags);
     }
-    if(it.cover){
-      const name=makeElement("span","tile-name",it.kind==="小卡"||it.kind==="吧唧"?it.kind:it.title);
-      name.setAttribute("aria-hidden","true");
-      plate.append(name);
-    }
+    if(it.cover)watchPreview(plate);
     const stamp=makeElement("span","stock-stamp","");
     stamp.setAttribute("aria-hidden","true");
     plate.append(stamp);

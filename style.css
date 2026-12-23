@@ -383,8 +383,13 @@ main:has(> [data-screen=games]:not([hidden]) #game-credits:not([hidden])){displa
 @media(min-width:500px){:root{--artwork:url("assets/large-booth-characters-142d9d48d2.webp")}}
 html.direct body>header{display:none}
 #reload-site{position:fixed;top:10px;left:50%;transform:translateX(-50%);width:max-content;max-width:95%;padding:12px;background:var(--ink);color:#fff;z-index:20}
-.tile-name{font-weight:650;color:#5b476d;position:absolute;inset:30% 8% 26%;display:grid;place-items:center;text-align:center;font-size:.88rem;line-height:1.5;text-wrap:balance;overflow:hidden}
-.plate img:not([src]),.plate img.image-failed{visibility:hidden}
+.plate[data-preview]>:first-child,.plate img:not([src]),.plate img.image-failed{visibility:hidden}
+.plate[data-preview]::after{content:"";position:absolute;pointer-events:none;color:#69577c}
+.plate[data-preview="loading"]::after{width:20px;height:20px;border:2px solid #72579630;border-top-color:currentColor;border-radius:50%;animation:preview-spin 1s linear infinite}
+@keyframes preview-spin{to{transform:rotate(1turn)}}
+@media(prefers-reduced-motion:reduce){.plate[data-preview="loading"]::after{animation:none}}
+.plate[data-preview="failed"]::after{content:"图片加载失败";font-size:.82rem;font-weight:500;padding-top:29px;background:top center/23px no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2369577c' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 3l18 18M7 3h11a3 3 0 013 3v11M3 7v11a3 3 0 003 3h11M3 17l5-5 3 3 2-2m3-3 5 5'/%3E%3C/svg%3E")}
+.product.is-unavailable .plate[data-preview]::after{display:none}
 #item-content>.cover[width]{width:min(100%,calc(45svh * var(--ratio)));height:auto;max-width:100%}
 .cover{background-position:center;background-repeat:no-repeat;background-size:contain}
 .manga-preview img,.postcard-extras img{height:auto;background-color:#efeaf4}

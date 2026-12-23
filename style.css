@@ -134,9 +134,9 @@ summary{color:var(--purple)}
 
 :root{--ink:#251638;--purple:#59269e;--pop:#c80764;--mint:#68eee5;--paper:#fffaf6;--pink:#ffb3d3;--line:#dbced8}
 body{background:#e8e2f1}
-header nav{background:var(--ink);min-height:48px;padding-block:2px}
-header nav b{font:italic 950 1.3rem/1 system-ui;letter-spacing:-.04em;color:var(--mint)}
-header nav b:after{content:" ♥";color:#ff71ab;font-size:1rem}
+.edition{position:relative;z-index:3;display:flex;align-items:center;min-height:48px;padding:2px 5%;background:var(--ink)}
+.edition b{font:italic 950 1.3rem/1 system-ui;letter-spacing:-.04em;color:var(--mint)}
+.edition b:after{content:" ♥";color:#ff71ab;font-size:1rem}
 .home{background:var(--paper);min-height:calc(100svh - 48px)}
 
 .sign{position:absolute;inset:0 auto auto 0;width:100%;height:auto;pointer-events:none;text-anchor:start;font-family:CoverKuaile,sans-serif;font-weight:400;fill:var(--ink);stroke:var(--ink);stroke-width:1;stroke-linejoin:round}
@@ -209,7 +209,7 @@ header nav b:after{content:" ♥";color:#ff71ab;font-size:1rem}
 @media(max-height:690px){.shortcuts{margin:12px 4% 0}.shortcuts a{min-height:44px}.menu{width:82%}}
 
 :root{--mint:#bdaaff;--sun:#ffdfec}
-header nav b,.menu a:nth-child(2) svg{color:#e1d5ff}
+.edition b,.menu a:nth-child(2) svg{color:#e1d5ff}
 .shortcuts{background:#f2eaff;border:none;border-radius:12px;position:relative}
 .shortcuts a+a{border-left:1.5px dashed #baa1d4}
 .shortcuts:before,.shortcuts:after{content:"";position:absolute;left:50%;width:14px;height:14px;border-radius:50%;background:var(--paper);transform:translateX(-50%);pointer-events:none}
@@ -417,7 +417,10 @@ html.direct body>header{display:none}
 #note-form input[type=radio]{width:1px;height:1px;min-height:0;padding:0}
 @media(max-width:355px){.stamps{gap:8px}.board-head{font-size:.935rem}}
 
-#privacy{margin:24px 0;color:#544564;font-size:.9rem}#privacy summary,#privacy label{display:flex;align-items:center;gap:8px;min-height:44px;cursor:pointer}#privacy summary:before{content:"＋"}#privacy[open] summary:before{content:"−"}#skip-stats{width:20px;min-height:20px;accent-color:var(--purple)}
+#privacy{margin:4px 6% 0;padding:0;border:0;background:none;color:#61536e;font-size:.85rem;text-align:left}
+#privacy summary{justify-content:center;color:inherit;font-size:.81rem;font-weight:500}
+#privacy p{margin:2px 0 6px;line-height:1.7}
+#privacy summary,#privacy label{display:flex;align-items:center;gap:8px;min-height:44px;cursor:pointer}#privacy summary:before{content:"＋"}#privacy[open] summary:before{content:"−"}#skip-stats{width:20px;min-height:20px;accent-color:var(--purple)}
 
 /* Sold-out work stays in its original position and can still be opened. */
 .product.is-unavailable .plate{filter:grayscale(1)}
@@ -429,7 +432,6 @@ html.direct body>header{display:none}
 .stock-hint{display:block;margin-top:10px;font-size:.83rem;color:#734261}
 
 
-#note-form .entry-privacy{font-size:.805rem;margin-top:7px}
 #post-result:not(:empty){padding:10px 0;color:#922056}
 
 /* 现场念台词 */

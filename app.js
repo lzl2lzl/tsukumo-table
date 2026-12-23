@@ -836,7 +836,7 @@ function render(){
   const item=/^(guide|item)\//.test(page)&&byId(page.split("/")[1]);
   if(page==="receipt"&&$("#receipt-link").hidden)page="cp33/guestbook";
   if(item)page="item";
-  else if(!["catalog","games","event","draw","cp33/write","about","stamp","receipt","cp33/guestbook"].includes(page))page="entrance";
+  else if(!["catalog","games","event","draw","cp33/write","stamp","receipt","cp33/guestbook"].includes(page))page="entrance";
   if(page!=="cp33/write"&&review.open)review.close("edit");
   current=page;
   document.documentElement.classList.remove("direct");
@@ -928,10 +928,10 @@ function updateNotePrompt(){
   const mode=visibility();
   if(mode==="public")note.placeholder="写下想说的话，发布后所有人都能看见！";
   else if(mode==="private")note.placeholder="仅摊主不定期后台查看，不会公开！";
-  else note.placeholder=recipient()?"想对"+recipientLabel(recipient())+"说……":"写下想说的话……";
+  else note.removeAttribute("placeholder");
 }
 noteForm.addEventListener("change",e=>{
-  if(e.target.name==="recipient"||e.target.name==="visibility")updateNotePrompt();
+  if(e.target.name==="visibility")updateNotePrompt();
 });
 window.addEventListener("pageshow",updateNotePrompt);
 updateNotePrompt();
@@ -1138,9 +1138,9 @@ noteForm.addEventListener("submit", async event => {
   }
   if(!name||name.length>30)return warn(nickname,"请填写名字，最多 30 个字。");
   if(!targets.includes(to))return warn(noteForm.elements.recipient[0],"请选择收件人。");
+  if(!["private","public"].includes(mode))return warn(noteForm.elements.visibility[0],"请选择公开留言或不公开留言。");
   if(!text)return warn(note,"请填写留言。");
   if(noteLength(text)>noteLimit)return warn(note,"留言最多 "+noteLimit+" 字，请精简后再发送。");
-  if(!["private","public"].includes(mode))return warn(noteForm.elements.visibility[0],"请选择公开留言或不公开留言。");
   postResult.textContent="";
   if(!await confirmNote(name,to,text,mode))return;
   if(current!=="cp33/write"||note.readOnly)return;

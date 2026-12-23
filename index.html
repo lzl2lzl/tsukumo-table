@@ -14,14 +14,14 @@ else{
   document.head.append(image);
 }
 </script>
-<link rel="stylesheet" href="style.css?v=158">
-<script defer src="app.js?v=158" onerror="document.documentElement.classList.remove('direct');document.getElementById('reload-site').hidden=false"></script>
-<script defer src="measure.js?v=158"></script>
+<link rel="stylesheet" href="style.css?v=159">
+<script defer src="app.js?v=159" onerror="document.documentElement.classList.remove('direct');document.getElementById('reload-site').hidden=false"></script>
+<script defer src="measure.js?v=159"></script>
 </head>
 <body>
 <button id="reload-site" hidden onclick="location.reload()">网络不稳定，点这里重新加载</button>
 <header data-screen="entrance">
-<nav><b>CP33</b><a href="#about">关于我们 ↗</a></nav>
+<div class="edition"><b>CP33</b></div>
 <div class="home">
 <div class="poster">
 <div class="poster-art">
@@ -43,7 +43,7 @@ else{
 <a href="#event"><svg viewBox="0 0 36 36" width="28" height="28" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="2.5" aria-hidden="true"><rect x="12" y="3" width="12" height="20" rx="6"/><path d="M7 15a11 11 0 0 0 22 0M18 26v6m-6 0h12M12 11h4m-4 5h4"/></svg>现场活动</a>
 </div>
 <div class="shortcuts"><a href="#stamp"><svg viewBox="0 0 36 36" width="28" height="28" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="2.5" aria-hidden="true"><path d="M5 26v-6h7q3-2 1-7C7 0 29 0 23 13q-2 5 1 7h7v6zM6 31h24"/></svg>集章</a><a href="#cp33/guestbook"><svg viewBox="0 0 36 36" width="28" height="28" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="2.5" aria-hidden="true"><rect x="3" y="7" width="30" height="22" rx="3"/><path d="M4 9l14 11L32 9M4 27l10-10m8 0 10 10"/></svg>留言板 <span id="total"></span></a></div>
-
+<details id="privacy"><summary>统计设置</summary><p>为了改进逛摊体验，我们按小时汇总页面浏览、前台可见时长和按钮使用次数。统计不含姓名、留言、口令或访客编号。</p><label><input type="checkbox" id="skip-stats"> 在此浏览器停止统计</label><small id="stats-note"></small></details>
 </div>
 </header>
 <main hidden>
@@ -78,8 +78,6 @@ else{
 <figure><span class="stamp second" role="img" aria-label="B 款印章"></span><figcaption>B 款</figcaption></figure></div>
 
 <div id="stamp-guide"></div></section>
-<section data-screen="about" hidden><h2>月云社长才不会这么可爱！</h2><p>CP33 · 叁U23</p><p>这次的「月云特别企划」有月云了个人向的《玻璃鸟》，也有平行世界里的乐队 TSUKUMO99。</p><p>感谢 @郁川拾 和 @兰澜 友情赞助明信片。</p><p><a href="#catalog">去看展品</a>　<a href="#games">线上游玩</a>　<a href="#cp33/guestbook">留言板</a></p><details id="privacy"><summary>关于使用统计</summary><p>为了改进逛摊体验，我们按小时汇总页面浏览、前台可见时长和按钮使用次数。统计不含姓名、留言、口令或访客编号。</p><label><input type="checkbox" id="skip-stats"> 在此浏览器停止统计</label><small id="stats-note"></small></details></section>
-
 <section id="guestbook" class="screen" data-screen="cp33/guestbook" hidden>
 
         <div class="catalog-header"><h2 tabindex="-1"><svg viewBox="0 0 36 36" width="28" height="28" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="2.5" aria-hidden="true"><rect x="3" y="7" width="30" height="22" rx="3"/><path d="M4 9l14 11L32 9M4 27l10-10m8 0 10 10"/></svg>留言板</h2><a href="#cp33/write" class="action">发布留言</a></div>
@@ -103,8 +101,6 @@ else{
               <label><input type="radio" name="recipient" value="摊主"><span>摊位</span></label>
             </div>
           </fieldset>
-          <div class="note-heading"><label for="note">要说什么？</label><span id="note-count">0 / 200</span></div>
-          <textarea id="note" rows="4" data-limit="200" required placeholder="写下想说的话……"></textarea>
           <fieldset>
             <legend class="sr-only">留言可见范围</legend>
             <div class="recipients">
@@ -112,7 +108,8 @@ else{
               <label><input type="radio" name="visibility" value="private" required><span>不公开留言</span></label>
             </div>
           </fieldset>
-          <small class="entry-privacy">发送时会为这个浏览器分配留言编号，方便摊主管理重复留言。编号不会公开，也不用于浏览统计。</small>
+          <div class="note-heading"><label for="note">要说什么？</label><span id="note-count">0 / 200</span></div>
+          <textarea id="note" rows="4" data-limit="200" required></textarea>
           <button class="item-action" type="submit" aria-haspopup="dialog" aria-controls="send-review">发送</button>
           <p id="post-result" role="status"></p>
         </form>

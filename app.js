@@ -113,7 +113,7 @@ const items = {
       purchaseRule,
       {text:creationRule.text,hint:"CPP 可添加的同人创作类别都算",note:"请向坐摊的老师展示！"},
       {text:"消费过 ŹOOĻ 经纪人的官谷或同人制品",hint:"月云了或宇都木士郎相关任意消费，需要购买记录或实物自证",note:"请向坐摊的老师展示！"},
-      {text:"无料本互换",hint:"跨 IP，啥都吃",note:"现场咨询 @并不知道什么叫做可爱"},
+      {text:"无料本互换",hint:"可跨 IP，啥都吃",note:"现场咨询 @并不知道什么叫做可爱"},
       {addon:true,text:"非要买的话也可以，和泉三月",hint:"满足前七项中的任意一项后，才可以加购复数"}
     ],
     link: { label: "全文试阅", url: "http://xhslink.com/o/231inFi2ijg" }

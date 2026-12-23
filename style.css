@@ -191,8 +191,9 @@ header nav b:after{content:" ♥";color:#ff71ab;font-size:1rem}
 .stamp{width:94%;margin:auto}
 .stamps figcaption{font-weight:700;font-size:.94rem}
 #next-step{margin-top:14px;border:1px solid var(--line);border-radius:14px;padding:14px 16px 6px}
-#next-step p{font-size:.94rem;line-height:1.75;text-wrap:pretty}
+#next-step p{font-size:.94rem;line-height:1.75;text-wrap:balance}
 #next-step p{margin:0;padding:0;border:none}
+#next-step p+p{margin-top:.25rem}
 #recipients-filter{margin:10px 0}
 .message{background:none;border:0;border-top:1px solid var(--line);border-radius:0;padding:16px 0;margin:0}
 .message strong{color:var(--purple);font-size:.94rem}

@@ -803,8 +803,8 @@ let current="",poll;
 const stampWays=[
   ["任意消费","买贴纸或寄售本都可以","查看展品目录","#catalog"],
   ["线上游戏通关",gameClearHint,"去玩游戏","#games"],
-  ["现场念台词","和坐摊的老师一起，随机抽取或自选一段羞耻台词，大声念出来！",recitalRule.link,recitalRule.href],
-  ["写下留言","写给谁都可以，公开或不公开都算。"+messageHint,"去写留言","#cp33/write"]
+  ["现场念台词","使用念台词小工具，随机抽取或自选一段台词，在摊位前大声念出来！\n如果手机没电了，请找坐摊的老师获取纸质版~",recitalRule.link,recitalRule.href],
+  ["写下留言","线上发布留言，把回执给坐摊的老师确认。\n发之前记得截图存档，回执不含留言正文！","去写留言","#cp33/write"]
 ];
 function stampGuide(choice=0){
   const box=$("#stamp-guide");
@@ -825,7 +825,8 @@ function stampGuide(choice=0){
   if(!way)return;
   const step=makeElement("div","paper");
   step.id="next-step";
-  step.append(makeElement("p","",way[1]),action(way[2]+" →",way[3]));
+  for(const line of way[1].split("\n"))step.append(makeElement("p","",line));
+  step.append(action(way[2]+" →",way[3]));
   box.append(step);
 }
 function render(){

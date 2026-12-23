@@ -427,10 +427,6 @@ html.direct body>header{display:none}
 #note-form input[type=radio]{width:1px;height:1px;min-height:0;padding:0}
 @media(max-width:355px){.stamps{gap:8px}.board-head{font-size:.935rem}}
 
-#privacy{margin:4px 6% 0;padding:0;border:0;background:none;color:#61536e;font-size:.85rem;text-align:left}
-#privacy summary{justify-content:center;color:inherit;font-size:.81rem;font-weight:500}
-#privacy p{margin:2px 0 6px;line-height:1.7}
-#privacy summary,#privacy label{display:flex;align-items:center;gap:8px;min-height:44px;cursor:pointer}#privacy summary:before{content:"＋"}#privacy[open] summary:before{content:"−"}#skip-stats{width:20px;min-height:20px;accent-color:var(--purple)}
 
 /* Sold-out work stays in its original position and can still be opened. */
 .product.is-unavailable .plate{filter:grayscale(1)}

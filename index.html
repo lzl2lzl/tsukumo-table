@@ -14,9 +14,9 @@ else{
   document.head.append(image);
 }
 </script>
-<link rel="stylesheet" href="style.css?v=170">
-<script defer src="app.js?v=170" onerror="document.documentElement.classList.remove('direct');document.getElementById('reload-site').hidden=false"></script>
-<script defer src="measure.js?v=170"></script>
+<link rel="stylesheet" href="style.css?v=171">
+<script defer src="app.js?v=171" onerror="document.documentElement.classList.remove('direct');document.getElementById('reload-site').hidden=false"></script>
+<script defer src="measure.js?v=171"></script>
 </head>
 <body>
 <button id="reload-site" hidden onclick="location.reload()">网络不稳定，点这里重新加载</button>
@@ -66,7 +66,7 @@ else{
 <section data-screen="event" hidden>
 <p class="eyebrow">CP33　·　现场活动</p><h2><svg viewBox="0 0 36 36" width="28" height="28" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="2.5" aria-hidden="true"><rect x="12" y="3" width="12" height="20" rx="6"/><path d="M7 15a11 11 0 0 0 22 0M18 26v6m-6 0h12M12 11h4m-4 5h4"/></svg>念台词小游戏</h2>
 <div class="scene" aria-hidden="true"></div><p>随机抽一段，或自选喜欢的台词。一个人念，或和朋友一起分角色念都可以！</p>
-<p>台词还在准备中，可以先看看有哪些角色组合。</p><a class="action" href="#draw">查看台词类别 →</a>
+<a class="action" href="#draw">查看台词类别 →</a>
 </section>
 <section data-screen="draw" hidden>
 <h2><svg viewBox="0 0 36 36" width="28" height="28" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="2.5" aria-hidden="true"><rect x="12" y="3" width="12" height="20" rx="6"/><path d="M7 15a11 11 0 0 0 22 0M18 26v6m-6 0h12M12 11h4m-4 5h4"/></svg><span id="recital-title" tabindex="-1">念台词小游戏</span></h2>
@@ -134,17 +134,4 @@ else{
 <h2>CP33 · 留言回执</h2><div class="paper"><strong>留言已送达</strong><p id="sent-time"></p></div>
 <a href="#stamp">回集章指引</a></section>
 </main>
-<!-- 临时公告开始：把 true 改为 false，或删除本段到「临时公告结束」，即可同时撤下三处提示。 -->
-<script>
-{
-  const showTemporaryNotices = true;
-  if(showTemporaryNotices){
-    document.getElementById("games-list").insertAdjacentHTML("afterend",
-      '<p class="temporary-notice">（工事中……并非完全体……<span>请12/25再来！！）</span></p>');
-    document.querySelector('[data-screen="event"]').insertAdjacentHTML("beforeend",
-      '<p class="temporary-notice">工事中！</p>');
-  }
-}
-</script>
-<!-- 临时公告结束 -->
 </body></html>

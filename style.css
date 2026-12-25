@@ -180,6 +180,7 @@ body{background:#e8e2f1}
 #game-types{margin-bottom:12px}
 #game-types button{flex:1}
 @media(max-width:385px){.game small{font-size:.875rem}.game-title{font-size:1.0625rem}}
+@media(max-width:389px){.game[data-game="row"] .game-description{font-size:clamp(.75rem,3.7vw,.875rem);letter-spacing:-.01em}}
 #grid{margin-top:2px}
 .catalog-meta{min-height:44px}
 .board-head .action{margin-left:auto;flex:none}

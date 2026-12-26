@@ -879,11 +879,9 @@ document.querySelectorAll(".booth-team button").forEach(button=>{
 const stampPause="严肃滑跪，忘记带印章了 (>_<)";
 if(stampPause){
   $("#stamp-label").textContent="集章暂停";
-  for(const el of [$("#about-stamp"),$("#stamp-status")]){
-    el.textContent=stampPause;
-    el.hidden=false;
-  }
-  $("#about-stamp").append(makeElement("span","","看印章预览 →"));
+  $("#stamp-status").textContent=stampPause;
+  $("#stamp-status").hidden=false;
+  $("#about-stamp").hidden=false;
   $("#stamp-guide").hidden=true;
 }
 const stampWays=[

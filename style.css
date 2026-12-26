@@ -529,7 +529,7 @@ html:has(#send-review[open]){overflow:hidden}
 .booth-team button{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;text-align:left;padding:8px 4px 8px 0;min-height:44px;font-weight:500;background:none;border:0;color:var(--purple);user-select:all;-webkit-user-select:all}
 .booth-team button::after{content:"";flex:none;width:11px;height:14px;margin-top:4px;border:1.6px solid currentColor;border-radius:3px;box-shadow:-4px -4px var(--paper),-5.5px -5.5px currentColor}
 #copy-status:not(:empty){position:fixed;bottom:max(22px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);z-index:4;width:max-content;max-width:90%;padding:8px 16px;border-radius:12px;color:white;background:var(--ink);font-size:.93rem;pointer-events:none}
-#about-stamp,#stamp-status{display:block;background:#ffe6ef;color:var(--ink);border-radius:10px;padding:14px 16px;font-weight:700;margin:8px 0 0}
-#about-stamp span{display:block;margin-top:4px;font-size:.9rem;color:var(--purple)}
+#stamp-status{display:block;background:#ffe6ef;color:var(--ink);border-radius:10px;padding:14px 16px;font-weight:700;margin:8px 0 0}
+#about-stamp{margin:0;padding:16px 0;border-top:1px solid var(--line);color:var(--pop);font-weight:700;text-align:center}
 .book-contents .story-preview{display:block;width:fit-content;vertical-align:top;min-height:44px;padding:7px 0;margin:0;text-underline-offset:4px}
 .story-preview span{display:inline-block;white-space:nowrap;font-size:.86rem;text-decoration:underline}

@@ -126,7 +126,11 @@ const items = {
     notice:"滑铲失败，哈哈！下次见！",
     paragraphs:[],
     credits:{"封面画师":"郁川拾","封面设计":"无人问津"},
-    stories:["这完全彻底一点也不公平","因为恋人并没有什么了不起","永恒的争吵和不会放弃的心"],
+    stories:[
+      {title:"这完全彻底一点也不公平"},
+      {title:"因为恋人完全没有什么了不起",preview:"https://xhslink.com/o/5J9MGCVhBjo"},
+      {title:"永恒的争吵和不会放弃的心"}
+    ],
     link:{label:"试阅",url:"http://xhslink.com/o/6Rv0DeTv1Ej"}
   },
   zero: {
@@ -707,7 +711,17 @@ function showItem(it){
   if(it.stories){
     const contents=makeElement("section","book-contents");
     const list=makeElement("ol");
-    for(const title of it.stories) list.append(makeElement("li","","《"+title+"》"));
+    for(const story of it.stories){
+      const line=makeElement("li");
+      const name="《"+story.title+"》";
+      if(story.preview){
+        const link=action(name,story.preview,true);
+        link.className="story-preview";
+        link.append(makeElement("span","","试阅 ↗"));
+        line.append(link);
+      }else line.textContent=name;
+      list.append(line);
+    }
     contents.append(makeElement("h3","","收录篇目"),list);
     detailBody.append(contents);
   }
@@ -812,7 +826,7 @@ function renderGames(archive){
     return button;
   }));
   $("#game-credits").hidden=!!archive;
-  links("#games-list",archive?[liveGame,...onlineItems]:gameItems,archive?null:source);
+  links("#games-list",archive?onlineItems:[liveGame,...gameItems],archive?null:source);
 }
 const recitalUrl=new URL("recital.js",document.currentScript.src);
 recitalUrl.search=new URL(document.currentScript.src).search;
@@ -839,6 +853,39 @@ function renderRecital(){
 history.scrollRestoration="manual";
 let current="",poll;
 
+let copyTimer;
+document.querySelectorAll(".booth-team button").forEach(button=>{
+  const handle=button.textContent.slice(1);
+  button.setAttribute("aria-label","复制小红书账号 "+handle);
+  button.onclick=async()=>{
+    const status=$("#copy-status");
+    try{
+      await navigator.clipboard.writeText(handle);
+      status.textContent="已复制 "+button.textContent;
+    }catch{
+      const range=document.createRange();
+      range.selectNodeContents(button);
+      const selection=window.getSelection();
+      selection.removeAllRanges();
+      selection.addRange(range);
+      status.textContent="请长按名字或账号复制";
+    }
+    clearTimeout(copyTimer);
+    copyTimer=setTimeout(()=>status.textContent="",2500);
+  };
+});
+
+// Clear this message to reopen the stamp guide.
+const stampPause="严肃滑跪，忘记带印章了 (>_<)";
+if(stampPause){
+  $("#stamp-label").textContent="集章暂停";
+  for(const el of [$("#about-stamp"),$("#stamp-status")]){
+    el.textContent=stampPause;
+    el.hidden=false;
+  }
+  $("#about-stamp").append(makeElement("span","","看印章预览 →"));
+  $("#stamp-guide").hidden=true;
+}
 const stampWays=[
   purchaseRule,
   {...gameRule,text:"线上游戏通关"},
@@ -874,7 +921,7 @@ function render(){
   const item=/^(guide|item)\//.test(page)&&byId(page.split("/")[1]);
   if(page==="receipt"&&$("#receipt-link").hidden)page="cp33/guestbook";
   if(item)page="item";
-  else if(!["catalog","games","event","draw","cp33/write","stamp","receipt","cp33/guestbook"].includes(page))page="entrance";
+  else if(!["catalog","games","about","event","draw","cp33/write","stamp","receipt","cp33/guestbook"].includes(page))page="entrance";
   if(page!=="cp33/write"&&review.open)review.close("edit");
   current=page;
   document.documentElement.classList.remove("direct");
@@ -883,7 +930,7 @@ function render(){
   stopBoard();
   $("main").hidden=page==="entrance";
   document.querySelectorAll("[data-screen]").forEach(el=>el.hidden=el.dataset.screen!==page);
-  if(page==="stamp")stampGuide(history.state?.choice);
+  if(page==="stamp"&&!stampPause)stampGuide(history.state?.choice);
   if(item)showItem(item);
   $("main nav a[href=\"#catalog\"]").hidden=page!=="item";
   if(page==="catalog"){
